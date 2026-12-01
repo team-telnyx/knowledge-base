@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-01T13:07:04Z
+updated_at: 2026-12-01T14:13:26Z
 ---
 
 # Telnyx Knowledge Base
@@ -2180,3 +2180,5 @@ updated_at: 2026-12-01T13:07:04Z
 - [Tellvo.app: iPhone SIP Softphone Setup](support-docs/articles/2026112301-tellvo-app-iphone-setup.md) — Use Tellvo.app on your iPhone to make and receive voice calls through a Telnyx Credentials SIP Connection. This guide covers Telnyx account preparation, the app's Telnyx preset, and checks for registration and calling.
 
 - [Zimbabwe DID Requirements](support-docs/articles/6683505-zimbabwe-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Zimbabwe. See Telnyx guidance and requirements.
+
+- [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/2026120101-emergency-calling-faq.md) — This guide covers emergency calling from SIP phones and WebRTC clients, including caller ID, outbound parking, location, notifications, and testing.
