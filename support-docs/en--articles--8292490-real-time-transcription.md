@@ -1,103 +1,208 @@
 ---
 source_url: https://support.telnyx.com/en/articles/8292490-real-time-transcription
-title: "Real-Time Transcription"
-description: "Enable real-time transcription for calls with Telnyx. See Telnyx guidance and requirements Learn more about Real-Time Transcription with Telnyx."
+title: "Add real-time transcription to your Telnyx calls"
+description: "Connect live call transcripts to your support, CRM, or assistant workflow using Telnyx webhooks and transcription commands, including an Operator Connect integration."
 scraped: 2026-07-08
-content_hash: 92e11595adc3f398c878f2b097a2f5ec263008fc53002426cba2cdbcf1268418
+updated_at: 2026-12-01
+content_hash: 34b5ccef74f45ca3fab59ad5e25e255ab44827b2a3210fd3fb933e24afb4aeb2
 ---
 
+# Add real-time transcription to your Telnyx calls
 
+Bring the content of your phone calls into your business
+applications. Live transcripts can help a support team follow a customer
+conversation, give an assistant context for suggested answers, or provide the
+text for a call summary and CRM notes.
 
+Use your Telnyx connection's webhook URL to connect calls to your application.
+Your application can respond when a call is answered, start transcription, and
+receive text from both sides of the conversation. Users continue calling through
+their existing phone system while your application handles the transcripts.
 
+The webhook field connects the call to your application; your application starts
+transcription and decides how to use the results. This guide walks through that
+setup using the existing webhook and transcription capabilities.
 
+## How it works
 
+1. A user makes or receives a call through your Telnyx connection.
+2. Telnyx sends the call event to the webhook URL configured on the connection.
+3. Your application starts transcription for a selected answered call.
+4. Transcript updates arrive at your application, ready to display or pass to
+   your support, CRM, or assistant workflow.
 
-# Real-Time Transcription
+The application selects which calls to transcribe. It can apply rules using
+connection and telephone-number mappings. For example, you can select calls to
+a support number and pass their transcripts to your support application.
 
-Enable real-time transcription for calls with Telnyx. See Telnyx guidance and requirements Learn more about Real-Time Transcription with Telnyx.
+### Using this with Operator Connect
 
+This integration approach also applies to Microsoft Teams Operator Connect:
+the connection already has a webhook field that can send call events to your
+application. The intended flow lets users keep making and receiving calls in
+Teams while the application requests and processes transcription. Map telephone
+numbers to Teams users if your workflow needs individual-user attribution.
 
+## Before you begin
 
+- An active Telnyx SIP connection with a test number and working calls.
+- For an Operator Connect integration, an assigned Teams test number and user.
+- An API key authorized for the account owning the call.
+- An HTTPS webhook receiver that verifies Telnyx signatures and handles duplicate
+  delivery. See [Receiving webhooks](https://developers.telnyx.com/docs/voice/programmable-voice/receiving-webhooks).
+- A transcription engine and language supporting the required output. This
+  example uses Deepgram Nova-3 with English and
+  interim results enabled.
 
-## Real Time Transcription with Voice API and TeXML
+## 1. Configure call events
 
-Real-time transcription for a phone call refers to the process of converting spoken language into written text as the conversation is happening. Unlike traditional transcription services, which typically involve manually transcribing a recording after the call has ended, real-time transcription is automated and occurs instantaneously during the call. This allows participants to see a live, written version of the conversation as it unfolds.
+Set the webhook URL on the connection carrying your calls to your application's
+HTTPS endpoint. If the connection already sends events to an application, add
+transcription handling to that receiver so existing call workflows continue to
+receive their events.
 
-## Key Features of Real-Time Transcription or Speech to Text:
+Save the connection and verify the webhook URL. Place a test call and check that
+your application receives its call events before adding transcription handling.
+For Operator Connect, use the webhook field on the Operator Connect connection.
 
-1. **Instantaneous**: Text appears nearly simultaneously with the spoken words, offering immediate insights into the conversation.
-2. **Automated**: Usually powered by advanced speech-to-text algorithms, the process doesn't require human intervention for transcription.
-3. **Multi-Functional**: Real-time transcription can be useful for various applications such as accessibility for the hearing-impaired, legal compliance, documentation, or data analysis.
-4. **Accuracy**: While generally very accurate, the quality of the transcription can vary based on the clarity of speech, background noise, and the sophistication of the transcription technology used.
+## 2. Start transcription after answer
 
-   ### The Voice API parameters that you can select for Transcription are:
+On `call.answered`, apply the application's selection rules and read
+`data.payload.call_control_id`. Send the following body to
+`POST /v2/calls/{call_control_id}/actions/transcription_start`:
 
-   call\_control\_id: Unique Id for controlling the call.
-
-   client\_state: adds state of call to webhook.
-
-   command\_id: Optional id you can set arbitrarily.
-
-   interim\_results: Only available with Google, Engine A and returns transcription results more quickly but less accurately.
-
-   language: Set language for transcription.
-
-   transcription\_engine: Options are A or B. A is Google Transcription Engine and is the default, it is also the only engine which can use the feature `interim_results`. B is the Telnyx Transcription Engine which is more accurate and less costly.
-   transcription\_tracks: Indicates which leg of the call to transcribe - `inbound`, `outbound` or `both`.
-
-   ![Path parameters section.](_images/e462357d8ec15d86.png)
-
-   ### The TeXML Attributes that you can select for Transcription are:
-
-   ![TeXML Attributes section.](_images/c2a2874939093e15.png)
-
-## Telnyx Real Time Transcription Product Options:
-
-STT is available with the Telnyx Voice API or TeXML at this time. If you are a SIP Trunking user then you would have to convert to the one of the two programmatic voice options to use our Speech to Text capabilities.
-
-## STT or Speech to Text Applications:
-
-* **AI:** By using speech to text you can pass your call to an AI or LLM system to either evaluate, summarize, or participate in your calls. Read our [AI STT Blog](https://telnyx.com/resources/conversational-ai-speech-to-text) on this topic.
-
-  ![Image of workflow of Speech to Text use between Callers and AI Bots](_images/83156b3d4b6adedb.jpg)
-
-  ![A roadmap of AI answering service.](_images/bd1ce5e09e8486f0.png)
-* **Voicemail**: it can save a lot of time to be able to read and share written transcripts of voicemails left by customers, employees, partners, and vendors.
-
-  ![A man with his laptop transcribing a voicenote.](_images/2455733cebb32d36.png)
-* **Business Meetings**: Provides a written record that can be reviewed later, helps participants focus on the discussion instead of note-taking.
-* **Legal Requirements**: May be used to provide a live transcript of important legal proceedings over the phone.
-* **Accessibility**: Helps the hearing-impaired to fully participate in the conversation.
-* **Customer Service**: Allows for real-time analytics and quality control.
-
-## How to use Real Time Transcription using the Voice API:
-
-[Transcription start](https://developers.telnyx.com/api-reference/call-commands/dial) for Voice API
-
-[Transcription stop](https://developers.telnyx.com/api-reference/call-commands/dial) for Voice API
-
-[Transcription Start from Dial Command](https://developers.telnyx.com/api-reference/call-commands/dial) for Voice API
-
-## How to use Real Time Transcription using the TeXML:
-
-[Start Transcription Verb](https://developers.telnyx.com/voice/texml/texml-translator) for TeXML
-
-[Stop Verb with Transcription Noun](https://developers.telnyx.com/voice/texml/texml-translator#stop) for TeXML
-
-## Costs of Real Time Transcription:
-
-You have 2 options when it comes to the cost of Speech to Text. The Speech to Text engine that is built using Telnyx technology is **$0.025 (USD)** per minute, please check up to date pricing at <https://portal.telnyx.com/#/pricing/voice> under Voice > Speech to Text. The STT engine that utilizes Google Technology is **$0.050 (USD)** per minute at the time of printing but up to date prices can be located at <https://portal.telnyx.com/#/pricing/voice>under Voice > Speech to Text. The default STT engine is A) Google because it has more features such as interim results, and secondary is B) Telnyx with significantly better transcription accuracy and lower latency. You can select which STT you want to use by following this [guide](https://developers.telnyx.com/docs/development/programmable-voice/speech-to-text). A Voice API example would be to use the "transcription\_engine" parameter when using the Transcription command such as
-
-```
-"transcription_engine" =  "A/B "
+```json
+{
+  "transcription_engine": "Deepgram",
+  "transcription_tracks": "both",
+  "transcription_engine_config": {
+    "transcription_engine": "Deepgram",
+    "language": "en",
+    "interim_results": true,
+    "transcription_model": "deepgram/nova-3"
+  },
+  "command_id": "UNIQUE_ID_FOR_THIS_TRANSCRIPTION_START"
+}
 ```
 
-## Automatic Transcription with Timeout of Call Recording:
+Keep the same command ID when retrying the same start operation. Deduplicate
+answered events before scheduling work, and start one transcription session for
+the selected call leg. Starting both related legs can produce overlapping
+transcripts and additional usage.
 
-1. If you've set a timeout for your call recording—meaning the recording stops after a certain period of silence—Telnyx uses transcription to detect that silence. This will automatically trigger Real-Time Transcription even if you didn't explicitly enable it.
-2. If transcription is triggered due to the timeout setting, you will be billed for it. Make sure to account for this in your budget.
-3. If you're trying to create a voicemail system using the call recording command then transcription is nice to have to track the length of the silence to be able to trigger the stop recording command at the end of the voicemail. Alternatively, if you can trust your callers to hang up at the end of the message then that will end the recording as well.
+See [Transcription start](https://developers.telnyx.com/api-reference/call-commands/transcription-start)
+for the current engine-specific parameters. A successful command response
+confirms acceptance; verify the subsequent transcript events.
 
-![A robot hand writing a transcription of a phone call.](_images/3b0cd8d893c4b8d9.png)
+## 3. Process transcript events
 
-​
+Handle `call.transcription` events and retain these fields:
+
+| Field | Use |
+| --- | --- |
+| `data.id` | Deduplicate webhook deliveries. |
+| `data.payload.call_session_id` | Correlate related call legs. |
+| `data.payload.call_leg_id` | Identify the transcribed leg. |
+| `data.payload.call_control_id` | Associate results with the start command. |
+| `data.payload.transcription_data.transcription_track` | Distinguish the two audio tracks. |
+| `data.payload.transcription_data.transcript` | Read the recognized text. |
+| `data.payload.transcription_data.is_final` | Distinguish provisional output from a final result. |
+
+Interim results may be revised. Maintain provisional text separately for each
+track, and append deduplicated final segments to the permanent transcript. A
+final segment is not necessarily the complete utterance. With this configuration,
+`speech_final` indicates an utterance boundary. Deliveries can arrive
+out of order; a late interim result must not overwrite finalized text.
+
+Example final segment (identifiers are placeholders):
+
+```json
+{
+  "data": {
+    "id": "EVENT_ID",
+    "event_type": "call.transcription",
+    "payload": {
+      "call_control_id": "CALL_CONTROL_ID",
+      "call_leg_id": "CALL_LEG_ID",
+      "call_session_id": "CALL_SESSION_ID",
+      "transcription_data": {
+        "transcript": "This is the external caller.",
+        "is_final": true,
+        "speech_final": false,
+        "transcription_track": "inbound"
+      }
+    }
+  }
+}
+```
+
+Track names are relative to the selected call leg. They are not fixed labels for
+the customer and business user. Establish the mapping using known speech on
+both sides of an inbound and an outbound test call. Validate transfers and shared
+numbers separately before applying individual-user labels.
+
+For a simple SIP call from A to B, the track mapping depends on which leg you
+select for transcription:
+
+| Selected leg | `inbound` track | `outbound` track |
+| --- | --- | --- |
+| A, outgoing | A's external-caller phrase | B's business-user phrase |
+| B, incoming | B's business-user phrase | A's external-caller phrase |
+
+Individual-user attribution requires your application's identity mapping.
+Select one leg with both tracks to capture both sides of the conversation.
+
+Use the call/session IDs for live correlation. A recording ID is a separate
+identifier; link recording metadata when a recording is available.
+
+## 4. Stop transcription
+
+Transcription stops when the call hangs up. To stop earlier, send
+`POST /v2/calls/{call_control_id}/actions/transcription_stop`. Continue processing
+results already in flight and use event IDs to discard duplicate deliveries.
+Keep correlation state after hangup because final transcripts can arrive after
+the hangup webhook. Do not discard late results solely because the call has ended.
+
+## 5. Verify the integration
+
+### Check transcript events in the Portal
+
+You can inspect individual transcript events in the Telnyx Mission Control
+Portal:
+
+1. Open **Debugging → Webhook Deliveries**.
+2. Select **Filters** and set the time range for your call.
+3. Enter `call.transcription` in the **Webhook** field and select **Apply Filters**.
+
+<img src="_images/real-time-transcription-webhook-filters.png" alt="Webhook Deliveries in the Telnyx Portal with Filters selected and call.transcription entered in the Webhook field" width="3840" height="1746" />
+
+[View full-size image](_images/real-time-transcription-webhook-filters.png)
+
+*Filter webhook deliveries by event name to find transcription updates.*
+
+4. Open a matching delivery and inspect **Payload**. Under `transcription_data`,
+   check `transcript`, `transcription_track`, and `is_final`.
+5. Match `call_session_id` and `call_leg_id` to the call you are investigating.
+   To narrow the results to one call, filter the webhook contents by its session ID.
+
+Each delivery contains an individual update. Your application combines those
+updates into the conversation transcript. See
+[Telnyx Debugging Tools](https://support.telnyx.com/en/articles/4304872-telnyx-debugging-tools)
+for more about inspecting webhook contents and delivery status.
+
+### Test both directions
+
+Place one inbound and one outbound test call. Speak a distinct phrase from each
+side and confirm that:
+
+1. The application receives the answered event and starts transcription once.
+2. Both phrases appear, with the expected track-to-party mapping.
+3. Interim and final results arrive for the selected engine.
+4. Each result correlates to the intended call and leg.
+5. A call excluded by the selection rules does not start transcription.
+6. Transcription ends after hangup, and no active session remains.
+
+If the start command succeeds but no text arrives, inspect webhook deliveries,
+confirm speech reaches the call in both directions, and check the selected
+engine and language. For rejected commands, verify account ownership, the
+answered-call state, and that the call-control ID came from the same live call.
