@@ -76,9 +76,10 @@ Telnyx welcomes responsible security research on our products and infrastructure
 - `api-mtls.telnyx.com`
 - `sip.telnyx.com` and regional SIP endpoints (`sip.telnyx.eu`, `sip.telnyx.com.au`, `sip.telnyx.ca`, `sip.telnyx.me`, `sip.telnyx.asia`)
 - `sms.telnyx.com`, `video.telnyx.com`, `pbx.telnyx.com`, `webrtc.telnyx.com`
-- `flow.telnyx.com`
 
 **Out of scope:** Third-party services and integrations, physical security, social engineering against employees, and denial-of-service testing.
+
+We welcome good-faith reports about Telnyx assets not listed above and will review them. Safe Harbor applies to these reports as long as you follow the Rules below, but they are not eligible for rewards.
 
 ## What We’re Looking For
 
@@ -122,6 +123,7 @@ Researchers must follow these rules:
 * Test only against your own accounts
 * Do not disclose the issue publicly before Telnyx has had reasonable time to remediate
 * Stop and report immediately if you encounter customer data
+* Do not use, test, or retain any credentials, tokens, or keys you discover. Report them immediately; you do not need to show further impact.
 
 ## Rewards
 
@@ -139,5 +141,7 @@ Send security reports to **security@telnyx.com** with the subject:
 
 Telnyx will not pursue legal action against researchers who act in good faith, follow this policy, and report findings to Telnyx before any public disclosure.
 
-*Last updated: November 2026 · Questions? security@telnyx.com*
+Reports are evaluated under the version of this policy in effect at the time of submission.
+
+*Last updated: December 2026 · Questions? security@telnyx.com*
 ​
