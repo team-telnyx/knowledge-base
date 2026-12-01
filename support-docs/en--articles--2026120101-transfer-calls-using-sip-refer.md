@@ -19,6 +19,8 @@ Your phone system must support SIP REFER and transfer-status notifications throu
 
 For an inbound call, caller A calls your Telnyx number B. Telnyx delivers the call to your phone system, which sends a REFER on the active call to transfer A to destination C.
 
+![Inbound SIP REFER flow showing A calling B through Telnyx, B sending REFER, and Telnyx creating a new leg to C with the requested TLS and SRTP settings.](_images/sip-refer-transfer-flow.svg)
+
 For an outbound call, your phone system A calls customer B. Your phone system can then send a REFER to transfer B to destination C.
 
 The `Refer-To` header identifies the transfer destination. For a SIP destination, it can contain a URI such as:
