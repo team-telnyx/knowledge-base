@@ -137,10 +137,6 @@ If you attempt to register via our high volume short duration domain, you will r
 
 ## **Special Notes on SIP Registration**
 
-![Breaking Line](_images/682991ade0be9812.png)
-
-For credential-based SIP Connections, SIP registration is required for receiving **new inbound calls** at the registered endpoint. You may come across scenarios where you are able to make outbound calls from your numbers associated with the credential based SIP Connection but outbound calling does not require SIP registration. To receive inbound calls, please ensure your system is registered to our SIP domains and use a low expiry refresh of around 180 seconds. This allows more frequent SIP Register requests so we can know where you are and where to route calls (via the address of record AOR on file). At the same time, you should monitor the trunks status and attempt a soft reload of the system in-case you are seeing the trunk status as down. Once a SIP Registrations expiry time is met, and we do not receive further SIP Register requests, we will no longer hold the AOR on file and can not route inbound calls to you. This is why we recommend a lower expiry time set. Often, a full restart of the phone system can resolve SIP Registration problems as well. It's always a good idea to take a network capture trace on the LAN in order to review the SIP behaviour - we'd be happy to help review the captures if you can share them.
-​
-Outbound calling requires **SIP authentication** for credential based SIP Connections. When you make an outbound call from a credential based SIP Connection, our system will issue a SIP 407 proxy authentication response - challenging you to verify who you are. You verify who you are by sending a new SIP INVITE with your SIP Connections credentials (username + password) hashed. Once we can verify the hash, we'll allow your outbound calls to proceed. This is a great [article](https://andrewjprokop.wordpress.com/2015/01/27/understanding-sip-authentication/) that discusses the authentication process in-depth.
-​
-Again, inbound and outbound are decoupled and use different methods to receive and make calls.
+- **Registration renewal:** For credential-based connections, use an expiry interval of around 180 seconds and renew before it expires to keep the inbound contact current.
+- **Outbound authentication:** Telnyx challenges outbound calls with `407 Proxy Authentication Required`. Your endpoint must resend the INVITE with digest authentication using the connection credentials.
+- **Troubleshooting:** Capture the SIP traffic when registration fails and share it with Telnyx Support. See [Registration status and call availability](#registration-status-and-call-availability) for the effect on new and ongoing calls.
