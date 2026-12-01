@@ -49,6 +49,22 @@ It's important to note that the "Localization Settings" in the outbound section 
 
 ---
 
+## Calling from a SIP phone or WebRTC client
+
+You can dial supported emergency numbers directly from a SIP phone or WebRTC client. For example, a WebRTC client can dial `911` using a US caller ID.
+
+Use the phone number registered for emergency calling as your caller ID. For WebRTC, set this number in `callerNumber` using `+E.164` format.
+
+Use a caller ID from the country whose emergency service you need. Dialing Spain's `112` with a US caller ID, or `911` with a UK caller ID, does not qualify as an emergency call for that caller ID's country. The call may fail.
+
+## Emergency calls and outbound parking
+
+Emergency calls bypass Park Outbound Calls and proceed without waiting for a command from your application, even if its webhook is unavailable. Use a caller ID from the country whose emergency service you need.
+
+## Calling through the Voice API
+
+Emergency calls cannot be placed using the [Voice API Dial command](https://developers.telnyx.com/api-reference/call-commands/dial). Dial the emergency number directly from your SIP phone or WebRTC client.
+
 ## What number format should you use to dial Emergency Services?
 
 Emergency service numbers are local numbers that were only planned to be available in each country and not available for international dialing. As such they do not support +E.164 or E.164 international formats.
