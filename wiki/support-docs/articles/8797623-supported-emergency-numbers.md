@@ -19,13 +19,7 @@ Here you can find the complete list of emergency numbers supported by Telnyx on 
 
 ## Telnyx: Emergency Numbers Supported by Country
 
-This list includes supported emergency numbers and other short or special numbers by country. Use a caller ID from the country whose emergency service you need.
-
-Calls recognized as emergencies bypass Park Outbound Calls and the outbound voice profile destination allowlist, maximum destination rate, and daily spend limit, including after the daily spend limit is reached.
-
-Being listed here does not mean every number receives these emergency exemptions. Non-emergency special numbers, such as US `711`, remain parked when Park Outbound Calls is enabled. US and Canada `933` emergency-address test calls bypass parking.
-
-For details, see [SIP Connection Settings](https://support.telnyx.com/en/articles/4351104-sip-connection-settings) and the [Emergency Calling FAQ](https://support.telnyx.com/en/articles/2026120101-emergency-calling-faq).
+This is the complete list of emergency numbers supported by Telnyx's platform.
 
 To learn more about what's the correct format for dialing these numbers please read this article about [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
 

@@ -51,14 +51,6 @@ Use this section if your Telnyx number has a fixed emergency address assigned to
 
 A successful `933` test confirms the address associated with the test call. It does not dispatch emergency services.
 
-## Testing with Park Outbound Calls enabled
-
-In the US and Canada, dial `933` from your SIP phone or WebRTC client using the number registered for emergency calling.
-
-The test should connect without your application sending any commands, even when Park Outbound Calls is enabled. Listen to the announcement and confirm that it reads the correct address.
-
-If the call keeps ringing or reads an incorrect address, contact Support with your phone number, connection ID, and the test date and time.
-
 ## Caller ID requirements
 
 For E911 and `933` testing, the caller ID presented to Telnyx must be the Telnyx number that has E911 enabled.
