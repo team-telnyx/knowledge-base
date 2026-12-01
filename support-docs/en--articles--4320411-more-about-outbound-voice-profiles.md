@@ -77,6 +77,12 @@ Below that we have 3 options: **Channel Limit, Max Destination Rate** and **Enab
 
 ​**Enable Daily Spend Limit Per Connection:** Define the maximum amount of money that can be spent on outbound calls per day for each connection associated with this outbound profile. A day will reset at 00:00:00 UTC. Once spending on a connection has exceeded the specific threshold, outbound calls will be blocked on the connection and an email notification will be delivered to the account owner.
 
+### Emergency calls
+
+Supported emergency calls are exempt from the allowed-destination, maximum destination rate, and daily spend restrictions. They can still be placed after the daily spend limit has been reached.
+
+Use a valid caller ID for the country whose emergency service you need. See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
+
 The final options under Advanced settings pertain to our **Call Recording** feature.
 
 ## **Record Outbound Calls**

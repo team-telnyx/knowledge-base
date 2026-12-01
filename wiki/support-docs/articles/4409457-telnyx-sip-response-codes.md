@@ -143,7 +143,9 @@ You are attempting to make an outbound call with a caller ID of a number which b
 
 ### D37 - 403 Emergency calls not authorized with call control D37
 
-Emergency outbound calls aren't authorized using our call control product.
+Emergency calls cannot be placed using the Voice API Dial command. You can dial supported emergency numbers directly from a SIP phone or WebRTC client.
+
+See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
 
 ### D38 - 403 Connection has no Outbound Profile assigned D38
 
