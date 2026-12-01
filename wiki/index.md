@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-11-25T10:48:15Z
+updated_at: 2026-12-01T13:07:04Z
 ---
 
 # Telnyx Knowledge Base
@@ -2027,7 +2027,7 @@ updated_at: 2026-11-25T10:48:15Z
 
 - [Appeal Level 2 Verification Status](support-docs/articles/8269305-appeal-level-2-verification-status.md) — Unlock Telnyx platform potential with Level 2 Verification. See Telnyx guidance and requirements Learn more about Appeal Level 2 Verification Status with.
 
-- [Real-Time Transcription](support-docs/articles/8292490-real-time-transcription.md) — Enable real-time transcription for calls with Telnyx. See Telnyx guidance and requirements Learn more about Real-Time Transcription with Telnyx.
+- [Add real-time transcription to your Telnyx calls](support-docs/articles/8292490-real-time-transcription.md) — Bring the content of your phone calls into your business applications. Live transcripts can help a support team follow a customer conversation, give an assistant context for suggested answers, or provide the text for a call summary and CRM notes.
 
 - [Bundles & Bundle Pricing](support-docs/articles/8340760-bundles-bundle-pricing.md) — Discover Telnyx's bundle pricing. See Telnyx guidance and requirements Learn more about Bundles & Bundle Pricing with Telnyx.
 
