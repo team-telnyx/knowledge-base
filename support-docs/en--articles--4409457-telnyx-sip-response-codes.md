@@ -145,7 +145,9 @@ You are attempting to make an outbound call with a caller ID of a number which b
 
 ### D37 - 403 Emergency calls not authorized with call control D37
 
-Emergency outbound calls aren't authorized using our call control product.
+Emergency calls cannot be placed using the Voice API Dial command. You can dial supported emergency numbers directly from a SIP phone or WebRTC client.
+
+See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
 
 ### D38 - 403 Connection has no Outbound Profile assigned D38
 
@@ -243,7 +245,7 @@ Please contact Telnyx support at [support@telnyx.com](mailto:support@telnyx.com)
 
 **D59 -** *404 The special call is not supported D59*
 
-This error occurs when a call to a short or special number is not supported by the originating number’s country or region. For instance, a caller from France (+34xx) dialing 911 (a US emergency number) would trigger this error, as 911 is not recognized as a valid number for French origin numbers.
+This error occurs when a call to a short or special number is not supported from the originating number. This can happen when the destination is unsupported or no supported provider is available for the call. For example, calling US 911 with a French caller ID (+33) may return D59 because 911 is not supported as an emergency number for French caller IDs.
 
 ---
 
