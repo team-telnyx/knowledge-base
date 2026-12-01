@@ -241,7 +241,7 @@ Please contact Telnyx support at [support@telnyx.com](mailto:support@telnyx.com)
 
 **D59 -** *404 The special call is not supported D59*
 
-This error occurs when a call to a short or special number is not supported by the originating number’s country or region. For instance, a caller from France (+34xx) dialing 911 (a US emergency number) would trigger this error, as 911 is not recognized as a valid number for French origin numbers.
+This error occurs when a call to a short or special number is not supported from the originating number. This can happen when the destination is unsupported or no supported provider is available for the call. For example, calling US 911 with a French caller ID (+33) may return D59 because 911 is not supported as an emergency number for French caller IDs.
 
 ---
 

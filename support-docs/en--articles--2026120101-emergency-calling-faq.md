@@ -41,7 +41,13 @@ Present your caller ID separately in `+E.164` format, such as `+12125550100`. [D
 
 Emergency calls cannot be placed using the Voice API Dial command. Attempts return `D37`.
 
-Dial the emergency number directly from your SIP phone or WebRTC client. [Telnyx SIP Response Codes](https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes)
+Dial the emergency number directly from your SIP phone or WebRTC client. [Dial API reference](https://developers.telnyx.com/api-reference/call-commands/dial) · [Telnyx SIP Response Codes](https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes)
+
+### What does error D59 mean?
+
+`D59` means the short or special number is not supported from the originating number. This can happen when the destination is unsupported or no supported provider is available for the call.
+
+For example, calling US `911` with a French caller ID (`+33`) may return `D59`. Use a caller ID from the country whose emergency service you need and dial a supported emergency number for that country. [Telnyx SIP Response Codes](https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes)
 
 ## Outbound parking and restrictions
 
@@ -174,3 +180,11 @@ If the Portal or API prevents you from completing the action, contact Support wi
 ### What information should I provide when reporting a problem?
 
 Include the phone number and caller ID used, country and dialed number, connection ID, device or SDK, test time with time zone, SIP Call-ID if available, and the error or announcement you received. Describe the address you expected and any recent configuration changes.
+
+## Related articles
+
+- [Supported Emergency Numbers](https://support.telnyx.com/en/articles/8797623-supported-emergency-numbers)
+- [E911 Setup Guide](https://support.telnyx.com/en/articles/1130683-e911-setup-guide)
+- [Register E911 addresses](https://support.telnyx.com/en/articles/1130647-register-e911-addresses)
+- [Dynamic E911 developer documentation](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911)
+- [Emergency Services and IPND in Australia](https://support.telnyx.com/en/articles/9039036-emergency-services-and-ipnd-in-australia)
