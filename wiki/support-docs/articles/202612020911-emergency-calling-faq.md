@@ -1,11 +1,14 @@
 ---
-source_url: "https://support.telnyx.com/en/articles/2026120101-emergency-calling-faq"
 title: "Emergency Calling with Telnyx — Frequently Asked Questions"
-description: "Answers to common questions about emergency calling from SIP phones and WebRTC clients, caller ID, outbound parking, location, notifications, and testing."
-collection_path: "1513232-guide-to-telnyx-e911-services"
-updated_at: "2026-12-01"
-modified_at: "2026-12-01"
+summary: "This guide covers emergency calling from SIP phones and WebRTC clients, including caller ID, outbound parking, location, notifications, and testing."
+sources:
+- url: "https://support.telnyx.com/en/articles/202612020911-emergency-calling-faq"
+updated_at: 2026-12-01T00:00:00Z
+tags: [support-docs]
+source_path: "support-docs/en--articles--202612020911-emergency-calling-faq.md"
+generated_by: incremental-support-docs-wiki
 ---
+<!-- generated_from=support-docs/en--articles--202612020911-emergency-calling-faq.md -->
 
 # Emergency Calling with Telnyx — Frequently Asked Questions
 

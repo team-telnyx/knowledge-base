@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-02T21:32:04Z
+updated_at: 2026-12-02T21:34:37Z
 ---
 
 # Telnyx Knowledge Base
@@ -2184,3 +2184,5 @@ updated_at: 2026-12-02T21:32:04Z
 - [Transfer calls using SIP REFER](support-docs/articles/2026120101-transfer-calls-using-sip-refer.md) — SIP REFER lets your phone system ask Telnyx to transfer a participant in an active call to another destination. This guide explains the transfer flow, status notifications, caller ID options, and encryption settings for the transferred leg.
 
 - [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/2026120101-emergency-calling-faq.md) — This guide covers emergency calling from SIP phones and WebRTC clients, including caller ID, outbound parking, location, notifications, and testing.
+
+- [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/202612020911-emergency-calling-faq.md) — This guide covers emergency calling from SIP phones and WebRTC clients, including caller ID, outbound parking, location, notifications, and testing.
