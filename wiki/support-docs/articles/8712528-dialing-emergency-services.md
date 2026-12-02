@@ -63,6 +63,12 @@ Emergency calls bypass Park Outbound Calls and proceed without waiting for a com
 
 Emergency calls cannot be placed using the [Voice API Dial command](https://developers.telnyx.com/api-reference/call-commands/dial). Dial the emergency number directly from your SIP phone or WebRTC client.
 
+## Outbound voice profile limits
+
+On SIP trunking, calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass the daily spend block and the maximum destination rate check. These calls can still be placed after the daily spend limit has been reached.
+
+See [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) for details on both settings and [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service) for routine `933` testing.
+
 ## What number format should you use to dial Emergency Services?
 
 Emergency service numbers are local numbers that were only planned to be available in each country and not available for international dialing. As such they do not support +E.164 or E.164 international formats.
