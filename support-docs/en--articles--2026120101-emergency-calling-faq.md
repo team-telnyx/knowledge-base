@@ -63,12 +63,12 @@ Telnyx handles a supported emergency call dialed directly from the phone or WebR
 
 ### Can outbound voice profile restrictions block an emergency call?
 
-Calls recognized as supported emergencies are exempt from these restrictions.
+Calls recognized as supported emergencies are exempt from these restrictions. This includes supported emergency-test calls to `933` in the US and Canada.
 
 | Setting | Emergency calling behavior |
 | --- | --- |
 | Allowed destinations — `whitelisted_destinations` | The destination allowlist does not block the emergency call. |
-| Maximum destination rate — `max_destination_rate` | The maximum destination rate does not block the emergency call. |
+| Maximum destination rate — `max_destination_rate` | The maximum destination rate check is skipped. No per-minute rate is compared against the cap, so the cap does not cause a `D24` rejection. |
 | Daily spend limit — `daily_spend_limit_enabled` | The emergency call can still be placed after the daily spend limit has been exceeded. |
 
 These exemptions apply when the call is recognized as an emergency for your caller ID's country.
