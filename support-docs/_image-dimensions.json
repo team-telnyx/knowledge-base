@@ -5894,5 +5894,9 @@
   "1130656-inbound-cnam-options.png": {
     "width": 396,
     "height": 215
+  },
+  "sip-refer-transfer-flow.svg": {
+    "height": 500,
+    "width": 880
   }
 }

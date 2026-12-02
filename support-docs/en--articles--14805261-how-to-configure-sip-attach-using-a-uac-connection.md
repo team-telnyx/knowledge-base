@@ -118,14 +118,14 @@ These fields configure how Telnyx registers with your external PBX.
 | **Outbound proxy** | No | SIP proxy for routing outbound requests through an intermediary, if required. |
 | **Expiration (sec)** | No | Requested registration expiry in seconds. Your PBX may negotiate a different expiry, so this is not an exact refresh schedule. |
 | **Transport** | No | UDP, TCP, or TLS. **Must match your PBX configuration.** |
-| **Secure media** | No | Auto, Always, or Never. Controls media encryption for calls from Telnyx to your PBX. See Secure Media below. |
+| **Media encryption** | No | Auto, Always, or Never. Controls media encryption for calls from Telnyx to your PBX. See Secure Media below. |
 | **User-Agent** | No | Optional custom SIP User-Agent for requests to your PBX. Up to 256 characters. See Custom User-Agent Header below for availability, validation, and API reset instructions. |
 
 Click Next.
 
 ## Secure Media
 
-When available for your account, **Secure media** appears under **UAC Settings → External UAC settings**. Select the option that matches your PBX's media configuration, then save the connection.
+When available for your account, **Media encryption** appears in the **External UAC** card on the **UAC Settings** tab. Select the option that matches your PBX's media configuration, then save the connection.
 
 | Option | With TLS signaling | With UDP or TCP signaling |
 | --- | --- | --- |
@@ -141,7 +141,41 @@ To return to transport-based behavior, select **Auto**. If the control is not vi
 
 After saving, allow time for the configuration to propagate and place a new test call. Confirm audio in both directions. A successful registration alone does not confirm media compatibility. If calls fail or audio is missing, check that your PBX supports the chosen mode and that the media ports are reachable.
 
-For API configuration and the `external_uac_settings.secure_media` field, see [UAC connection media settings](https://developers.telnyx.com/docs/voice/uac-connections#media-encryption-toward-the-pbx).
+### Choose an SRTP cipher suite
+
+When available for your account, the **Media encryption** section also includes **Media encryption method** and **SRTP cipher suite**.
+
+1. Open your UAC connection and select **UAC Settings**.
+2. In the **External UAC** card, find **Media encryption**. Choose **Always**, or **Auto** with **TLS** transport, to use encrypted media toward your PBX.
+3. Set **Media encryption method** to **SRTP**. DTLS-SRTP is not currently available for calls.
+4. Leave **SRTP cipher suite** on **Default suites** unless your PBX requires a specific suite. To restrict negotiation, select the exact suite your PBX supports. Telnyx offers only that suite rather than its default list.
+5. Save the connection. Allow time for the change to take effect, then place a new call and check audio in both directions.
+
+**Selecting a cipher does not turn encryption on.** With **Never**, or **Auto** over UDP/TCP, calls use plain RTP. The method and cipher remain editable and saved, but are not used. They apply again when the mode and transport require encrypted media.
+
+To remove a specific cipher restriction, select **Default suites** and save. This restores Telnyx's default suite list; it does not change the encryption mode.
+
+#### Cipher choices
+
+The selector offers the following values. Your PBX must support the selected suite; availability in the selector does not establish compatibility with every PBX.
+
+- `AEAD_AES_256_GCM_8`
+- `AEAD_AES_256_GCM`
+- `AEAD_AES_128_GCM_8`
+- `AEAD_AES_128_GCM`
+- `AES_CM_256_HMAC_SHA1_80`
+- `AES_CM_192_HMAC_SHA1_80`
+- `AES_CM_128_HMAC_SHA1_80`
+- `AES_CM_256_HMAC_SHA1_32`
+- `AES_CM_192_HMAC_SHA1_32`
+- `AES_CM_128_HMAC_SHA1_32`
+- `AES_CM_128_NULL_AUTH`
+
+`AES_CM_128_NULL_AUTH` encrypts media without SRTP message authentication. Use it only when your PBX configuration specifically requires it.
+
+If a call fails or has no audio after choosing a suite, confirm the PBX's SRTP configuration and media-port access. Restore **Default suites** and test again to check whether the single-suite restriction caused the problem. Registration success alone does not confirm that media works.
+
+For API configuration of the encryption mode, method, and cipher suite, see [UAC connection media settings](https://developers.telnyx.com/docs/voice/uac-connections#media-encryption-toward-the-pbx).
 
 ## Custom User-Agent Header
 
