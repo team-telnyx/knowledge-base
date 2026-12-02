@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="title desc">
+  <title id="title">Inbound SIP REFER transfer from caller A through Telnyx and phone system B to destination C</title>
+  <desc id="desc">A calls B through Telnyx. B sends a REFER to Telnyx naming C. Telnyx sends a new INVITE to C, applying any requested TLS and SRTP parameters to that new leg. Telnyx reports transfer status to B through NOTIFY.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#253b36"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#006d55"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172e28; font-size: 15px; }
+      .name { font-size: 16px; font-weight: 700; }
+      .small { font-size: 13px; }
+      .line { stroke: #253b36; stroke-width: 2; marker-end: url(#arrow); }
+      .lifeline { stroke: #9caca6; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="878" height="498" rx="12" fill="#ffffff" stroke="#d7e2dc"/>
+  <rect x="25" y="25" width="140" height="58" rx="8" fill="#eef5f1"/>
+  <rect x="228" y="25" width="140" height="58" rx="8" fill="#d9f4e7"/>
+  <rect x="435" y="25" width="170" height="58" rx="8" fill="#eef5f1"/>
+  <rect x="675" y="25" width="180" height="58" rx="8" fill="#eef5f1"/>
+  <text x="95" y="60" text-anchor="middle" class="name">Caller A</text>
+  <text x="298" y="60" text-anchor="middle" class="name">Telnyx</text>
+  <text x="520" y="60" text-anchor="middle" class="name">Phone system B</text>
+  <text x="765" y="60" text-anchor="middle" class="name">Destination C</text>
+  <path d="M95 92V445M298 92V445M520 92V445M765 92V445" class="lifeline"/>
+  <text x="196" y="115" text-anchor="middle">Call to B</text>
+  <path d="M95 127H298" class="line"/>
+  <text x="409" y="153" text-anchor="middle">Deliver call to B</text>
+  <path d="M298 165H520" class="line"/>
+  <text x="308" y="198" text-anchor="middle" class="small">A and B have an established call through Telnyx</text>
+  <text x="409" y="238" text-anchor="middle">REFER naming C</text>
+  <path d="M520 250H298" class="line"/>
+  <rect x="314" y="277" width="433" height="83" rx="8" fill="#e9f8ef"/>
+  <text x="529" y="300" text-anchor="middle" font-weight="700">New INVITE to C</text>
+  <path d="M298 313H765" stroke="#006d55" stroke-width="2.5" marker-end="url(#green-arrow)"/>
+  <text x="529" y="338" text-anchor="middle" class="small">transport=tls → TLS signaling</text>
+  <text x="529" y="354" text-anchor="middle" class="small">secure=srtp → required SRTP media</text>
+  <text x="409" y="400" text-anchor="middle">NOTIFY transfer status</text>
+  <path d="M298 412H520" class="line"/>
+  <text x="440" y="472" text-anchor="middle" class="small">Simplified inbound transfer flow. Status notifications can occur during the transfer attempt.</text>
+</svg>
