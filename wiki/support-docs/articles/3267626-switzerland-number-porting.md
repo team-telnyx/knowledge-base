@@ -24,6 +24,12 @@ Here you will find the requirements for Switzerland number portability. See Teln
 3. VAT / TAX ID
 4. Proof of address dated within 3 Months of request (Latest invoice/Utility Bill/Insurance)
 
+## Business ports — signing requirements
+
+If your company is registered in the Swiss Commercial Register (Zefix) with joint signing authority (two signatures required), the LOA must be signed by both authorized signers. Ports submitted with only one signature will be rejected.
+
+Before submitting, check your company's entry at [zefix.ch](https://www.zefix.ch). This follows Swiss law (Code of Obligations, Art. 718a and 719). Carriers such as Swisscom and Colt strictly enforce it.
+
 ## Porting Toll-free Numbers
 
 1. LOA (porting wish date must be mentioned)
