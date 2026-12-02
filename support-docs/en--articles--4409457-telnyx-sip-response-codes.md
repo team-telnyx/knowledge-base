@@ -103,6 +103,8 @@ User, outbound voice profile or SIP Connection **channel limits** have been exce
 
 This is when you dial a number in which the rate per minute exceeds the maximum rate per minute set on your outbound voice profile. Please increase the rate per minute on your [outbound voice profile settings](https://portal.telnyx.com/#/app/outbound-profiles).
 
+Calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass the maximum destination rate check. No per-minute rate is compared against that cap, so the cap does not cause a `D24` rejection for these calls. See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
+
 ### D25 - 403 Unable to locate an account/number using IP #{caller\_ip} and username #{username} D25
 
 We are unable to locate account/number with the IP and username used in your SIP INVITE to our system. Please reach out to support for further assistance.
@@ -286,6 +288,14 @@ Inbound calls calls to Telnyx numbers with status `requirement-info-pending` or 
 ### D7 - 403 Connection has no Outbound Profile assigned D7
 
 The SIP Connection does not have an outbound voice profile associated with it. Please ensure you associate an [outbound voice profile](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) in order for calls to be terminated.
+
+### D7 - 403 Daily OB profile limit exceeded D7
+
+The connection has exceeded the daily spend limit configured on its outbound voice profile. This response blocks ordinary outbound calls. Check the SIP reason phrase to distinguish this spend-limit response from the missing-profile response above, which also uses `D7`.
+
+Calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass this daily spend block.
+
+See [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) for the limit settings and [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services) for emergency calling requirements.
 
 ---
 
