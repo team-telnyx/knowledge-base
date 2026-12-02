@@ -91,4 +91,4 @@ You can still use a tech prefix to dial so long as you're not including anything
 
 So make sure you've registered an address for use in Emergency Services on all numbers you're going to use to use to dial Emergency Services from.
 
-Per regulation we will always allow calls to Emergency Services regardless of the fact that they are dialing with or without a caller id that has a registered address. For security reasons you can't disable dialing to Emergency Numbers.
+A missing registered emergency address does not, by itself, prevent a supported emergency call. You must still use a valid caller ID for the country whose emergency service you need. For security reasons you can't disable dialing to Emergency Numbers.
