@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-01T21:07:20Z
+updated_at: 2026-12-03T12:38:18Z
 ---
 
 # Telnyx Knowledge Base
@@ -729,7 +729,6 @@ updated_at: 2026-12-01T21:07:20Z
 
 - [Accessing Canadian LRN Data](support-docs/articles/13795700-accessing-canadian-lrn-data.md) — Canadian LRN (Local Routing Number) data is subject to regulatory restrictions and is not freely available. See Telnyx guidance and requirements.
 
-- [\[BETA\] How to Verify Phone Numbers Using DTMF \(Press 1 to Verify\)](support-docs/articles/13854980-beta-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify.md) — Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1… See Telnyx guidance and requirements.
 
 - [What is WhatsApp Business Platform?](support-docs/articles/13986480-what-is-whatsapp-business-platform.md) — Learn what WhatsApp Business Platform is and how Telnyx integrates with it as a Business Solution Provider. See Telnyx guidance and requirements.
 
@@ -2182,3 +2181,5 @@ updated_at: 2026-12-01T21:07:20Z
 - [Zimbabwe DID Requirements](support-docs/articles/6683505-zimbabwe-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Zimbabwe. See Telnyx guidance and requirements.
 
 - [Transfer calls using SIP REFER](support-docs/articles/2026120101-transfer-calls-using-sip-refer.md) — SIP REFER lets your phone system ask Telnyx to transfer a participant in an active call to another destination. This guide explains the transfer flow, status notifications, caller ID options, and encryption settings for the transferred leg.
+
+- [How to Verify Phone Numbers Using DTMF \(Press 1 to Verify\)](support-docs/articles/13854980-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify.md) — Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1… See Telnyx guidance and requirements.
