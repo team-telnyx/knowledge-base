@@ -1,6 +1,6 @@
 ---
 title: "Angola DID requirements"
-summary: "Angola currently does not have any specific docs to obtain local numbers. See Telnyx guidance and requirements."
+summary: "Here you will find a detailed list of requirements to acquire numbers in Angola. See Telnyx guidance and requirements."
 sources:
 - url: "https://support.telnyx.com/en/articles/6129696-angola-did-requirements"
 updated_at: 2026-07-08T00:00:00Z
@@ -12,34 +12,31 @@ generated_by: incremental-support-docs-wiki
 
 # Angola DID requirements
 
-Angola currently does not have any specific docs to obtain local numbers. See Telnyx guidance and requirements.
+Here you will find a detailed list of requirements to acquire numbers in Angola. See Telnyx guidance and requirements.
 
 
 
 
 ## DID Number Requirements for Angola
+In order to purchase an Angola number you will need to provide the following:
+
+
 
 ## **Local numbers in Angola**
 
 For **personal identity** verification:
-
-\* Name, last name
-
-\* Contact phone number
-
-\* Passport or ID copy
+* Name, last name
+* Contact phone number
+* Passport or ID copy
 
 For **business identity** verification:
-
-\* Company name
-
-\* Contact phone number
-
-\* Company registration certificate
+* Name, last name of an authorized representative
+* Company name
+* Contact phone number
+* Company registration certificate
 
 For **address** verification:
-
-\* Address Worldwide (street, building number, postal code, city and country)
+* Address Worldwide (street, building number, postal code, city and country)
 
 ## Purchasing Angola DIDs
 

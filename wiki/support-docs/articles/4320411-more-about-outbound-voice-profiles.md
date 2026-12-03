@@ -73,7 +73,15 @@ Below that we have 3 options: **Channel Limit, Max Destination Rate** and **Enab
 
 **Max Destination Rate:** Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. For example, if you set the rate limit to $0.5 and then attempt to call a destination whose per-minute rate is greater than 50 cents the call will be rejected.
 
-​**Enable Daily Spend Limit Per Connection:** Define the maximum amount of money that can be spent on outbound calls per day for each connection associated with this outbound profile. A day will reset at 00:00:00 UTC. Once spending on a connection has exceeded the specific threshold, outbound calls will be blocked on the connection and an email notification will be delivered to the account owner.
+​**Enable Daily Spend Limit Per Connection:** Define the maximum amount of money that can be spent on outbound calls per day for each connection associated with this outbound profile. A day will reset at 00:00:00 UTC. Once spending on a connection has exceeded the specific threshold, ordinary outbound calls will be blocked on the connection and an email notification will be delivered to the account owner.
+
+### Emergency calls
+
+On SIP trunking, calls Telnyx recognizes as emergency or emergency-test calls are exempt from the allowed-destination, maximum destination rate, and daily spend restrictions. This includes `911` and `933` where supported.
+
+These calls can still be placed after the connection's daily spend limit has been exceeded. The maximum destination rate check is skipped: no per-minute rate is compared against the cap, so the cap does not cause a `D24` rejection.
+
+Use a valid caller ID for the country whose emergency service you need. See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
 
 The final options under Advanced settings pertain to our **Call Recording** feature.
 

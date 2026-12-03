@@ -108,6 +108,9 @@ The settings available are as follows:
 * ## **Caller ID Override**
 
   Users have a choice of always overriding the caller ID for all outbound calls, overriding the caller ID for normal calls or overriding the caller ID for emergency calls. Example, if you have "Emergency Only" enabled with the caller ID you prefer, and a caller dials 911, we'll make sure to convert the caller ID provided in your SIP INVITE to the one defined your SIP Connection.
+  For emergency calls, configure your phone or WebRTC client to send the phone number registered for emergency calling. Check your Caller ID Override settings to ensure they use the intended callback number.
+
+  See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
 * ## **(FAX Settings) T.38 Re-invite Initiated By**
 
   Specifically for fax machines sending outbound faxes. By default this is set to Telnyx. However, users can choose "Customer" to initiate the SIP reINVITE for T.38 depending on their use case, or "Disabled".
