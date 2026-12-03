@@ -49,6 +49,28 @@ It's important to note that the "Localization Settings" in the outbound section 
 
 ---
 
+## Calling from a SIP phone or WebRTC client
+
+You can dial supported emergency numbers directly from a SIP phone or WebRTC client. For example, a WebRTC client can dial `911` using a US caller ID.
+
+Use the phone number registered for emergency calling as your caller ID. For WebRTC, set this number in `callerNumber` using `+E.164` format.
+
+Use a caller ID from the country whose emergency service you need. Dialing Spain's `112` with a US caller ID, or `911` with a UK caller ID, does not qualify as an emergency call for that caller ID's country. The call may fail.
+
+## Emergency calls and outbound parking
+
+Emergency calls bypass Park Outbound Calls and proceed without waiting for a command from your application, even if its webhook is unavailable. Use a caller ID from the country whose emergency service you need.
+
+## Calling through the Voice API
+
+Emergency calls cannot be placed using the [Voice API Dial command](https://developers.telnyx.com/api-reference/call-commands/dial). Dial the emergency number directly from your SIP phone or WebRTC client.
+
+## Outbound voice profile limits
+
+On SIP trunking, calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass the daily spend block and the maximum destination rate check. These calls can still be placed after the daily spend limit has been reached.
+
+See [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) for details on both settings and [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service) for routine `933` testing.
+
 ## What number format should you use to dial Emergency Services?
 
 Emergency service numbers are local numbers that were only planned to be available in each country and not available for international dialing. As such they do not support +E.164 or E.164 international formats.
@@ -71,4 +93,4 @@ You can still use a tech prefix to dial so long as you're not including anything
 
 So make sure you've registered an address for use in Emergency Services on all numbers you're going to use to use to dial Emergency Services from.
 
-Per regulation we will always allow calls to Emergency Services regardless of the fact that they are dialing with or without a caller id that has a registered address. For security reasons you can't disable dialing to Emergency Numbers.
+A missing registered emergency address does not, by itself, prevent a supported emergency call. You must still use a valid caller ID for the country whose emergency service you need. For security reasons you can't disable dialing to Emergency Numbers.
