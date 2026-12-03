@@ -1,8 +1,8 @@
 ---
-title: "[BETA] How to Verify Phone Numbers Using DTMF (Press 1 to Verify)"
+title: "How to Verify Phone Numbers Using DTMF (Press 1 to Verify)"
 summary: "Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1… See Telnyx guidance and requirements."
 sources:
-- url: "https://support.telnyx.com/en/articles/13854980-beta-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify"
+- url: "https://support.telnyx.com/en/articles/13854980-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify"
 updated_at: 2026-07-08T00:00:00Z
 tags: [support-docs]
 source_path: "support-docs/en--articles--13854980-beta-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify.md"
@@ -10,7 +10,7 @@ generated_by: incremental-support-docs-wiki
 ---
 <!-- generated_from=support-docs/en--articles--13854980-beta-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify.md -->
 
-# [BETA] How to Verify Phone Numbers Using DTMF (Press 1 to Verify)
+# How to Verify Phone Numbers Using DTMF (Press 1 to Verify)
 
 Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1… See Telnyx guidance and requirements.
 

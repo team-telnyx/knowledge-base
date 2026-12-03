@@ -44,7 +44,7 @@ Learn how to add a P-Charge-Info SIP header for calls made through your private 
 
 Add a Telnyx token-based authentication header to outbound SIP calls from your FreePBX PBX system.
 
-[[BETA] How to Verify Phone Numbers Using DTMF (Press 1 to Verify)Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1 during a verification call.](https://support.telnyx.com/en/articles/13854980-beta-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify)
+[How to Verify Phone Numbers Using DTMF (Press 1 to Verify)Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1 during a verification call.](https://support.telnyx.com/en/articles/13854980-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify)
 
 [## Configuration Guides](https://support.telnyx.com/en/collections/133118-configuration-guides)
 
