@@ -68,7 +68,7 @@ You will need to make sure that you use a **[voice api application](https://supp
 
 This typical misconception occurs, where customers have a SIP Connection associated with a number that has a webhook url set at the SIP Connection. They receive an inbound call and then attempt to issue the answer command with the call control id from the webhook events.
 
-You will receive an API error "**Can not issue an answer command on an outbound call.**". While the error is misleading, and actively being addressed, the real issue is that commands can only be triggered with our Voice API when a voice api application is associated with the numbers receiving the calls.
+You will receive the API error "**Can not issue an answer command on an outbound call.**". To control incoming calls using the Voice API, associate the receiving phone number with a Voice API application.
 
 Some customers, though, set the webhook url on the SIP Connection because it's a public endpoint that is integrated with their PBX in which they have functions in their PBX which respond over SIP.
 
