@@ -143,7 +143,7 @@ json
 }
 ```
 
-For bulk verification examples and full details, see: [How to Verify Phone Numbers Using DTMF](https://support.telnyx.com/en/articles/13854980-beta-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify)
+For bulk verification examples and full details, see: [How to Verify Phone Numbers Using DTMF](https://support.telnyx.com/en/articles/13854980-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify)
 
 ## Notes
 
