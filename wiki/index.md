@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-03T12:38:18Z
+updated_at: 2026-12-03T20:54:55Z
 ---
 
 # Telnyx Knowledge Base
@@ -1372,7 +1372,7 @@ updated_at: 2026-12-03T12:38:18Z
 
 - [Dinstar C60: Setup & Config](support-docs/articles/6128321-dinstar-c60-setup-config.md) — Learn how to set up and configure the Telco AC-211 SIP ATA in order to use it with your Telnyx account. See Telnyx guidance and requirements.
 
-- [Angola DID requirements](support-docs/articles/6129696-angola-did-requirements.md) — Angola currently does not have any specific docs to obtain local numbers. See Telnyx guidance and requirements.
+- [Angola DID requirements](support-docs/articles/6129696-angola-did-requirements.md) — Here you will find a detailed list of requirements to acquire numbers in Angola. See Telnyx guidance and requirements.
 
 - [Antigua And Barbuda DID Requirements](support-docs/articles/6129704-antigua-and-barbuda-did-requirements.md) — Stay in the loop with the latest requisites for obtaining toll-free numbers in Antigua and Barbuda. See Telnyx guidance and requirements.
 
