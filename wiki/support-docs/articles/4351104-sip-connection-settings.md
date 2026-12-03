@@ -117,13 +117,13 @@ Lastly, there are currently 3 webhook API Versions you can specify:
 
 #### **Emergency Calls and Park Outbound Calls**
 
-When Park Outbound Calls is enabled, calls to emergency numbers (such as `911` in the US) will **not** be parked, they will be routed through the emergency flow as normal, ensuring critical calls always connect.
+Calls to supported emergency numbers bypass Park Outbound Calls. Your SIP phone or WebRTC client can place the call even if your application's webhook is unavailable.
 
-Calls to non-emergency special numbers (such as `711` relay services) **will** be parked, since they are not classified as emergency events.
-The call will remain parked until your Voice API application issues a command, just like any other parked call.
+Use a caller ID from the country whose emergency service you need. For example, use a US caller ID when dialing US `911`.
 
-This behavior is country-scoped: a destination is only treated as an emergency number if it matches an emergency rule for the caller's own country.
-For example, a call to `5555` from a US caller will be parked, even if `5555` falls within a special-number range in another country's rules.
+Non-emergency special numbers, such as `711`, remain parked until your application sends a command.
+
+See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services) for caller ID and dialing requirements.
 
 ## AnchorSite®
 
