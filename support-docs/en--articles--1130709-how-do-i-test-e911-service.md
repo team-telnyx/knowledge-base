@@ -103,10 +103,10 @@ For Dynamic E911 testing:
 
 1. Confirm the dynamic emergency address or endpoint is fully configured and active.
 2. Confirm that your application or SIP platform sends the expected dynamic location information for the call.
-3. Dial `933` through the same call path that will be used for emergency calls.
+3. Dial `933` using the same phone, application, and connection that will be used for emergency calls.
 4. Confirm the readback matches the expected dynamic location for that test.
 
-If the call completes but the location is wrong, treat the test as failed. Correct the location configuration before relying on that call path for emergency calling.
+If the call completes but the location is wrong, treat the test as failed. Correct the location configuration before using that phone, application, and connection for emergency calling.
 
 For implementation details, see Telnyx's Dynamic E911 developer documentation: [`https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911`](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911).
 
