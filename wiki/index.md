@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-03T20:54:55Z
+updated_at: 2026-12-04T00:20:02Z
 ---
 
 # Telnyx Knowledge Base
@@ -2183,3 +2183,5 @@ updated_at: 2026-12-03T20:54:55Z
 - [Transfer calls using SIP REFER](support-docs/articles/2026120101-transfer-calls-using-sip-refer.md) — SIP REFER lets your phone system ask Telnyx to transfer a participant in an active call to another destination. This guide explains the transfer flow, status notifications, caller ID options, and encryption settings for the transferred leg.
 
 - [How to Verify Phone Numbers Using DTMF \(Press 1 to Verify\)](support-docs/articles/13854980-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify.md) — Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1… See Telnyx guidance and requirements.
+
+- [Laos DID Requirements](support-docs/articles/6674799-laos-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Laos. See Telnyx guidance and requirements.
