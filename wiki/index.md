@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-07T14:15:55Z
+updated_at: 2026-12-07T21:50:52Z
 ---
 
 # Telnyx Knowledge Base
@@ -2188,3 +2188,5 @@ updated_at: 2026-12-07T14:15:55Z
 - [Laos DID Requirements](support-docs/articles/6674799-laos-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Laos. See Telnyx guidance and requirements.
 
 - [Ivory Coast DID Requirements](support-docs/articles/6680050-ivory-coast-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Ivory Coast. See Telnyx guidance and requirements.
+
+- [Grenada DID Requirements](support-docs/articles/6670897-grenada-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Grenada. See Telnyx guidance and requirements.
