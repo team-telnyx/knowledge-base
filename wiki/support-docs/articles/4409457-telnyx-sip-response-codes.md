@@ -1,6 +1,6 @@
 ---
 title: "Telnyx SIP Response Codes"
-summary: "This article highlights the SIP response codes Telnyx uses and their unique meanings! See Telnyx guidance and requirements."
+summary: "This article explains the SIP response codes used by Telnyx and what they mean."
 sources:
 - url: "https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes"
 updated_at: 2026-07-08T00:00:00Z
@@ -12,545 +12,450 @@ generated_by: incremental-support-docs-wiki
 
 # Telnyx SIP Response Codes
 
-This article highlights the SIP response codes Telnyx uses and their unique meanings! See Telnyx guidance and requirements.
+This article explains the SIP response codes used by Telnyx and what they mean.
 
 
 
 
 At Telnyx, we have many different situations and settings that can result in a particular SIP response code sent back to your client. We realized that there are so many situations that may result in the same response code, it was necessary to distinguish them so our customers can have further clarity on why some of their calls did not complete as expected.
 
-The aim of this article is to list all the SIP response codes that can be expected and expand on their meaning, along with providing feedback on how to workaround them. We'll also discuss some special cases and include ISDN cause codes and their related hangup reasons.
+The aim of this article is to explain Telnyx SIP response codes and expand on their meaning, along with providing feedback on how to workaround them. We'll also discuss some special cases and include ISDN cause codes and their related hangup reasons.
 
 ## SIP Response Codes
 
-The format of the response codes is as follows: D1X, D2X, D3X...D9X
+The numeric SIP status and the Telnyx identifier describe different parts of a response. For example, in `480 Temporarily Unavailable D20`, `480` is the SIP status and `D20` identifies the Telnyx-specific condition. Use the complete identifier when looking up a response.
 
-These mainly cover 4XX response codes from Telnyx. There are a few errors outside of the DX range such as PX, RX, TX, VX.
+The responses below include customer-facing explanations. Some entries describe successful keepalive responses rather than errors. Response wording can vary, and a Telnyx identifier shown in diagnostics may not appear in the response received by your device.
 
----
+## B codes
 
-## B3
+### B3 — 488 Media Encryption Required B3
 
-### 488 Media Encryption Required B3
+The offered media encryption does not match the connection’s security settings. Configure your SIP device to offer valid, supported encryption that matches the connection’s media-encryption policy.
 
-The connection has been configured to use SRTP media encryption, but the INVITE they are sending doesn't offer encrypted media. To correct this, either configure their SIP devices to offer encrypted media, or disable encrypted media for that SIP connection.
+## C codes
 
-## D1X
+### C48 — 480 Failure to find ipsec tunnel C48
 
-### D1 - 403 User channel limit exceeded D1
+The initial request could not reach the mobile device because its required IPsec tunnel was unavailable. If this error persists, contact Telnyx support to investigate the device's connectivity and registration.
 
-The number of concurrent **outbound** calls for the account is over the limit. This relates to the global account concurrent call limit set in your [outbound voice profile](https://portal.telnyx.com/#/app/outbound-profiles) section. Should you need this increased, please reach out to our support team.
+### C49 — 480 Failure to find ipsec tunnel C49
 
-### D10 - 403 Forbidden D10
+The in-dialog request could not reach the mobile device because its required IPsec tunnel was unavailable. If this error persists, contact Telnyx support to investigate the device's connectivity and registration.
 
-The number of concurrent outbound calls for the user's account is over the limit.
+### C69 — 503 Service Unavailable C69
 
-### D11 - 403 Destination Number #{destination\_number} is invalid D11
+Registration failed because the IPsec tunnel requested by the device could not be established. If registration continues to fail, contact Telnyx support for assistance.
 
-The outbound call was rejected as the destination number is invalid. Please reach out to support if this issue occurs.
+## D codes
 
-### D12 - 403 Destination Number #{destination\_number} is not allowed for service plan #{service\_plan} D12
+### D1 — 403 User channel limit exceeded D1
 
-The destination number is not authorized for the service plan of the OB profile associated with the connection making the call. The customer can change the service plan associated with the OB profile. This is a legacy code and will not be used moving forward. An example is using a legacy service plan such as "US-48/CAN" and attempting to dial Alaska or Hawaii, two states not considered apart of this service plan. The workaround is changing the service plan to International and including America as whitelisted destination in the North American region.
+Your account has reached its concurrent outbound call limit. If you need a higher account limit, contact Telnyx support to request a review.
 
-### D13 - 403 Dialed number #{e164} (pertinent countries: #{pertinent\_countries}) is not included in whitelisted countries: #{whitelisted\_countries} D13
+### D2 — 403 OB profile channel limit exceeded D2
 
-The dialled number is not a number from whitelisted countries present in the outbound voice profile associated with the connection making the call. To solve this, the customer can add the dialled numbers country to the whitelist of the given outbound voice profile.
+Your outbound voice profile has reached its concurrent call limit. Review the limit in the profile's settings.
 
-### D14 - 404 Dialed number is not valid D14
+### D3 — 403 Connection channel limit exceeded D3
 
-Simple put, the number dialed is invalid. We ask that the user verify that calls to this number can be reached outside of our network. There is also this great open source [tool by google](https://libphonenumber.appspot.com/) which can be used to validate whether a number is valid or not.
+Your SIP connection has reached its concurrent outbound call limit. Review the connection's outbound settings.
 
-### D15 - 403 Outbound Profile is disabled D15
+### D4 — 486 User Busy D4
 
-The outbound voice profile associated with the SIP Connection used to place the termination call is not active. Go to your [outbound voice profile](https://portal.telnyx.com/#/app/outbound-profiles) section and ensure the status of the profile is active and in green. If it is, please refresh the status by toggling it off and back on again.
+The destination SIP connection has reached its concurrent inbound call limit. Review the connection's inbound settings.
 
-### D16 - 403 Connection is disabled D16
+### D5 — 486 User Busy D5
 
-The SIP Connection used to place the termination call is not active. Go to your [SIP Connections](https://portal.telnyx.com/#/app/connections) page and ensure the status of the SIP Connection is active and in green. If it is, please refresh the status by toggling it off and back on again.
+The account's applicable inbound channel-billing capacity has been reached.
 
-### D17 - 403 Account is disabled D17
+### D7 — 403 Daily OB profile limit exceeded D7
 
-The Account used to place the termination call is blocked. Please contact support so they can investigate the cause for the account block. If your account was blocked, you would have received an email to indicate why.
-
-### D18 - 404 Not found D18
-
-The SIP Connection used to receive the origination call is not active. Go to your [SIP Connections](https://portal.telnyx.com/#/app/connections) page and ensure the status of the SIP Connection is active and in green. If it is, please refresh the status by toggling it off and back on again.
-
-### D19 - 404 Not found D19
-
-The Account used to receive the origination call is billing blocked. Have you checked that your account is in positive balance, if not please top up your account to ensure services are restored.
-
----
-
-## D2X
-
-### D2 - 403 OB profile channel limit exceeded D2
-
-The number of concurrent calls for the specific outbound voice profile is over the limit. This limit is configurable can be adjusted by customer in their outbound profile settings.
-
-### D21 - 480 Temporarily Unavailable D21
-
-The destination number has no associated destination, no other number to forward to has been found or no IP destinations or credential authentication information have been found. This can occur when a SIP Connection is assigned to a number but either the SIP Connection is not registered to our system (if credential based) or the IP's/FQDN's are not set at the DID's routing settings.
-
-### D22 - 403 Channel limit exceeded D22
-
-User, outbound voice profile or SIP Connection **channel limits** have been exceeded. Please increase any channel limits specified on your DID's if using the channel billing method, SIP Connections or Outbound Voice Profiles.
-
-### D24 - 403 Maximum destination rate limit exceeded D24
-
-This is when you dial a number in which the rate per minute exceeds the maximum rate per minute set on your outbound voice profile. Please increase the rate per minute on your [outbound voice profile settings](https://portal.telnyx.com/#/app/outbound-profiles).
-
-Calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass the maximum destination rate check. No per-minute rate is compared against that cap, so the cap does not cause a `D24` rejection for these calls. See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
-
-### D25 - 403 Unable to locate an account/number using IP #{caller\_ip} and username #{username} D25
-
-We are unable to locate account/number with the IP and username used in your SIP INVITE to our system. Please reach out to support for further assistance.
-
-### D26 - 403 Connection for caller not present D26
-
-Caller does not have a connection present when attempting outbound calls. Please check that a SIP Connection exists with the username and/or IP from which you are calling, and that it is associated with an outbound voice profile.
-
-### D29 - 403 Invalid X-Telnyx-Token #{telnyx\_auth\_token} or IP #{caller\_ip} D29
-
-The SIP INVITE we received contains an Invalid X-Telnyx-Token with IP. Please ensure the token matches what was set on the expert settings of the SIP Connection. Tokens are used to segregate traffic that come where different SIP Connections share the same IP address.
-
----
-
-## D3X
-
-### D3 - 403 Connection channel limit exceeded D3
-
-The number of concurrent calls for the Connection is over the limit, this limit can be adjusted by the customer in the SIP Connection outbound settings.
-
-### D30 - 403 Invalid SIP URI calling preference D30
-
-User SIP URI calling preference cannot be validated. This can apply on both inbound and outbound calls to SIP URI's. Please make sure the SIP URI you are calling is valid.
-
-### D31 - 403 Invalid SIP Subdomain Receive Settings D31
-
-This can occur on outbound calls to SIP Subdomains where we were unable to validate the users SIP Subdomain. The user should refresh their SIP Subdomain settings on the SIP Connections inbound settings and retry - otherwise contact support for further assistance.
-
-### D34 - 403 Source country is not from EEA D34
-
-The customers Outbound Voice Profile service plan is set to EEA but the caller ID in the SIP INVITE is not from EEA. This is a legacy code and will generally not be seen anymore as our service plans have since changed on our outbound voice profile offering.
-
-### D35 - 403 Invalid Caller Origination Number D35
-
-Caller Origination Number is Invalid. The Caller ID in your SIP INVITE is not valid. Our caller ID policy is explained in more detail [here](https://support.telnyx.com/en/articles/3546251-caller-id-number-policy). In short, please make sure your FROM/PAID/RPID headers contain +E.164 number formats.
-
-### D36 - 403 Forbidden D36
-
-You are attempting to make an outbound call with a caller ID of a number which belongs to another Telnyx user. Please ensure you use your own DID's as Caller ID on your outbound calls.
-
-### D37 - 403 Emergency calls not authorized with call control D37
-
-Emergency calls cannot be placed using the Voice API Dial command. You can dial supported emergency numbers directly from a SIP phone or WebRTC client.
-
-See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
-
-### D38 - 403 Connection has no Outbound Profile assigned D38
-
-Connection has no Outbound Profile assigned D38
-
-1. Log into the [Telnyx Portal](https://portal.telnyx.com/).
-2. navigate to **Voice Suite → SIP Trunking**.
-3. Select your SIP connection.
-4. Scroll down to the **Outbound Settings** section.
-5. Assign or create a new **Outbound Voice Profile**.
-6. Save your configuration. If "default" is the only available profile and you cannot create new profiles, your account may require further verification.
-
-### D39 - 403 International daily spent limit reached D39
-
-User's daily spent limit reached for international calling. Please reach out to support.
-
----
-
-## D4X
-
-### D4 - 486 User Busy D4
-
-The number of concurrent calls for the Connection is over the limit, the limit can be adjusted by the customer in SIP Connection inbound settings.
-
-### D40 - 404 Not Found D40
-
-For outbound calls, we know the destination exists but we were unable to find a route to connect the call. This usually applies to on-net calling. Please contact support for further assistance so they can advise.
-
-### D41 - 403 Forbidden D41
-
-The dialled number matches a prefix that is forbidden to be used. This is a fraud preventative measure, especially for prefixes that are known for revenue sharing and toll pumping. Please contact support for further assistance.
-
-### D42 - 405 SIP Method Not Allowed D42
-
-Call transfer (SIP REFER method) not allowed.
-
-### D44 - 403 Invalid value for connection\_id D44
-
-The requested connection\_id is either invalid or does not exist.
-
-### D46 - 403 Originating number listed in do-not-originate registry D46
-
-An originating number was used to make an outbound call even even though these numbers are used to only ever receive inbound calls.
-
-### D48 - 480 No IPs or FQDNs found for this number routing table D48
-
-Misconfigured Telnyx SIP connection with missing data.
-
-### D49 - 403 The originator number is invalid D49
-
-The origination number is from NANPA but does not have a valid LRN.
-
----
-
-## D5X
-
-### D5 - 486 User Busy D5
-
-The number of concurrent calls for all numbers under Legacy Channel Billing is over the limit. The channel limit can be increased on the [channels page](https://portal.telnyx.com/#/app/numbers/channels). More information regarding channel billing is available [here](https://support.telnyx.com/en/articles/1130678-channel-billing-and-how-to-use-it).
-
-### D50 - 404 The destination number is invalid. D50
-
-The destination number is from NANPA but does not have a valid LRN.
-
-### D51 - 403 Unverified origination number D51
-
-A call attempt using a non-Telnyx number that [has not been verified](https://support.telnyx.com/en/articles/6988813-verified-numbers) will be rejected with a "403 Unverified Caller Origination Number D51" SIP error.
-
-### D52 - 603 Restricted origination number D52
-
-Inbound call was rejected by Inbound Call Screening feature.
-
-### D53 - 403 Forbidden D53 origin same as destination number
-
-The origination number is the same as the destination number (loop prevention).
-
-### D54 - 403 Restricted origination number D54
-
-Outbound call rejection based on the originating caller ID number, which is currently restricted from originating outbound calls through Telnyx due to reputation concerns and risk validations. This restriction is based on multiple external reputation databases, which Telnyx uses to block spam traffic.
-
-### D56 - 486 User Busy D56
-
-The number of concurrent calls for all numbers under **Global Channel Billing** is over the limit, this is set by users in the [channels page](https://portal.telnyx.com/#/app/numbers/channels). More information regarding global channel billing is available [here](https://support.telnyx.com/en/articles/8428806-global-channel-billing).
-
-**D57 - 403 HD voice is disabled for this phone number**
-
-This error happens when HD voice is disabled.
-You attempted to make a call with HD voice enabled, but this feature is not activated for the phone number you're using.
-
-To resolve, enable HD voice for your phone number in your Telnyx account settings.
-
-### D58 - 403 Restricted destination number D58
-
-Please contact Telnyx support at [support@telnyx.com](mailto:support@telnyx.com) .
-
-**D59 -** *404 The special call is not supported D59*
-
-This error occurs when a call to a short or special number is not supported from the originating number. This can happen when the destination is unsupported or no supported provider is available for the call. For example, calling US 911 with a French caller ID (+33) may return D59 because 911 is not supported as an emergency number for French caller IDs.
-
----
-
-## D6X
-
-## D60 - 403 Can not make calls to non-verified numbers at this account level
-
-The user portal level doesn't allow this type of calls, they should upgrade their account to a higher level.
-
-Your account's current tier does not permit calls to non-verified numbers.
-
-To resolve, verify the destination number or upgrade your account to a higher tier that permits these call types.
-
-## D61: "486 Busy Here D61"
-
-The user portal level doesn't allow this type of calls, they should upgrade their account to a higher level.
-
-Your account's current tier does not permit this type of inbound call.
-
-To resolve, upgrade your account to a higher tier that permits these call types.
-
-## D63 - Origination number is not ported yet D63
-
-Outbound calls from Telnyx numbers with status 'port pending' are not allowed.
-
-## D64 - Origination number is not ready D64
-
-Outbound calls from Telnyx numbers with status `requirement-info-pending` or `requirement-info-under-review are not allowed
-
-## D65 - 486 User Busy D65
-
-Inbound calls calls to Telnyx numbers with status `requirement-info-pending` or `requirement-info-under-review are allowed only 1 hour after the number has been purchased but playing a preamble message that says the number is for testing purposes only. After that calls are rejected with code D65
-
----
-
-## D7X
-
-### D7 - 403 Connection has no Outbound Profile assigned D7
-
-The SIP Connection does not have an outbound voice profile associated with it. Please ensure you associate an [outbound voice profile](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) in order for calls to be terminated.
-
-### D7 - 403 Daily OB profile limit exceeded D7
-
-The connection has exceeded the daily spend limit configured on its outbound voice profile. This response blocks ordinary outbound calls. Check the SIP reason phrase to distinguish this spend-limit response from the missing-profile response above, which also uses `D7`.
+Your outbound voice profile has reached its daily spending limit.
 
 Calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass this daily spend block.
 
 See [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) for the limit settings and [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services) for emergency calling requirements.
 
+### D8 — 404 Invalid caller ID number for emergency services D8
+
+The caller ID required for this emergency or special-number call is missing or invalid.
+
+### D10 — 403 Forbidden D10
+
+The request contains an internal connection-selection header from an unauthorized source. Remove that header from customer-originated SIP requests.
+
+### D11 — 404 Invalid destination number D11
+
+The destination number is invalid. Check the number and dialing format. This response applies to SIP destination-number validation. Call Control validation errors are returned separately as JSON API errors.
+
+### D12 — 403 Destination Number #{destination&#95;number} is not allowed for service plan #{service&#95;plan} D12
+
+The destination is not permitted by the service plan on your outbound voice profile.
+
+### D13 — 403 Dialed number #{e164} (pertinent countries: #{pertinent&#95;countries}) is not included in whitelisted countries: #{whitelisted&#95;countries} D13
+
+The destination country is not enabled on your outbound voice profile. Review the profile's allowed destinations.
+
+### D14 — 404 Dialed number is not valid D14
+
+The dialed number could not be recognized. Check the number and dialing format.
+
+### D15 — 403 Outbound Profile is disabled D15
+
+The outbound voice profile assigned to your SIP connection is inactive. Review the profile's status.
+
+### D16 — 403 Connection is disabled D16
+
+Your originating SIP connection is inactive. Review the connection's status.
+
+### D17 — 403 Account is disabled D17
+
+Your account is inactive or blocked from placing calls. Review your account status and balance. If the reason for the block is unclear or the account remains blocked after you resolve the billing issue, contact Telnyx support.
+
+### D18 — 404 Not found D18
+
+The destination SIP connection is inactive.
+
+### D19 — 404 Not found D19
+
+The destination account is inactive or blocked from receiving calls. If this is your account, review its status and balance. If the reason for the block is unclear or the account remains blocked after you resolve the billing issue, contact Telnyx support.
+
+### D20 — 480 Temporarily Unavailable D20
+
+The destination has no associated SIP connection. Check the destination number’s connection assignment.
+
+### D21 — 480 Temporarily Unavailable D21
+
+No usable destination could be determined for this call. Check the destination’s routing and connection configuration.
+
+### D22 — 403 Channel limit exceeded D22
+
+A concurrent call limit has been reached for your account, outbound voice profile or SIP connection. Review your configured call limits. If you cannot identify which limit was reached, contact Telnyx support with an example call.
+
+### D24 — 403 Maximum destination rate limit exceeded D24
+
+The destination's calling rate exceeds the maximum configured on your outbound voice profile.
+
+Calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass the maximum destination rate check. No per-minute rate is compared against that cap, so the cap does not cause a `D24` rejection for these calls. See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
+
+### D25 — 403 Forbidden D25
+
+The call could not be matched to an account using the supplied IP address, authentication identity and called number. Check your connection and authentication settings.
+
+### D26 — 403 Connection for caller not present D26
+
+No originating SIP connection was found for this call. Check your connection and authentication settings.
+
+### D29 — 403 Invalid Telnyx Auth Token D29
+
+The supplied X-Telnyx-Token does not match an eligible IP-token-authenticated connection. Check the token and source IP configuration.
+
+### D30 — 403 Invalid SIP URI calling preference D30
+
+The destination connection does not permit this SIP-URI call. It may allow only callers from the same account.
+
+### D31 — 403 Invalid SIP Subdomain Receive Settings D31
+
+The destination SIP subdomain accepts calls only from connections on its own account.
+
+### D35 — 403 Invalid Caller Origination Number D35
+
+The originating caller ID is invalid or not permitted. Check the caller ID supplied for this call.
+
+### D38 — 403 Connection has no Outbound Profile assigned D38
+
+Your SIP connection has no outbound voice profile assigned. Assign an eligible profile to place this call.
+
+### D39 — 403 International daily spent limit reached D39
+
+Your account has reached its daily international calling spend limit. Contact Telnyx support to review your account's international calling spend limit.
+
+### D40 — 404 Not Found D40
+
+The destination is invalid or no route could be found. Check the number and dialing format. If the number and dialing format are correct and the error persists, contact Telnyx support to investigate routing.
+
+### D41 — 403 Forbidden D41
+
+The destination matches a prohibited dialing prefix. If you believe this destination was blocked incorrectly, contact Telnyx support for a review.
+
+### D46 — 403 User is not allowed to originate call D46
+
+The originating number is listed in a Do Not Originate registry and cannot be used for this call. If you believe the number was listed incorrectly, contact Telnyx support for a review.
+
+### D48 — No IPs or FQDNs found for this number routing table D48
+
+The destination SIP connection has no configured IP or FQDN gateway. Review its inbound routing configuration.
+
+### D49 — 403 The originator number is invalid.
+
+The originating number failed LRN/OCN validation. Check that the caller ID is valid and assigned. If the caller ID is valid and assigned but the error persists, contact Telnyx support to investigate the number validation.
+
+### D50 — 404 The destination number is invalid.
+
+The destination number failed LRN/OCN validation. Check that the destination number is valid and assigned. If the destination number is valid and assigned but the error persists, contact Telnyx support to investigate the number validation.
+
+### D51 — 403 Unverified origination number D51
+
+The originating caller ID is not verified or authorized for this call. Review your verified numbers and caller-ID policy. If you have confirmed number ownership or verification and the caller ID meets the applicable policy but the call is still rejected, contact Telnyx support with an example call.
+
+### D52 — 603 Call rejected D52<br>603 Network Blocked
+
+The inbound call was rejected by the destination's Inbound Call Screening policy. The default response is 603 Call rejected D52. Depending on the response configuration, the call may instead receive 603 Network Blocked without the D52 suffix.
+
+### D54 — 403 Call rejected D54
+
+The originating caller ID was blocked by outbound reputation screening. If you believe this caller ID was blocked incorrectly, contact Telnyx support for a review.
+
+### D56 — 486 User Busy D56
+
+The selected Global Channel Billing zone has reached its purchased concurrent-call capacity. Review the zone's channel allocation.
+
+### D59 — 404 The special call is not supported D59
+
+This special-number destination is not supported for the originating number. If you believe the special-number destination is supported for your originating number, contact Telnyx support to confirm availability and investigate the failure.
+
+This can happen when the destination is unsupported or no supported provider is available for the call. For example, calling US 911 with a French caller ID (+33) may return D59 because 911 is not supported as an emergency number for French caller IDs.
+
+### D60 — 403 Can not make calls to non-verified numbers at this account level D60
+
+Your account permits calls only to verified or allowlisted destinations, and this destination is not eligible.
+
+### D61 — 486 Busy Here D61
+
+The destination account accepts calls only from verified or allowlisted numbers, and your caller ID is not eligible.
+
+### D62 — 603 Declined D62
+
+The call was rejected by the destination account's STIR/SHAKEN certificate-blocking policy. If you believe this call was blocked incorrectly, contact Telnyx support to review the applicable policy.
+
+### D63 — Origination number is not ported yet D63
+
+The originating number is still awaiting porting or purchase completion and is not eligible to place this call. Check the number's porting or purchase status. If the process is complete but this error persists, contact Telnyx support to investigate the number's status.
+
+### D64 — 403 Origination number is not ready D64
+
+The originating number is awaiting regulatory information or review and is not ready to place this call. Review the number's regulatory requirements and provide any missing information. If the requirements have been approved but this error persists, contact Telnyx support.
+
+### D65 — 486 User Busy D65
+
+The destination number is awaiting regulatory information or review and cannot receive this call. Eligible new numbers have a limited testing period. If you manage the destination number, review its regulatory requirements and provide any missing information. If the requirements have been approved but this error persists, contact Telnyx support.
+
+### D66 — 403 Daily calling restriction to the same number exceeded D66
+
+Repeat Call Guard has reached the configured call limit for this destination on your outbound voice profile.
+
+### D67 — 480 Temporarily Unavailable D67
+
+The destination number has no inbound SIP connection assigned. Assign a SIP connection to the number.
+
+### D68 — 403 WhatsApp Calling disabled for origination number +447418613982 D68
+
+WhatsApp Calling is not available for the originating number used in this request. Review its calling configuration.
+
+### D69 — 403 Origination number is not a WhatsApp Calling number D69
+
+The originating number is not a WhatsApp Calling number. Use an eligible number for this request.
+
+### D70 — 403 Caller ID blocked by Telnyx D70
+
+The originating caller ID was blocked by Telnyx for suspected abuse. If you believe this caller ID was blocked incorrectly, contact Telnyx support for a review.
+
+## O codes
+
+### O20 — 200 Alive O20
+
+Successful response to an OPTIONS health check; this is not an error.
+
+## P codes
+
+### P01 — 403 Forbidden P01
+
+The request cannot be routed within the existing SIP dialog. Check your device’s Route set and remote-target handling.
+
+### P02 — 500 Internal Server Error P02
+
+The cancellation request could not be relayed. Contact Telnyx support with the SIP Call-ID and the time of the failed cancellation so the relay failure can be investigated.
+
+### P03 — 403 Method unsupported P03
+
+The SIP request uses an unsupported method.
+
+### P04 — 403 Forbidden P04 (REGISTER)<br>500 Internal Server Error P04 (CANCEL)
+
+A REGISTER request containing a To tag is rejected with 403 Forbidden P04. A CANCEL request without a matching INVITE transaction is rejected with 500 Internal Server Error P04. Check the request method and transaction state to identify the applicable condition.
+
+### P05 — 503 CPS Limit Reached P05
+
+The call-attempt rate exceeds a per-username, per-IP, or service-wide limit. Reduce the request rate and honor Retry-After when provided. If you need a higher call-attempt rate or the error persists after reducing your request rate, contact Telnyx support to review the applicable limit.
+
+### P06 — 513 Message too large P06
+
+The UDP SIP message exceeds the permitted size. Reduce the message size or use a supported connection-oriented transport.
+
+### P14 — 414 Request-URI Too Long P14
+
+The Request-URI exceeds 512 bytes. Shorten the destination URI.
+
+### P15 — 503 CPS Limit reached P15
+
+The SIP registration rate exceeds an applicable limit. Reduce registration attempts and honor Retry-After when provided. If you need a higher registration rate or the error persists after reducing registration attempts, contact Telnyx support to review the applicable limit.
+
+### P18 — 403 Forbidden P18
+
+The initial INVITE has no user part in either the Request-URI or the To URI. Include the destination user in the request.
+
+### P43 — 403 Forbidden P43
+
+The request reached the secure WebSocket port using another transport. Use WSS on that port.
+
+### P51 — 403 Contact header field too long P51
+
+The Contact header value exceeds 514 bytes. Shorten the Contact header.
+
+### P81 — 403 Forbidden P81
+
+The REGISTER To URI username is shorter than four characters. Use the username configured for your SIP connection.
+
+### P82 — 403 Forbidden P82
+
+The REGISTER To URI username contains unsupported characters. Use only ASCII letters and digits.
+
+### P83 — 483 Too Many Hops P83
+
+The request failed the SIP hop-limit check. Check your routing for loops.
+
+### P93 — 403 Method unsupported P93
+
+This SIP method is not supported for the initial request.
+
+## PE codes
+
+### PE1 — 503 No Routes Found PE1
+
+No route is available to complete this call. Check that the destination number and dialing format are correct, then contact Telnyx support to investigate route availability.
+
+### PE2 — 503 No Routes Found PE2
+
+No route is available to complete this call. Contact Telnyx support to investigate route availability for the destination.
+
+### PE3 — 503 No Routes Found PE3
+
+No route is available to complete this call. Contact Telnyx support to investigate route availability for the destination.
+
+### PE4 — 503 No Routes Found PE4
+
+No route is available to complete this call. Contact Telnyx support to investigate route availability for the destination.
+
+### PE5 — 503 No Routes Found PE5
+
+No route is available to complete this call. Contact Telnyx support to investigate route availability for the destination.
+
+### PE6 — 503 No Routes Found PE6
+
+No route is available to complete this call. Contact Telnyx support to investigate route availability for the destination.
+
+### PE7 — 503 No Routes Found PE7
+
+No route is available to complete this call. Contact Telnyx support to investigate route availability for the destination.
+
+## R codes
+
+### R14 — 403 Forbidden R14
+
+The registration authentication username is empty. Configure your SIP connection username.
+
+### R16 — 403 Forbidden R16
+
+The registration authentication username contains unsupported characters. Use only ASCII letters and digits.
+
+### R17 — 403 Forbidden R17
+
+The registration authentication username is shorter than four characters. Use the username configured for your SIP connection.
+
+### R18 — 403 Forbidden R18
+
+The registration authentication username must match the user parts of both the To and From URIs. Update your device’s registration settings.
+
+### R28 — 200 Registrar keepalive R28
+
+Successful registrar keepalive response.
+
+### R47 — 403 Too Many Contacts R47
+
+The registration exceeds the permitted number of SIP Contact addresses. Multiple contacts require simultaneous ringing to be enabled and remain subject to the configured contact limit.
+
+### R78 — 500 SIP relay failure R78
+
+The request could not be relayed within the SIP dialog. Check your device’s Route and Contact handling. If the error persists after checking these settings, contact Telnyx support with the SIP Call-ID and an example SIP trace.
+
+### R83 — 483 Too Many Hops R83
+
+The request failed the SIP hop-limit check. Check your routing for loops.
+
+## RG codes
+
+### RG1 — 480 Temporarily Unavailable RG1
+
+No active SIP registration was found for the destination user.
+
+## TM codes
+
+### TM1 — 403 No Rates Found TM1
+
+No rate is available for this destination prefix in your rate deck. Check that the destination number is correct, then contact Telnyx support to confirm coverage and rate availability.
+
+## TV codes
+
+### TV1 — 503 Service Unavailable TV1
+
+The call could not be completed because of a termination-routing failure. Contact Telnyx support with an example call so the termination-routing failure can be investigated.
+
+## V codes
+
+### V83 — Too Many Hops
+
+The request exceeded the permitted number of SIP hops and was rejected to prevent a routing loop.
+
+## Planned SIP response codes
+
+The following response is planned and should not be treated as currently available.
+
+### P16 — Planned: 403 Forbidden P16
+
+Planned response: the REGISTER request contains a To tag, which is not supported. Remove the To tag from registration requests. This replacement is pending implementation; current handling returns 403 Forbidden P04 for this condition.
+
+## Call Control JSON errors
+
+These identifiers describe Call Control API errors. They are listed separately because the corresponding flows return JSON errors rather than SIP status lines to a device.
+
+### D37 — Call Control JSON error: special-number destination not permitted
+
+This special-number destination is not permitted for the Call Control request. D37 is returned as a Call Control JSON error in this flow; it is not a SIP status line received by a SIP device.
+
+Emergency calls cannot be placed using the Voice API Dial command. You can dial supported emergency numbers directly from a SIP phone or WebRTC client.
+
+See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services).
+
+### D57 — Call Control JSON error: HD Voice not enabled
+
+HD Voice is not enabled for the originating number used by this Call Control dial request. D57 is returned as a Call Control JSON error in this flow; it is not a SIP status line received by a SIP device.
+
+## Historical registration diagnostics
+
+These identifiers are historical. Current registration handling uses a generic authentication-failure response and does not expose the detailed authentication diagnosis.
+
+### R42 — Historical authentication diagnostic
+
+R42 is a historical authentication diagnostic identifier. Current registration handling returns the generic 403 Authentication Failed response rather than this identifier or a detailed authentication failure reason. Check your device's configured SIP credentials.
+
+### R43 — Historical authentication diagnostic
+
+R43 is a historical authentication diagnostic identifier. Current registration handling returns the generic 403 Authentication Failed response rather than this identifier or a detailed authentication failure reason. Check your device's configured SIP credentials.
+
 ---
 
-## D8X
-
-### D8 - 404 Invalid caller ID number for emergency services D8
-
-An outbound call towards an emergency number where an valid caller ID number was not provided. Please make sure you use the DID's with E911 enabled on outbound calls toward emergency numbers. This is a legacy sip response code. At this time, we process all calls to emergency numbers but if a caller ID is used that is not a DID on your account or is a DID on your account but without E911 enabled, there will be a surcharge of $100.
-
----
-
-## D9X
-
-### D9 - 403 International destination rate limit reached D9
-
-The international destination rate limit has been reached. This is a legacy SIP response code but may apply when attempting to call the same international number several times within a 60 second period. Please reach out to support to have this limit extended.
-
----
-
-## PE1
-
-### PE1 - 503 Service Unavailable
-
-For outbound calls, we were unable to connect your call as no available routes were found. A 503 is returned in this instance to allow your system to failover to another carrier should you employ back ups. If you do not employ back ups, please reach out to our support team for assistance. This is generally considered a normal temporary failure.
-
-## PE2, PE3, PE4, PE5, PE6
-
-***503 no routes found***
-
-Telnyx's routing service could not find available routes to complete your call to the destination number. This is a temporary failure that indicates routing is unavailable for this destination at this time
-
----
-
-## P0X
-
-### P01 - 403 Forbidden P01
-
-The Telnyx SIP Proxy responds with this error message when a request, such as a SIP BYE, contains an invalid R-URI. It typically occurs when the **Telnyx SIP Proxy's own anycast IP address** is specified in the R-URI instead of the contact header IP of our back to back user agent (see the 200 OK response).
-
-* Bad Example: BYE sip:12313456789@**192.76.120.10:5060**;transport=tcp SIP/2.0
-* Good Example: BYE sip:12313456789@**10.13.67.4**:**5070**;transport=tcp SIP/2.0
-
-This is sometimes a tricky one to resolve. Often it's caused by a customer's SIP server seeing the private IP address in our SIP messages (which is perfectly fine and should not cause any problem) and presuming that it must be "fixed". It's also often caused by a customer's NAT/ALG, which can do the same thing. Sometimes, switching the UDP port used by the SIP server is enough to thwart the ALG.
-
-Another possible solution to this problem is to enable the "encode contact header" feature on your SIP Connection. This obscures the private IP address in our Contact address so that the ALG won't recognise it.
-
-When this error happens, it's often for BYE requests, as mentioned above, but it also happens for ACK requests (when a call is answered). When this happens, the SIP transaction is broken and the result is a dropped call after 32 seconds.
-
-Lastly, it's also possible for the R-URI to be correct but still receive this error. Closely inspect your BYE and make sure the **route** headers are included in the same order as they were defined in our SIP INVITE's **record route** headers. If the route headers are missing in your BYE request, then we have no way to ensure your request signalling traverses the same proxies used on our side to handle the call.
-
-Reference: <https://www.rfc-editor.org/rfc/rfc3261.html#section-12.1.1>
-
-### P02 - 403 Forbidden P02
-
-This is a response to a CANCEL request. It means that our SIP proxy server can't find the INVITE. It's rare for this to happen, but can happen during maintenance periods, when our anycast IP address is moved from one server to another.
-
-### P03 - 403 Method Unsupported P03
-
-A SIP request is received and the method doesn't match one of the standard 14 request methods, so it is rejected.
-
-### P03 - 403 Forbidden P03
-
-A forbidden/unsupported request method is received
-
-**P04 - 403 Forbidden**
-
-A REGISTER request with a To tag is not supported and non-RFC-compliant. OR A CANCEL request is received but there's no INVITE transaction in memory to
-
-get CANCELed.
-
-You sent either a REGISTER request with a To tag (which violates RFC standards and is rejected for security reasons), or a CANCEL request for a call that doesn't exist in the system.
-
-To resolve, ensure your SIP client sends RFC-compliant REGISTER requests without To tags, and only send CANCEL requests for active call attempts.
-
-**P05 - 503 CPS Limit Reached**
-
-The IP address or username being used to make new calls has reached the CPS limit, so gets rejected. Please try again in a few seconds.
-
-Your IP address or credential username has exceeded the Calls Per Second (CPS) rate limit.
-
-To resolve, wait a few seconds and retry, reduce your call initiation rate, or contact Telnyx support if you need a higher CPS limit.
-
-### P06 - 513 Message too large P06
-
-A SIP request is received and it's over the 6144-byte limit in size, so it is rejected.
-
----
-
-## P14
-
-### 403 Request-URI Too Long P14
-
-The RURI is too long, at over 512 bytes.
-
----
-
-## P15
-
-**503 CPS Limit reached**
-
-The IP address or username being used to make new calls has reached the CPS limit, so gets rejected. Please try again in a few seconds.
-
-Your IP address has exceeded the Calls Per Second (CPS) rate limit specifically for REGISTER requests.
-
-To resolve, wait a few seconds and retry, reduce your registration request rate, or contact Telnyx support if you need a higher CPS limit for registrations.
-
----
-
-## P16
-
-**403 Forbidden**
-
-A REGISTER request with a To tag is not supported and non-RFC-compliant.
-
-You sent a REGISTER request with a To tag, which violates RFC standards and is rejected for security reasons.
-
-To resolve, ensure your SIP client sends RFC-compliant REGISTER requests without To tags.
-
----
-
-## P18
-
-### 403 Forbidden P18
-
-This happens when we receive an INVITE that has an empty destination address in either the RURI or the To address. We must reject such a request that has no destination number.
-
----
-
-## P29
-
-**500 Internal Server Error**
-
-REGISTER request failed to get processed at internal registrars.
-
-Your REGISTER request could not be processed by Telnyx's internal registration servers. This may be due to timeouts, server maintenance, or system failures.
-
-To resolve, retry your registration attempt. If the problem persists, contact Telnyx support immediately as this indicates a serious system issue.
-
----
-
-## P43
-
-### 403 Forbidden P43
-
-A SIP request was received on the websocket port, without websocket protocol.
-
----
-
-## P43
-
-### 403 Contact header field too long P51
-
-A request is received and the Contact lenght is over 512 bytes, so it is rejected.
-
----
-
-## R47
-
-**403 Too Many Contacts**
-
-**New in KSS v25 (April 2025)**
-
-A REGISTER request attempts to add multiple Contact addresses, which is forbidden.
-
-Your REGISTER request tried to register multiple Contact addresses simultaneously, which is not allowed.
-
-To resolve, register only one Contact address per REGISTER request.
-
-## P81 UO1
-
-### 403 Forbidden P81 U01
-
-This is a response that can be presented when attempting to send a SIP REGISTER request where the To-header user part contains 3 characters or less. SIP credential based Connection usernames must contain 4 or more alphanumeric characters, so shorter usernames can never work.
-
----
-
-## P82 UO2
-
-### 403 Forbidden P82 UO2
-
-This happens when a REGISTER request contains invalid characters in the username. Valid characters are letters (upper and lower case) and digits only.
-
----
-
-## P83 UO2
-
-### 483 Too Many Hops P83
-
-The call has had too many hops (lop prevention).
-
----
-
-## P93
-
-### 403 Method unsupported P93
-
-The method specified in the Request-Line is understood, but not allowed. An example is the **MESSAGE** method, which we do not currently support for sending messages through SIP.
-
----
-
-## PE1, PE2, PE3 & PE4
-
-### 503 Service Unavailable or 503 No Routes Found
-
-This error is returned when Telnyx could not identify an available route to terminate a customers outbound call. Please contact Telnyx support for assistance with this error.
-
----
-
-## R14, R16, R17 & R18
-
-### 403 Forbidden R14
-
-The authentication username is an empty string.
-
-### 403 Forbidden R16
-
-The authentication username has invalid characters in it.
-
-### 403 Forbidden R17
-
-The authentication username is shorter than four characters.
-
-### 403 Forbidden R18
-
-The authentication username does not match the TO and FROM user parts, which is a requirement of registration.
-
----
-
-## RG1
-
-### 480 Not Found RG1
-
-User not registered. We could not connect the inbound call as the users credential based SIP Connection is not registered.
-
----
-
-## TV1
-
-### 503 Service Unavailable TV1
-
-Telnyx is unable to connect the call due to termination issues likely with multiple downstream carriers.
-
----
-
-## TM1
-
-**403 No Rates Found**
-
-Telnyx does not offer coverage for this destination, as there are no rates for this prefix in the user rate deck.
-
-The destination you're trying to call is not covered by Telnyx, or there are no pricing rates configured for this destination prefix in your rate deck.
-
-To resolve, verify the destination number is correct, check if Telnyx offers coverage for this destination, or contact Telnyx support to inquire about coverage availability.
-
----
-
-## IDSN Cause Codes & Hangup Reasons
+## ISDN Cause Codes & Hangup Reasons
 
 ISDN cause codes are used to describe reasons for hang up, they are PSTN based codes which are included in the "Reason" header of SIP response. When the ISDN network or remote user disconnects a call for any reason, the cause might be reported by any ISDN-aware application. They don't necessarily indicate an error as cause codes are shown at the end of normally terminated calls as-well. They are simply guidelines and are implementation-dependent.
 ​

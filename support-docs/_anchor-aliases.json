@@ -438,6 +438,16 @@
         "id": "special-notes-on-sip-response-codes",
         "text": "Special Notes on SIP Response Code 488",
         "reason": "Reviewed linked context and equivalent existing section"
+      },
+      {
+        "text": "D codes",
+        "id": "h_a272894b39",
+        "reason": "Preserve the linked D1X section anchor after regrouping the response reference by prefix."
+      },
+      {
+        "text": "ISDN Cause Codes & Hangup Reasons",
+        "id": "h_1d1737dfb6",
+        "reason": "Preserve the existing section anchor after correcting IDSN to ISDN."
       }
     ],
     "1130687": [
