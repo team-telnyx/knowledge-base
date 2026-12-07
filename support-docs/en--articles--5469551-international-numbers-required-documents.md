@@ -77,7 +77,7 @@ You can find country-specific information in our [International DID Requirements
 | Germany | 1, 2, 5, 7, 8, 25 (b, c, af) | 1, 4, 7, 8, 13, 25 (b, c, af) | N/A | 1, 4, 7, 13, 14, 17, 18, 25 (d, f, g, h, p, q, af) | N/A | N/A |
 | Ghana | N/A | 1, 3, 7, h | 1, 2, 3 | N/A | N/A | N/A |
 | Greece | 1, 5, 7, 9, 13, 16, (g, af) | N/A | N/A | N/A | N/A | N/A |
-| Grenada | (p, m) | N/A | N/A | (h) | N/A | N/A |
+| Grenada | 1, 4, 9, 10, 13 (b, f, p, m) | N/A | N/A | (h) | N/A | N/A |
 | Guadeloupe | 1, 2, 3 | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Guam | N/A | N/A | N/A | N/A | N/A | N/A |
 | Guatemala | 1, 4, 7, 9, 13 (h,y) | N/A | N/A | N/A | N/A | N/A |
