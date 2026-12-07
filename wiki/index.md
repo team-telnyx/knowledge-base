@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-04T00:35:56Z
+updated_at: 2026-12-07T14:15:55Z
 ---
 
 # Telnyx Knowledge Base
@@ -1082,7 +1082,7 @@ updated_at: 2026-12-04T00:35:56Z
 
 - [SIP Connection: Inbound & Outbound Settings](support-docs/articles/4404448-sip-connection-inbound-outbound-settings.md) — Master inbound and outbound voice configurations with Telnyx's comprehensive guideline materials. See Telnyx guidance and requirements.
 
-- [Telnyx SIP Response Codes](support-docs/articles/4409457-telnyx-sip-response-codes.md) — This article highlights the SIP response codes Telnyx uses and their unique meanings! See Telnyx guidance and requirements.
+- [Telnyx SIP Response Codes](support-docs/articles/4409457-telnyx-sip-response-codes.md) — This article explains the SIP response codes used by Telnyx and what they mean.
 
 - [Reporting: Detail Requests](support-docs/articles/4424926-reporting-detail-requests.md) — This article will showcase the detail requests section in greater detail. See Telnyx guidance and requirements.
 
