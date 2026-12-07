@@ -167,6 +167,6 @@ Yes, sub members with account management permissions enabled on the permission g
 
 ### **How can I enable ACH payment on my account?**
 
-ACH is not yet a default available payment method, access can be granted by our support team. Please email [support@telnyx.com](mailto:support@telnyx.com) for ACH access.
+ACH is a premium feature and is only available to customers on one of our [pricing plans](https://portal.telnyx.com/#/pricing/plans).
 
 ​
