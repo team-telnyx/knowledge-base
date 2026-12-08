@@ -14,7 +14,7 @@ generated_by: incremental-support-docs-wiki
 
 Microsoft Teams can include the caller's emergency location when placing an emergency call through Telnyx. This guide explains what to configure and test for Operator Connect and Direct Routing.
 
-Emergency routing depends on your country, calling service, and available location information. A call may first reach an emergency call center that confirms the caller's location before transferring it to the appropriate local emergency answering point (PSAP).
+Emergency routing depends on your country, calling service, and available location information. A call may first reach an emergency call center that confirms the caller's location before transferring it to the appropriate local emergency answering point (PSAP). See Microsoft's country-specific guidance for [Operator Connect](https://learn.microsoft.com/en-us/microsoftteams/considerations-operator-connect) and [Direct Routing](https://learn.microsoft.com/en-us/microsoftteams/considerations-direct-routing).
 
 ## Before you start
 
@@ -27,7 +27,7 @@ Emergency routing depends on your country, calling service, and available locati
 
 Your Teams administrator must configure the emergency locations and network information Teams uses to identify a caller's location.
 
-1. Add and validate your emergency addresses in the Teams admin center. Include the building, floor, room, or other location details needed to find the caller.
+1. [Add and validate your emergency addresses](https://learn.microsoft.com/en-us/microsoftteams/add-change-remove-emergency-location-organization) in the Teams admin center.
 2. Associate the relevant subnets, wireless access points, switches, or ports with emergency locations in Microsoft's **Location Information Service (LIS)**.
 3. Configure the network settings and emergency policies required for your deployment. An emergency calling policy controls security-desk notifications; a Direct Routing emergency call routing policy controls emergency numbers and routes.
 
@@ -49,11 +49,70 @@ In addition to configuring locations, your Teams administrator must:
 
 1. Configure and assign an **emergency call routing policy** with the appropriate emergency numbers and PSTN usage records.
 2. Ensure the corresponding voice routes send those calls to the intended emergency service. Teams sends emergency dial strings such as `911` without a leading `+`; the route must match that format.
-3. Enable **SBC supports PIDF/LO for emergency calls** on the appropriate Session Border Controller (SBC) in the Teams admin center under **Voice > Direct Routing**. This allows Teams to include location information in outgoing emergency calls.
-
-PIDF-LO is the standard format used to carry location information with the call. Administrators do not need to create or edit an XML payload for each call.
+3. Follow Microsoft's [PIDF/LO configuration instructions](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling#change-pidflo-in-teams-admin-center) to enable **SBC supports PIDF/LO for emergency calls** on the appropriate Session Border Controller (SBC) under **Voice > Direct Routing**. This allows Teams to include location information in outgoing emergency calls.
 
 See Microsoft's [Direct Routing emergency calling guidance](https://learn.microsoft.com/en-us/microsoftteams/considerations-direct-routing) and [emergency call routing policy instructions](https://learn.microsoft.com/en-us/microsoftteams/manage-emergency-call-routing-policies).
+
+## Location information in the SIP INVITE
+
+Microsoft Teams includes emergency address details in a MIME part of the SIP INVITE. Telnyx processes this information to determine the appropriate emergency answering point in countries that support Dynamic Location Routing.
+
+**PIDF-LO** (Presence Information Data Format Location Object) is the standard format used to carry this location information. The supported PIDF-LO location methods are `LIS` and `ASSIST`.
+
+### Example: PIDF-LO data in the MIME part
+
+The following example shows the location data included in a Microsoft Teams emergency call's SIP INVITE MIME part:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<presence xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          entity="-"
+          xmlns="urn:ietf:params:xml:ns:pidf">
+
+  <tuple id="tuple0">
+    <status>
+      <geopriv xmlns="urn:ietf:params:xml:ns:pidf:geopriv10">
+
+        <location-info>
+          <Point srsName="urn:ogc:def:crs:EPSG::4326" xmlns="http://www.opengis.net/gml">
+            <pos>33.38075 -111.75344</pos>
+          </Point>
+          <civicAddress xmlns="urn:ietf:params:xml:ns:pidf:geopriv10:civicAddr">
+            <country>US</country>
+            <A1>AZ</A1>
+            <A3>Mesa</A3>
+            <PRD/>
+            <RD>South Val Vista Drive</RD>
+            <STS/>
+            <POD/>
+            <HNO>1939</HNO>
+            <HNS/>
+            <LOC/>
+            <NAM>Default Directory</NAM>
+            <PC>85204</PC>
+            <ELIN/>
+          </civicAddress>
+        </location-info>
+
+        <usage-rules>
+          <retransmission-allowed xmlns="urn:ietf:params:xml:ns:pidf:geopriv10:basicPolicy">
+            true
+          </retransmission-allowed>
+        </usage-rules>
+
+        <method>ASSIST</method>
+
+        <confidence pdf="normal" xmlns="urn:ietf:params:xml:ns:geopriv:conf">
+          low
+        </confidence>
+
+      </geopriv>
+    </status>
+  </tuple>
+
+</presence>
+```
 
 ## Test before deployment
 
