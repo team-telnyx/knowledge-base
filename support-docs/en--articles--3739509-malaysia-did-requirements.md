@@ -4,8 +4,8 @@ title: "Malaysia DID Requirements"
 description: "Here we will provide a detailed list of requirements to acquire Malaysian numbers. See Telnyx guidance and requirements."
 scraped: 2026-09-28
 content_hash: 25cc8115befe5b2eb218301dd30bdd2b28c3a88fe4796ee48484afee1d339401
-updated_at: 2026-08-12T23:03:14Z
-modified_at: 2026-08-12T23:03:14Z
+updated_at: 2026-12-09T17:09:14Z
+modified_at: 2026-12-09T17:09:14Z
 ---
 
 # Malaysia DID Requirements
@@ -17,105 +17,69 @@ In order to purchase a Malaysia number you will need to provide the following:
 ## **Local Numbers in Malaysia**
 
 For **business identity** verification:
+ * Name, last name of an authorized representative
+ * Contact phone number
+ * Contact e-mail
+ * Legal Company name
+ * Passport or ID Copy of an authorized representative
+ * Business Registration Certificate
+ * Business Registration Number (SSM number, or an equivalent)
+ * Service Usage Description
 
-\* Name, last name of an authorizes representative  
-\* Contact phone number  
-\* Company name  
-\* Passport or ID copy of an authorized representative  
-\* Signed LOI (dated within 1 month)  
-​
+For **address** verification:
+ * Address matching the DID area code (street, building number, postal code, city and country)
+ * Proof of Address (issued within 3 months)
 
-For address verification:
-
-\* Address in Malaysia (street, building number, postal code, city and country)
-
-\* Proof of address (dated within 3 months)
-
-​Additional information:
-
-\* Business use required: Business use is required, private use is not allowed.
+**Additional information:**
+ * **Business use required:** Business use is required, private use is not allowed.
 
 ## **National Numbers in Malaysia**
 
 For **business identity** verification:
+* Name, last name of an authorized representative
+* Contact phone number
+* Company name
+* Passport or ID copy of an authorized representative
+* Malaysian company registration certificate
+* Signed LOI (dated within 1 month)​
 
-\* Name, last name of an authorized representative
+For **address** verification:
+* Address in Malaysia (street, building number, postal code, city and country)
+* Proof of address (dated within 3 months)
 
-\* Contact phone number
-
-\* Company name
-
-\* Passport or ID copy of an authorized representative
-
-\* Malaysian company registration certificate
-
-\* Signed LOI (dated within 1 month)
-
-​
-
-For address verification:
-
-\* Address in Malaysia (street, building number, postal code, city and country)
-
-\* Proof of address (dated within 3 months)
-
-​Additional information:
-
-\* Business use required: Business use is required, private use is not allowed.
+​**Additional information:**
+* **Business use required:** Business use is required, private use is not allowed.
 
 ## **Toll-Free Numbers in Malaysia**
 
 For **personal identity** verification:
-
-\* Name, last name
-
-\* Contact phone number
-
-​
+* Name, last name
+* Contact phone number
 
 For **business identity** verification:
+* Name, last name of an authorized representative
+* Contact phone number
+* Company name
 
-\* Name, last name of an authorized representative
-
-\* Contact phone number
-
-\* Company name
-
-​
-
-For address verification:
-
-\* Address in Malaysia (street, building number, postal code, city and country)
-
-\* Proof of address (dated within 3 months)
+​For **address** verification:
+* Address in Malaysia (street, building number, postal code, city and country)
+* Proof of address (dated within 3 months)
 
 ## **Mobile Numbers in Malaysia**
-
 For **business identity** verification:
+* Name, last name of an authorized representative
+* Contact phone number
+* Passport or ID copy of an authorized representative
+* Company name
+* Company registration certificate
+* Signed LOI (dated within 1 month)
 
-\* Name, last name of an authorized representative
+For **address** verification:
+* Worldwide Address (street, building number, postal code, city and country)
+* Proof of address (dated within 3 months)
 
-\* Contact phone number
-
-\* Passport or ID copy of an authorized representative
-
-\* Company name
-
-\* Company registration certificate
-
-​\* Signed LOI (dated within 1 month)
-
-For address verification:
-
-\* Worldwide Address (street, building number, postal code, city and country)
-
-\* Proof of address (dated within 3 months)
-
-​
-
-​Additional information:
-
-\* Business use required: Business use is required, private use is not allowed.
+​**Additional information:**
+* **Business use required:** Business use is required, private use is not allowed.
 
 \*\*\*Please note that once the documentation is received it will take approximately 72 hours to validate the information and activate the number for use.
 
