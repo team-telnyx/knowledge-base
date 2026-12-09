@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-07T21:50:52Z
+updated_at: 2026-12-08T09:31:41Z
 ---
 
 # Telnyx Knowledge Base
@@ -2076,7 +2076,7 @@ updated_at: 2026-12-07T21:50:52Z
 
 - [Regulatory Guidelines for US Short Code Marketing and Opt-in Procedures](support-docs/articles/9311566-regulatory-guidelines-for-us-short-code-marketing-and-opt-in-procedures.md) — Call To Action Guidelines for Short Codes. See Telnyx guidance and requirements Learn more about Regulatory Guidelines for US Short Code Marketing and with.
 
-- [Microsoft Teams Emergency Call Routing](support-docs/articles/9718403-microsoft-teams-emergency-call-routing.md) — In today's fast-paced digital world, ensuring that emergency calls are routed accurately and efficiently is more… See Telnyx guidance and requirements.
+- [Microsoft Teams Emergency Call Routing](support-docs/articles/9718403-microsoft-teams-emergency-call-routing.md) — Microsoft Teams can include the caller's emergency location when placing an emergency call through Telnyx. This guide explains what to configure and test for Operator Connect and Direct Routing.
 
 - [Sending a Test Message with Learn and Build](support-docs/articles/9767793-sending-a-test-message-with-learn-and-build.md) — Looking to send a test message in the Mission Control Portal? See Telnyx guidance and requirements Learn more about Sending a Test Message with Learn and Build.
 
