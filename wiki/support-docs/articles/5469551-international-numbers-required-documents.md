@@ -109,7 +109,7 @@ You can find country-specific information in our [International DID Requirements
 | Luxembourg | 1, 4, 7, 9, 10, (f) | 1, 4, 14 | N/A | 1, 3, 17, (f) | N/A | N/A |
 | North Macedonia | 1, 4, 7, 9, 10, 13 (c, f, h) | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Madagascar | N/A | N/A | N/A | N/A | N/A | N/A |
-| Malaysia | 1, 4, 7, 13 (f) | 1, 4, 7, 9, 13 (c, f, h) | 1, 3, 7, 9, 13 (f, h) | 1, 4, 7 | N/A | N/A |
+| Malaysia | 1, 5, 7, 9, 10, 13, 18, 25, (d, f, g, ag) | 1, 4, 7, 9, 13 (c, f, h) | 1, 3, 7, 9, 13 (f, h) | 1, 4, 7 | N/A | N/A |
 | Malta | N/A | 1, 2, 4, 7, (af) | N/A | 1, 2, 4, 7, (af) | N/A | N/A |
 | Martinique | 1, 2, 3 | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Mauritius | N/A | N/A | N/A | 1, 2, 3 | N/A | N/A |
