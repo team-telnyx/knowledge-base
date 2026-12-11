@@ -150,14 +150,9 @@ If provisioning remains pending, fails, or a call returns an error despite an ac
 
 Enable **Emergency Number Dialed** for the phone number and select an email recipient. A US `933` test call can trigger the **Emergency Call Placed** email. After the test, check the recipient's inbox.
 
-The email shows the following fields. This example uses a fictional phone number and connection name.
+The email lists the dialed number, the calling phone number, the connection name, and the time in UTC. The calling phone number is redacted in this example.
 
-| Field | Example |
-| --- | --- |
-| Dialed number | 933 |
-| From phone number | +12025550142 |
-| Connection | Main office |
-| Time | 2026-11-12T12:05:44.111789Z (UTC) |
+![Emergency Call Placed email for a 933 test call showing the dialed number, redacted calling phone number, connection, and UTC timestamp.](_images/emergency-call-placed-email.png)
 
 The email omits the caller's name and street address. To verify the registered address, listen to the `933` readback. [Notification Settings](https://support.telnyx.com/en/articles/4277896-notification-settings)
 
