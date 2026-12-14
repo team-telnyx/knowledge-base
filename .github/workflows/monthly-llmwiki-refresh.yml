@@ -11,7 +11,7 @@ on:
         required: false
         default: "main"
       max_pages:
-        description: "Max developers.telnyx.com pages to scrape"
+        description: "Max dev-docs source documents to fetch"
         required: false
         default: "5000"
       max_workers:
@@ -77,12 +77,26 @@ jobs:
           enable-cache: true
           python-version: '3.13'
 
+      # LLMWIKI_TOKEN must read team-telnyx/LLMWiki and, for dev-docs,
+      # team-telnyx/developer-docs-mintlify. The workflow's own github.token
+      # is scoped to this repository and cannot read either, so there is no
+      # fallback: a missing or expired secret fails here with a clear error.
       - name: Checkout latest LLMWiki compiler
         shell: bash
         env:
-          LLMWIKI_TOKEN: ${{ secrets.LLMWIKI_TOKEN || github.token }}
+          LLMWIKI_TOKEN: ${{ secrets.LLMWIKI_TOKEN }}
         run: |
           set -euo pipefail
+          if [[ -z "${LLMWIKI_TOKEN}" ]]; then
+            echo "::error title=LLMWIKI_TOKEN missing::Set the LLMWIKI_TOKEN repository secret to a token with read access to ${LLMWIKI_REPO} and team-telnyx/developer-docs-mintlify."
+            exit 1
+          fi
+          if ! git ls-remote --exit-code \
+              "https://x-access-token:${LLMWIKI_TOKEN}@github.com/${LLMWIKI_REPO}.git" \
+              "$LLMWIKI_REF" > /dev/null 2>&1; then
+            echo "::error title=Cannot read LLMWiki::LLMWIKI_TOKEN cannot read ref '${LLMWIKI_REF}' of ${LLMWIKI_REPO}. The token is likely expired or lacks access; rotate the LLMWIKI_TOKEN secret."
+            exit 1
+          fi
           git clone --depth 1 --branch "$LLMWIKI_REF" \
             "https://x-access-token:${LLMWIKI_TOKEN}@github.com/${LLMWIKI_REPO}.git" \
             ../LLMWiki
@@ -99,8 +113,12 @@ jobs:
           path: .llmwiki-cache/dev-docs-sources
           key: devdocs-scrape-${{ runner.os }}-${{ env.LLMWIKI_REF }}-${{ env.MAX_PAGES }}-${{ github.run_id }}
 
-      - name: Scrape developers.telnyx.com source snapshot
+      # LLMWiki reads dev-docs from the private developer-docs-mintlify repo
+      # (AITS-906) and resolves credentials from GH_TOKEN.
+      - name: Scrape dev-docs source snapshot
         working-directory: ../LLMWiki
+        env:
+          GH_TOKEN: ${{ secrets.LLMWIKI_TOKEN }}
         run: |
           set -euo pipefail
           SNAPSHOT="../knowledge-base/${DEV_DOCS_SOURCES}"
@@ -213,7 +231,7 @@ jobs:
           {
             echo "## Summary"
             echo "- Single monthly LLMWiki refresh for both corpora."
-            echo "- Scraped developers.telnyx.com and compiled checked-in support-docs source artifacts, then compiled each corpus with its appropriate grouping strategy."
+            echo "- Fetched dev-docs sources and compiled checked-in support-docs source artifacts, then compiled each corpus with its appropriate grouping strategy."
             echo "- Pulled compiler from \`${LLMWIKI_REPO}@${LLMWIKI_REF}\`."
             echo "- Used a dev-docs scrape snapshot containing \`${SCRAPED_COUNT}\` Markdown source pages."
             echo "- Stripped generated \`content_hash:\` hashlines before committing, per David O'Connell's recommendation."

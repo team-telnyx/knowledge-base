@@ -18,7 +18,7 @@ The important distinction:
 
 - **Support KB publishing source:** `support-docs/`
 - **AI/wiki consumption artifact:** `wiki/`
-- **Developer docs source:** `developers.telnyx.com`, scraped during the monthly LLMWiki refresh
+- **Developer docs source:** `public/llms` exports in the private `team-telnyx/developer-docs-mintlify` repo, fetched during the monthly LLMWiki refresh (LLMWiki compilers before AITS-906 scrape `developers.telnyx.com` instead)
 - **Website:** `website/`, built from `support-docs/` and deployed on merge to `main`
 
 ## Repository structure
@@ -219,7 +219,7 @@ Purpose:
 
 - Pull the latest LLMWiki compiler from `team-telnyx/LLMWiki`.
 - Prepare checked-in `support-docs/` as the support-doc source corpus.
-- Scrape `developers.telnyx.com` into a dev-doc source snapshot.
+- Fetch the dev-docs sources (see above) into a dev-doc source snapshot.
 - Full-compile support docs and developer docs separately.
 - Rebuild a single flattened `wiki/index.md`.
 - Open a reviewable PR with the generated wiki diff and compiler SHA.
@@ -230,7 +230,9 @@ Default compiler source:
 team-telnyx/LLMWiki@main
 ```
 
-Manual runs can override `llmwiki_ref` to test a branch, tag, or SHA.
+Manual runs can override `llmwiki_ref` to test a branch or tag.
+
+Required secret: `LLMWIKI_TOKEN`, a token with read access to both `team-telnyx/LLMWiki` and `team-telnyx/developer-docs-mintlify`. The workflow's own `github.token` cannot read either repository, so the run fails at checkout with an explicit error when the secret is missing, expired, or lacks access. Rotate it before it expires.
 
 The monthly job keeps compiler improvements on a controlled cadence without making every support article edit subject to full-corpus LLM regrouping.
 
