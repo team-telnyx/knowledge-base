@@ -69,3 +69,7 @@ Traffic should include clear Opt-Out options.
 Please make sure to always refer to our [Acceptable Use Policy for Messaging](https://support.telnyx.com/en/articles/1310359-acceptable-use-policy-for-messaging).  
 ​  
 For more information on Alpha Sender ID registration kindly reach out to [alpha\_sender\_id@telnyx.com](mailto:alpha_sender_id@telnyx.com).
+
+## Registration documents
+
+- [Australia Alpha Sender ID Registration Form (DOCX)](/downloads/Australia_Alpha_Sender_ID-Registration-Form.docx)

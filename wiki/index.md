@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-03T21:03:36Z
+updated_at: 2026-12-14T10:49:25Z
 ---
 
 # Telnyx Knowledge Base
@@ -1082,7 +1082,7 @@ updated_at: 2026-12-03T21:03:36Z
 
 - [SIP Connection: Inbound & Outbound Settings](support-docs/articles/4404448-sip-connection-inbound-outbound-settings.md) — Master inbound and outbound voice configurations with Telnyx's comprehensive guideline materials. See Telnyx guidance and requirements.
 
-- [Telnyx SIP Response Codes](support-docs/articles/4409457-telnyx-sip-response-codes.md) — This article highlights the SIP response codes Telnyx uses and their unique meanings! See Telnyx guidance and requirements.
+- [Telnyx SIP Response Codes](support-docs/articles/4409457-telnyx-sip-response-codes.md) — This article explains the SIP response codes used by Telnyx and what they mean.
 
 - [Reporting: Detail Requests](support-docs/articles/4424926-reporting-detail-requests.md) — This article will showcase the detail requests section in greater detail. See Telnyx guidance and requirements.
 
@@ -2183,5 +2183,12 @@ updated_at: 2026-12-03T21:03:36Z
 - [Transfer calls using SIP REFER](support-docs/articles/2026120101-transfer-calls-using-sip-refer.md) — SIP REFER lets your phone system ask Telnyx to transfer a participant in an active call to another destination. This guide explains the transfer flow, status notifications, caller ID options, and encryption settings for the transferred leg.
 
 - [How to Verify Phone Numbers Using DTMF \(Press 1 to Verify\)](support-docs/articles/13854980-how-to-verify-phone-numbers-using-dtmf-press-1-to-verify.md) — Telnyx now supports DTMF-based phone number verification, which allows you to verify phone numbers by simply pressing 1… See Telnyx guidance and requirements.
+
+- [Seychelles DID Requirements](support-docs/articles/6680054-seychelles-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Seychelles. See Telnyx guidance and requirements.
+- [Laos DID Requirements](support-docs/articles/6674799-laos-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Laos. See Telnyx guidance and requirements.
+
+- [Ivory Coast DID Requirements](support-docs/articles/6680050-ivory-coast-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Ivory Coast. See Telnyx guidance and requirements.
+
+- [Grenada DID Requirements](support-docs/articles/6670897-grenada-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Grenada. See Telnyx guidance and requirements.
 
 - [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/202612020911-emergency-calling-faq.md) — This guide covers emergency calling from SIP phones and WebRTC clients, including caller ID, outbound parking, location, notifications, and testing.

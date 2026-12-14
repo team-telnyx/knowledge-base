@@ -77,7 +77,7 @@ You can find country-specific information in our [International DID Requirements
 | Germany | 1, 2, 5, 7, 8, 25 (b, c, af) | 1, 4, 7, 8, 13, 25 (b, c, af) | N/A | 1, 4, 7, 13, 14, 17, 18, 25 (d, f, g, h, p, q, af) | N/A | N/A |
 | Ghana | N/A | 1, 3, 7, h | 1, 2, 3 | N/A | N/A | N/A |
 | Greece | 1, 5, 7, 9, 13, 16, (g, af) | N/A | N/A | N/A | N/A | N/A |
-| Grenada | (p, m) | N/A | N/A | (h) | N/A | N/A |
+| Grenada | 1, 4, 9, 10, 13 (b, f, p, m) | N/A | N/A | (h) | N/A | N/A |
 | Guadeloupe | 1, 2, 3 | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Guam | N/A | N/A | N/A | N/A | N/A | N/A |
 | Guatemala | 1, 4, 7, 9, 13 (h,y) | N/A | N/A | N/A | N/A | N/A |
@@ -92,6 +92,7 @@ You can find country-specific information in our [International DID Requirements
 | Israel | 1, 3, 7, 9, 18 | 1, 3, 7, 9, 18 | 1, 3, 10 | 1, 2, 3 | N/A | N/A |
 | Italy | [Please see requirements here.](https://support.telnyx.com/en/articles/1311462-italy-did-requirements) | N/A | N/A | [Please see requirements here.](https://support.telnyx.com/en/articles/1311462-italy-did-requirements) | N/A | N/A |
 | Iraq | 1, 4, 7, 9, (c, f, ah) | N/A | N/A | N/A | N/A | N/A |
+| Ivory Coast | N/A | N/A | 1, 4, 7, 9 (c, h, f) | N/A | N/A | N/A |
 | Jamaica | 3, (h) | N/A | N/A | 1, 3,(h) | N/A | N/A |
 | Japan | N/A | [Please see requirements here](https://support.telnyx.com/en/articles/15444978-japan-did-requirements) | N/A | N/A | N/A | N/A |
 | Jordan | 1, 2, 3 | N/A | N/A | (h) | N/A | N/A |
@@ -100,13 +101,14 @@ You can find country-specific information in our [International DID Requirements
 | Kosovo | N/A | N/A | N/A | N/A | N/A | N/A |
 | Kuwait | 1, 9, 11, (b, c, f, g, h, o, u, ad, ah) | N/A | N/A | N/A | N/A | N/A |
 | Kyrgyzstan | 1, 3, 7, 9 | N/A | N/A | N/A | N/A | N/A |
+| Laos | N/A | N/A | 1, 3, 7, 9 (f) | N/A | N/A | N/A |
 | Latvia | 1, 4, 7, 9, 13 (f, g, o) | N/A | 1, 3, 13, (h) | 1, 4 | N/A | N/A |
 | Lebanon | N/A | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Lithuania | 1, 4, 7, 9, 13, (g, m, o) | 1, 4, 7, 9, 13, (g, m, o) | 1, 2, 3 | 1, 4, 7, 9, (g) | N/A | N/A |
 | Luxembourg | 1, 4, 7, 9, 10, (f) | 1, 4, 14 | N/A | 1, 3, 17, (f) | N/A | N/A |
 | North Macedonia | 1, 4, 7, 9, 10, 13 (c, f, h) | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Madagascar | N/A | N/A | N/A | N/A | N/A | N/A |
-| Malaysia | 1, 4, 7, 13 (f) | 1, 4, 7, 9, 13 (c, f, h) | 1, 3, 7, 9, 13 (f, h) | 1, 4, 7 | N/A | N/A |
+| Malaysia | 1, 5, 7, 9, 10, 13, 18, 25, (d, f, g, ag) | 1, 4, 7, 9, 13 (c, f, h) | 1, 3, 7, 9, 13 (f, h) | 1, 4, 7 | N/A | N/A |
 | Malta | N/A | 1, 2, 4, 7, (af) | N/A | 1, 2, 4, 7, (af) | N/A | N/A |
 | Martinique | 1, 2, 3 | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Mauritius | N/A | N/A | N/A | 1, 2, 3 | N/A | N/A |
@@ -142,7 +144,7 @@ You can find country-specific information in our [International DID Requirements
 | Saint Barthélemy | 1, 2, 3 | N/A | N/A | N/A | N/A | N/A |
 | Saint Martin | 1, 2, 3 | N/A | N/A | N/A | N/A | N/A |
 | Serbia | 1, 4, 7, 9, 10, 13 (c, f, h, ai) | N/A | N/A | 1, 2, 3 | N/A | N/A |
-| Seychelles | 1, 3, (f, h) | N/A | N/A | N/A | N/A | N/A |
+| Seychelles | 1, 3, (f, h) | 1, 3 (f, h) | N/A | N/A | N/A | N/A |
 | Singapore | 1, 4, 7, 9, 10, 13, 18, (d, g) | 1, 4, 7, 9, 13, (g) | N/A | 1, 3 | N/A | N/A |
 | Slovakia | 1, 5, 7, 9, 13, (g) | N/A | N/A | 1, 3, 9, 16, (f) | N/A | N/A |
 | Slovenia | 1, 5, 7, 13 (f) | 1, 5, 7, 13 (f) | N/A | 1, 2, 3 | N/A | N/A |

@@ -34,6 +34,14 @@ At the top of the invoice, you'll be presented with your [company name, first an
 
 ![Account settings section. ](_images/ed91d249823054d1.png)
 
+## Can I get a separate invoice for a single payment?
+
+No. Telnyx does not issue separate invoices for individual payments, and invoices cannot be requested on demand. Your invoice is generated automatically each month and covers all charges and payments for that month.
+
+For proof of an individual payment, download its payment receipt from the [Payment History](https://portal.telnyx.com/#/billing/history) page in the Mission Control Portal.
+
+If you need a VAT number or Tax ID on your invoices, see [Can I add a Tax ID or VAT number in Mission Control Portal?](https://support.telnyx.com/en/articles/6420959-sales-gst-telecommunication-taxes-usf-fees-trf#h_c393222791) Once added, it appears only on newly issued invoices.
+
 ## **Summary**
 
 The summary section gives a brief overview of your account balance including total charges, total account top ups and the balance due at the beginning and end of the month and convenience fee's related to the 3% charge for using credit card or paypal on our platform.
