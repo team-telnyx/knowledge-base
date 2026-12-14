@@ -3,7 +3,7 @@ title: "Emergency Calling with Telnyx — Frequently Asked Questions"
 summary: "This guide covers emergency calling from SIP phones and WebRTC clients, including caller ID, outbound parking, location, notifications, and testing."
 sources:
 - url: "https://support.telnyx.com/en/articles/202612020911-emergency-calling-faq"
-updated_at: 2026-12-11T00:00:00Z
+updated_at: 2026-12-14T00:00:00Z
 tags: [support-docs]
 source_path: "support-docs/en--articles--202612020911-emergency-calling-faq.md"
 generated_by: incremental-support-docs-wiki
@@ -184,9 +184,11 @@ Before testing, enable emergency service, register the address, and ensure the p
 
 [Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number) · [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address)
 
-### Where does a US 911 call go while my address change is pending?
+### What should I do while my US emergency address change is pending?
 
-If you replace the fixed emergency address on a US phone number and call `911` while the update is pending, the call goes to a national emergency call center without a registered address. The caller should give the operator their current street address, including any suite or unit.
+Wait for your new fixed emergency address to become active before relying on it. [Retrieve the phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number) and verify that `emergency_enabled` is `true`, `emergency_status` is `active`, and `emergency_address_id` matches the requested address. Then dial `933` from that number to confirm the new address in the readback.
+
+For questions about how a live `911` call would be routed during the update, contact Telnyx Support. Use [`933` for routine testing](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service).
 
 ### When can I submit another address change for the same number?
 
