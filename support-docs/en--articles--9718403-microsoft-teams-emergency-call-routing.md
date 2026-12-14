@@ -24,8 +24,9 @@ Emergency routing depends on your country, calling service, and available locati
 Your Teams administrator must configure the emergency locations and network information Teams uses to identify a caller's location.
 
 1. [Add and validate your emergency addresses](https://learn.microsoft.com/en-us/microsoftteams/add-change-remove-emergency-location-organization) in the Teams admin center.
-2. Associate the relevant subnets, wireless access points, switches, or ports with emergency locations in Microsoft's **Location Information Service (LIS)**.
-3. Configure the network settings and emergency policies required for your deployment. An emergency calling policy controls security-desk notifications; a Direct Routing emergency call routing policy controls emergency numbers and routes.
+2. In the Teams admin center, go to **Locations > Network topology > Trusted IPs** and add the public IP addresses or ranges your corporate network uses to reach the internet. Teams uses these addresses to recognize that a client is on the corporate network for IP-based location and policy lookups. See [Add a trusted IP address](https://learn.microsoft.com/en-us/microsoftteams/manage-your-network-topology#add-a-trusted-ip-address).
+3. Associate the relevant subnets, wireless access points, switches, or ports with emergency locations in Microsoft's **Location Information Service (LIS)**.
+4. If you need dynamic security-desk notifications, configure network sites in addition to trusted IPs. For **Direct Routing**, also configure network sites if Teams needs to enable emergency calling based on the user's site. An **emergency calling policy** controls security-desk notifications. A Direct Routing **emergency call routing policy** controls emergency numbers and routes. See [Microsoft's network settings guidance](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling#configure-network-settings).
 
 Assigning a network site or policy alone does not confirm that Teams has obtained an emergency location. Verify the location from the client and during testing.
 
