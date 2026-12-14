@@ -135,7 +135,9 @@ When available for your account, **Media encryption** appears in the **External 
 
 This control applies to calls **from Telnyx to your PBX**. It does not change the **Transport** setting or media behavior for calls from your PBX to Telnyx. TLS can protect signaling while **Never** keeps media unencrypted.
 
-To return to transport-based behavior, select **Auto**. If the control is not visible, contact Telnyx Support to check availability for your account.
+To turn off encryption toward your PBX, choose **None** under **Media encryption method** and save. This sets **Media encryption** to **Never** and keeps your saved **SRTP cipher suite**. You can also select **Never** directly.
+
+Selecting **SRTP** from **None** sets **Media encryption** to **Always**. To use the transport-based policy, select **Auto** before saving. If the control is not visible, contact Telnyx Support to check availability for your account.
 
 After saving, allow time for the configuration to propagate and place a new test call. Confirm audio in both directions. A successful registration alone does not confirm media compatibility. If calls fail or audio is missing, check that your PBX supports the chosen mode and that the media ports are reachable.
 
@@ -149,7 +151,7 @@ When available for your account, the **Media encryption** section also includes 
 4. Leave **SRTP cipher suite** on **Default suites** unless your PBX requires a specific suite. To restrict negotiation, select the exact suite your PBX supports. Telnyx offers only that suite rather than its default list.
 5. Save the connection. Allow time for the change to take effect, then place a new call and check audio in both directions.
 
-**Selecting a cipher does not turn encryption on.** With **Never**, or **Auto** over UDP/TCP, calls use plain RTP. The method and cipher remain editable and saved, but are not used. They apply again when the mode and transport require encrypted media.
+The **Media encryption** policy and **Transport** determine when Telnyx uses your saved cipher. With **Never**, or **Auto** over UDP/TCP, calls use plain RTP. The saved cipher applies again when encryption is active.
 
 To remove a specific cipher restriction, select **Default suites** and save. This restores Telnyx's default suite list; it does not change the encryption mode.
 
