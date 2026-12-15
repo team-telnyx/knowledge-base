@@ -124,8 +124,7 @@ jobs:
           path: .llmwiki-cache/dev-docs-sources
           key: devdocs-scrape-${{ runner.os }}-${{ env.LLMWIKI_REF }}-${{ env.MAX_PAGES }}-${{ github.run_id }}
 
-      # LLMWiki reads dev-docs from the private developer-docs-mintlify repo
-      # (AITS-906) and resolves credentials from GH_TOKEN.
+      # The compiler reads the dev-docs sources with the credentials in GH_TOKEN.
       - name: Scrape dev-docs source snapshot
         working-directory: ../LLMWiki
         env:
