@@ -65,6 +65,9 @@ jobs:
     if: needs.schedule-gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    # Holds LLMWIKI_APP_ID and LLMWIKI_APP_PRIVATE_KEY. The environment only
+    # admits runs from main, so branch workflows cannot read the App key.
+    environment: llmwiki-refresh
     steps:
       - name: Checkout knowledge-base
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -77,24 +80,32 @@ jobs:
           enable-cache: true
           python-version: '3.13'
 
-      # LLMWIKI_TOKEN must read team-telnyx/LLMWiki and, for dev-docs,
-      # team-telnyx/developer-docs-mintlify. The workflow's own github.token
-      # is scoped to this repository and cannot read either, so there is no
-      # fallback: a missing or expired secret fails here with a clear error.
+      # A short-lived (1 hour) installation token for the org's LLMWiki
+      # GitHub App, limited to read-only contents of the two repositories the
+      # compiler needs. The workflow's own github.token is scoped to this
+      # repository and cannot read either. It is revoked when the job ends.
+      - name: Mint LLMWiki read token
+        id: llmwiki-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.LLMWIKI_APP_ID }}
+          private-key: ${{ secrets.LLMWIKI_APP_PRIVATE_KEY }}
+          owner: team-telnyx
+          repositories: |
+            LLMWiki
+            developer-docs-mintlify
+          permission-contents: read
+
       - name: Checkout latest LLMWiki compiler
         shell: bash
         env:
-          LLMWIKI_TOKEN: ${{ secrets.LLMWIKI_TOKEN }}
+          LLMWIKI_TOKEN: ${{ steps.llmwiki-token.outputs.token }}
         run: |
           set -euo pipefail
-          if [[ -z "${LLMWIKI_TOKEN}" ]]; then
-            echo "::error title=LLMWIKI_TOKEN missing::Set the LLMWIKI_TOKEN repository secret to a token with read access to ${LLMWIKI_REPO} and team-telnyx/developer-docs-mintlify."
-            exit 1
-          fi
           if ! git ls-remote --exit-code \
               "https://x-access-token:${LLMWIKI_TOKEN}@github.com/${LLMWIKI_REPO}.git" \
               "$LLMWIKI_REF" > /dev/null 2>&1; then
-            echo "::error title=Cannot read LLMWiki::LLMWIKI_TOKEN cannot read ref '${LLMWIKI_REF}' of ${LLMWIKI_REPO}. The token is likely expired or lacks access; rotate the LLMWIKI_TOKEN secret."
+            echo "::error title=Cannot read LLMWiki::The LLMWiki App token cannot read ref '${LLMWIKI_REF}' of ${LLMWIKI_REPO}. Check that the ref exists and that the App is installed on ${LLMWIKI_REPO}."
             exit 1
           fi
           git clone --depth 1 --branch "$LLMWIKI_REF" \
@@ -118,7 +129,7 @@ jobs:
       - name: Scrape dev-docs source snapshot
         working-directory: ../LLMWiki
         env:
-          GH_TOKEN: ${{ secrets.LLMWIKI_TOKEN }}
+          GH_TOKEN: ${{ steps.llmwiki-token.outputs.token }}
         run: |
           set -euo pipefail
           SNAPSHOT="../knowledge-base/${DEV_DOCS_SOURCES}"
