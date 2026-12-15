@@ -65,7 +65,7 @@ jobs:
     if: needs.schedule-gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
-    # Holds LLMWIKI_APP_ID and LLMWIKI_APP_PRIVATE_KEY. The environment only
+    # Holds LLMWIKI_CLIENT_ID and LLMWIKI_APP_PRIVATE_KEY. The environment only
     # admits runs from main, so branch workflows cannot read the App key.
     environment: llmwiki-refresh
     steps:
@@ -88,7 +88,7 @@ jobs:
         id: llmwiki-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.LLMWIKI_APP_ID }}
+          client-id: ${{ vars.LLMWIKI_CLIENT_ID }}
           private-key: ${{ secrets.LLMWIKI_APP_PRIVATE_KEY }}
           owner: team-telnyx
           repositories: |

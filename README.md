@@ -234,7 +234,7 @@ Manual runs can override `llmwiki_ref` to test a branch or tag.
 
 Credentials: the `refresh` job runs in the `llmwiki-refresh` environment, which only admits runs from `main`. It mints a one-hour token from a team-telnyx GitHub App installed on `team-telnyx/LLMWiki` and `team-telnyx/developer-docs-mintlify` with read-only Contents access. The environment holds:
 
-- variable `LLMWIKI_APP_ID`: the App's ID
+- variable `LLMWIKI_CLIENT_ID`: the App's Client ID
 - secret `LLMWIKI_APP_PRIVATE_KEY`: the App's private key (the whole `.pem`)
 
 The workflow's own `github.token` cannot read either repository. The run fails at the token or checkout step when the App is not installed on one of them or the key is invalid. Because of the branch restriction, manual runs must be dispatched from `main`.
