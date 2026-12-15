@@ -79,7 +79,9 @@ Telnyx welcomes responsible security research on our products and infrastructure
 
 **Out of scope:** Third-party services and integrations, physical security, social engineering against employees, and denial-of-service testing.
 
-We welcome good-faith reports about Telnyx assets not listed above and will review them. Safe Harbor applies to these reports as long as you follow the Rules below, but they are not eligible for rewards.
+We welcome good-faith reports about other Telnyx assets and will review them. Safe Harbor applies as long as you follow the Rules below. Whether a report about an asset not listed above is eligible for a reward is at Telnyx’s discretion.
+
+Telnyx may also treat certain assets as out of scope or not eligible for rewards at its discretion, including non-production, experimental, or third-party-hosted systems.
 
 ## What We’re Looking For
 
@@ -100,6 +102,7 @@ The following are not eligible unless combined with another issue to show real s
 * Issues that require unrealistic victim interaction, or that only affect the reporter’s own session (for example, self-XSS)
 * Automated scanner output without manual validation and a clear proof of concept
 * Telecom service abuse, carrier routing, or call quality issues
+* Discovered or leaked credentials, tokens, or keys
 
 This list is not exhaustive. Telnyx reserves the right to determine whether any reported issue constitutes a valid submission to our vulnerability program.
 
@@ -127,7 +130,7 @@ Researchers must follow these rules:
 
 ## Rewards
 
-Reports that meet the scope, rules, and requirements above may be eligible for a reward at Telnyx’s sole discretion, based on severity, exploitability, and impact.
+Telnyx may offer rewards for reports that meet the scope, rules, and requirements above. Whether a report qualifies, and the amount of any reward, are determined at Telnyx’s sole discretion based on severity, exploitability, and impact.
 
 Informational findings and out-of-scope reports are not eligible for rewards.
 
@@ -141,7 +144,7 @@ Send security reports to **security@telnyx.com** with the subject:
 
 Telnyx will not pursue legal action against researchers who act in good faith, follow this policy, and report findings to Telnyx before any public disclosure.
 
-Reports are evaluated under the version of this policy in effect at the time of submission.
+Telnyx may change this policy at any time. Reports are evaluated under the version of this policy in effect at the time of submission.
 
 *Last updated: December 2026 · Questions? security@telnyx.com*
 ​
