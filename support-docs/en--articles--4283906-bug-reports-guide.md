@@ -68,7 +68,7 @@ Telnyx welcomes responsible security research on our products and infrastructure
 
 ## Scope
 
-**In scope:** Telnyx-owned production web applications, APIs, and infrastructure on the following hostnames only. Subdomains and hosts not listed below are out of scope:
+**In scope:** Telnyx-owned production web applications, APIs, and infrastructure on the following hostnames. Reports on subdomains and hosts not listed below are reviewed and accepted at Telnyx’s discretion:
 
 - `telnyx.com` and `www.telnyx.com`
 - `portal.telnyx.com`
