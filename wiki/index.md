@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-07T21:50:52Z
+updated_at: 2026-12-16T12:15:15Z
 ---
 
 # Telnyx Knowledge Base
@@ -577,7 +577,7 @@ updated_at: 2026-12-07T21:50:52Z
 
 - [Telnyx STUN and TURN server](support-docs/articles/1130682-telnyx-stun-and-turn-server.md) — In this article we will explain how you can leverage Telnyx's STUN server. See Telnyx guidance and requirements.
 
-- [E911 Setup Guide](support-docs/articles/1130683-e911-setup-guide.md) — In this article we will explain how to setup E911 with the Telnyx Mission Control Portal. See Telnyx guidance and requirements.
+- [E911 Setup Guide](support-docs/articles/1130683-e911-setup-guide.md) — Set up standard E911 with a registered address, dynamic E911 with a location sent on each call, or both on the same number.
 
 - [Whitelisting Telnyx IP Addresses](support-docs/articles/1130687-whitelisting-telnyx-ip-addresses.md) — We will explain what Telnyx IP Addresses you will need to whitelist to ensure your service works properly. See Telnyx guidance and requirements.
 
