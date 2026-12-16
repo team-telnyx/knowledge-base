@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-16T15:30:15Z
+updated_at: 2026-12-16T15:31:50Z
 ---
 
 # Telnyx Knowledge Base
@@ -2191,4 +2191,4 @@ updated_at: 2026-12-16T15:30:15Z
 
 - [Grenada DID Requirements](support-docs/articles/6670897-grenada-did-requirements.md) — Here you will find a detailed list of requirements for acquiring numbers in Grenada. See Telnyx guidance and requirements.
 
-- [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/202612020911-emergency-calling-faq.md) — Setting up a phone for emergency calls? Start with two questions: Where should responders go? Which number should they call back? For a phone at a fixed location, enable emergency calling on its Telnyx number, register the phone’s physical address, and use…
+- [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/202612020911-emergency-calling-faq.md) — Setting up a phone for emergency calls? Start with two questions.

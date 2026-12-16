@@ -9,7 +9,14 @@ modified_at: "2026-12-16"
 
 # Emergency Calling with Telnyx — Frequently Asked Questions
 
-Setting up a phone for emergency calls? Start with two questions: **Where should responders go?** **Which number should they call back?** For a phone at a fixed location, enable emergency calling on its Telnyx number, register the phone’s physical address, and use that number as caller ID. In the US and Canada, you can check your setup by dialing `933`. [E911 Setup Guide](https://support.telnyx.com/en/articles/1130683-e911-setup-guide)
+Setting up a phone for emergency calls? Start with two questions.
+
+- **Where should responders go?**
+- **Which number should they call back?**
+
+For a phone at a fixed location, enable emergency calling on its Telnyx number, register the phone’s physical address, and use that number as caller ID.
+
+In the US and Canada, you can check your setup by dialing `933`. [E911 Setup Guide](https://support.telnyx.com/en/articles/1130683-e911-setup-guide)
 
 ## Choose a location and callback number
 
@@ -17,7 +24,9 @@ Setting up a phone for emergency calls? Start with two questions: **Where should
 
 For a desk phone that stays in one place, assign its physical address to its number in the Portal. With fixed-address E911, Telnyx uses the address registered to the number the phone presents as caller ID. Include the building, floor, suite, or room responders need to find the caller.
 
-If people move between sites, or phones at different addresses share one callback number, consider Dynamic E911. For example, two buildings on a campus can use separate numbers with fixed addresses, or a supported Dynamic E911 setup can supply each caller’s location. If you register locations and endpoints through the Dynamic E911 API, do it in advance and confirm they are active. An update started when someone dials may finish after the call connects. [Dynamic E911 guide](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911)
+If people move between sites, or phones at different addresses share one callback number, consider Dynamic E911. For example, two buildings on a campus can use separate numbers with fixed addresses, or a supported Dynamic E911 setup can supply each caller’s location.
+
+If you register locations and endpoints through the Dynamic E911 API, do it in advance and confirm they are active. An update started when someone dials may finish after the call connects. [Dynamic E911 guide](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911)
 
 ### Can phones on one connection share an emergency callback number?
 
@@ -27,7 +36,9 @@ Yes. If the same registered address is accurate for all those phones, you can us
 2. On the SIP connection, set **Caller ID Override** to **Emergency Only** and enter that number. Configure the phones to send a valid caller ID.
 3. Make an ordinary inbound call to the shared number. It should ring someone who can help emergency services reach the caller.
 
-The override applies to recognized emergency calls. For Dynamic E911, check the callback number configured on the endpoint. In either setup, callbacks follow that number’s inbound routing, including any Call Control application assigned to answer it. [SIP connection inbound and outbound settings](https://support.telnyx.com/en/articles/4404448-sip-connection-inbound-outbound-settings)
+The override applies to recognized emergency calls. For Dynamic E911, check the callback number configured on the endpoint.
+
+In either setup, callbacks follow that number’s inbound routing, including any Call Control application assigned to answer it. [SIP connection inbound and outbound settings](https://support.telnyx.com/en/articles/4404448-sip-connection-inbound-outbound-settings)
 
 ---
 
@@ -35,17 +46,25 @@ The override applies to recognized emergency calls. For Dynamic E911, check the 
 
 ### What do I dial from a SIP phone or WebRTC client?
 
-Dial the local emergency number directly, such as `911` in the US. Leave off the plus sign and country code. Your **caller ID** is the full emergency-enabled phone number, including the plus sign and country code, such as `+12125550100`. In a WebRTC client, set that number in `callerNumber`. [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services)
+Dial the local emergency number directly, such as `911` in the US. Leave off the plus sign and country code.
+
+Your **caller ID** is the full emergency-enabled phone number, including the plus sign and country code, such as `+12125550100`. In a WebRTC client, set that number in `callerNumber`. [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services)
 
 ### Why does the country of my caller ID matter?
 
-Use a caller ID from the country whose emergency service you need. For example, dialing Spain’s `112` with a US caller ID, or dialing US `911` with a UK caller ID, can fail because Telnyx does not recognize that combination as an emergency call. The connection’s **Localization Country** setting applies to ordinary local dialing. [Supported Emergency Numbers](https://support.telnyx.com/en/articles/8797623-supported-emergency-numbers)
+Use a caller ID from the country whose emergency service you need.
+
+For example, dialing Spain’s `112` with a US caller ID, or dialing US `911` with a UK caller ID, can fail because Telnyx does not recognize that combination as an emergency call.
+
+The connection’s **Localization Country** setting applies to ordinary local dialing. [Supported Emergency Numbers](https://support.telnyx.com/en/articles/8797623-supported-emergency-numbers)
 
 ### Does my application need to connect the call?
 
 Dial directly from the phone or WebRTC client. Telnyx routes a recognized emergency call even when **Park Outbound Calls** is on and your webhook is unavailable. Your application does not need to release the call, dial a second leg, or bridge it. [SIP Connection Settings](https://support.telnyx.com/en/articles/4351104-sip-connection-settings)
 
-If you receive **D37** when using the Voice API **Dial** command, place the emergency call directly from the device. That command does not support emergency calls. If you receive **D59**, check whether the short number is supported for your caller ID’s country. For example, a French caller ID (`+33`) dialing US `911` may receive D59. It can also mean no supported provider is available for that destination. [Dial API reference](https://developers.telnyx.com/api-reference/call-commands/dial) · [Telnyx SIP Response Codes](https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes)
+If you receive **D37** when using the Voice API **Dial** command, place the emergency call directly from the device. That command does not support emergency calls.
+
+If you receive **D59**, check whether the short number is supported for your caller ID’s country. For example, a French caller ID (`+33`) dialing US `911` may receive D59. It can also mean no supported provider is available for that destination. [Dial API reference](https://developers.telnyx.com/api-reference/call-commands/dial) · [Telnyx SIP Response Codes](https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes)
 
 ### Can my outbound voice profile block 911?
 
@@ -61,7 +80,9 @@ For a billing or fraud hold, concurrent-call limit, calls-per-second limit, or r
 
 ### How does 988 differ from 911 in the US?
 
-Dial **911** for emergency police, fire, or ambulance services. Dial **988** to reach the Suicide & Crisis Lifeline. You can call 988 without registering an E911 address.
+Dial **911** for emergency police, fire, or ambulance services.
+
+Dial **988** to reach the Suicide & Crisis Lifeline. You can call 988 without registering an E911 address.
 
 Your usual outbound destination, rate, and spend restrictions apply to 988. If **Park Outbound Calls** is on, your application must handle the parked 988 call. US `711` also stays parked with this setting. [Supported Emergency Numbers](https://support.telnyx.com/en/articles/8797623-supported-emergency-numbers)
 
@@ -75,11 +96,15 @@ Your usual outbound destination, rate, and spend restrictions apply to 988. If *
 2. Listen for the callback number and address. Check both against the phone’s actual location and the number where you expect a callback.
 3. For Dynamic E911, also listen for confirmation that emergency routing is active. If you hear “unknown or unregistered device” or a warning that routing is inactive, contact Support even if the address sounds right.
 
-A 933 call reaches an automated announcement. To check where a callback would ring, call the callback number separately. Any test involving a live emergency answering point requires advance coordination. [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
+A 933 call reaches an automated announcement. To check where a callback would ring, call the callback number separately.
+
+Any test involving a live emergency answering point requires advance coordination. [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
 
 ### Can I receive an alert when someone calls emergency services?
 
-Enable **Emergency Number Dialed** for the phone number and select an email recipient. A US 933 test call can trigger the **Emergency Call Placed** email. After the test, check the recipient’s inbox for the dialed number, calling phone number, connection name, and time in UTC.
+Enable **Emergency Number Dialed** for the phone number and select an email recipient. A US 933 test call can trigger the **Emergency Call Placed** email.
+
+After the test, check the recipient’s inbox for the dialed number, calling phone number, connection name, and time in UTC.
 
 ![Emergency Call Placed email for a 933 test call showing the dialed number, redacted calling phone number, connection, and UTC timestamp.](_images/emergency-call-placed-email.png)
 
@@ -87,7 +112,9 @@ The calling number is redacted in this example. The email omits the caller’s n
 
 ### Where can I find a record of the call?
 
-Check your call detail records for completed emergency calls. If your application relies on call events such as `call.initiated`, answered, or hangup, ask Support which events your connection receives. The **Emergency Number Dialed** alert has its own notification settings.
+Check your call detail records for completed emergency calls.
+
+If your application relies on call events such as `call.initiated`, answered, or hangup, ask Support which events your connection receives. The **Emergency Number Dialed** alert has its own notification settings.
 
 ---
 
@@ -95,7 +122,9 @@ Check your call detail records for completed emergency calls. If your applicatio
 
 ### What should I do while my US emergency address change is pending?
 
-Wait until the new fixed address is active before relying on it. If you need to know how a live 911 call would route during the change, contact Support. Once the update finishes, dial 933 from the affected number and listen for the new address. [E911 testing guide](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
+Wait until the new fixed address is active before relying on it. If you need to know how a live 911 call would route during the change, contact Support.
+
+Once the update finishes, dial 933 from the affected number and listen for the new address. [E911 testing guide](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
 
 ### How can I tell when my API update has finished?
 
@@ -109,11 +138,17 @@ For a bulk update, check the job status and each number’s result. [Retrieve a 
 
 ### When can I delete the old address?
 
-Keep it until the replacement is active. In the US or Canada, verify the new address with 933. You can then delete the old address if no phone numbers use it and no pending updates reference it.
+Keep it until the replacement is active. In the US or Canada, verify the new address with 933.
+
+You can then delete the old address if no phone numbers use it and no pending updates reference it.
 
 ### What if my address or endpoint stays pending or is rejected?
 
-Check the message for missing address details or a request to accept country-specific terms. If an update stays pending, fails, or a test fails after activation, contact Support with the phone number, connection ID, address or endpoint ID, and the exact message. Include the request ID for an API update. For a test call, include the device, caller ID, number dialed, time and time zone, expected address, announcement, and SIP Call-ID if available.
+Check the message for missing address details or a request to accept country-specific terms.
+
+If an update stays pending, fails, or a test fails after activation, contact Support with the phone number, connection ID, address or endpoint ID, and the exact message.
+
+Include the request ID for an API update. For a test call, include the device, caller ID, number dialed, time and time zone, expected address, announcement, and SIP Call-ID if available.
 
 ---
 
@@ -123,7 +158,9 @@ Check the message for missing address details or a request to accept country-spe
 
 The Portal shows the emergency-service charge when you enable a number. For Dynamic E911, confirm the applicable address, endpoint, and calling charges before activation.
 
-In the US, a call placed without the required emergency registration can incur a **$100 unregistered-call charge**. Enable emergency service on your number, register the address, and check that your phone sends the correct caller ID. Use 933 for routine address testing. [E911 testing guide](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
+In the US, a call placed without the required emergency registration can incur a **$100 unregistered-call charge**.
+
+Enable emergency service on your number, register the address, and check that your phone sends the correct caller ID. Use 933 for routine address testing. [E911 testing guide](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
 
 ## Related articles
 
