@@ -27,6 +27,17 @@ The Terms and conditions must not contradict the privacy policy or the opt in ro
 - It cannot state that end user information will be shared
 - If the end user opts in to 10DLC traffic, then the terms and conditions should state that opt in and opt out occurs via the 10DLC number. IE, a [short code](https://telnyx.com/products/sms-short-code) opt out route is not acceptable. There should be consistency between the information presented in the opt in CTA (call to action) and the T&C and privacy policy.
 
+
+## ISV and platform brands: websites and hosted policies
+
+Many platforms (ISVs) onboard end-customer businesses — for example, a restaurant-ordering platform where each restaurant is registered as its own brand with its own campaign and Telnyx number. For these models:
+
+**Brand website.** If the end-customer business does not have its own website, its public business profile may be used as the website URL for that business's brand registration — including a Google Business Profile, Facebook page, Instagram profile, or Yelp listing. The profile must be publicly accessible and clearly identify the business: its name and supporting business information consistent with the registered brand.
+
+**Privacy policy and terms hosting.** The privacy policy and SMS terms may be hosted on the platform's own domain, provided they are dedicated, publicly accessible pages generated in the end-customer's business name (for example, `platform.com/r/{customer}/privacy` and `/terms`). Each page must be reachable without a login and contain the required disclosures described above — the policy must identify the end-customer business as the messaging brand and include its contact information, how customer data is used, message frequency, and opt-out instructions. This satisfies the "privacy policy must be for the brand being registered" requirement: hosting the policy on the platform's domain is acceptable when the policy itself is written for — and identifies — the end-customer's brand.
+
+**Shared campaigns.** The supported model for ISV platforms is one brand and one campaign per end-customer. A shared campaign in which the platform is the visible sender for its end-customers requires a T-Mobile Number Pooling agreement; without one, each end-customer business needs its own brand and campaign before its traffic can be approved.
+
 ---
 
 Related Articles

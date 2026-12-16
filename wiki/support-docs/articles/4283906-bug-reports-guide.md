@@ -56,8 +56,6 @@ If the bug is mission critical (service affecting), explain the service impact a
 
 If you believe you have found a security vulnerability, please report it to **security@telnyx.com** rather than general support.
 
-Telnyx welcomes responsible security research on our products and infrastructure. We value reports that demonstrate real security impact and follow the guidelines below.
-
 ## Telnyx Vulnerability Disclosure Program
 
 ## Overview
@@ -66,9 +64,20 @@ Telnyx welcomes responsible security research on our products and infrastructure
 
 ## Scope
 
-**In scope:** Telnyx-owned web applications, APIs, and infrastructure, including `portal.telnyx.com`, `api.telnyx.com`, and other `*.telnyx.com` properties.
+**In scope:** Telnyx-owned production web applications, APIs, and infrastructure on the following hostnames. Reports on subdomains and hosts not listed below are reviewed and accepted at Telnyx’s discretion:
+
+- `telnyx.com` and `www.telnyx.com`
+- `portal.telnyx.com`
+- `api.telnyx.com` and regional API endpoints (`api.telnyx.eu`, `api.telnyx.com.au`, `api.telnyx.ca`, `api.telnyx.me`)
+- `api-mtls.telnyx.com`
+- `sip.telnyx.com` and regional SIP endpoints (`sip.telnyx.eu`, `sip.telnyx.com.au`, `sip.telnyx.ca`, `sip.telnyx.me`, `sip.telnyx.asia`)
+- `sms.telnyx.com`, `video.telnyx.com`, `pbx.telnyx.com`, `webrtc.telnyx.com`
 
 **Out of scope:** Third-party services and integrations, physical security, social engineering against employees, and denial-of-service testing.
+
+We welcome good-faith reports about other Telnyx assets and will review them. Safe Harbor applies as long as you follow the Rules below. Whether a report about an asset not listed above is eligible for a reward is at Telnyx’s discretion.
+
+Telnyx may also treat certain assets as out of scope or not eligible for rewards at its discretion, including non-production, experimental, or third-party-hosted systems.
 
 ## What We’re Looking For
 
@@ -82,15 +91,16 @@ We want to hear about vulnerabilities with **demonstrated, real-world security i
 
 ## What Doesn’t Qualify
 
-Reports are likely to be declined if they describe:
+The following are not eligible unless combined with another issue to show real security impact:
 
 * Configuration hardening suggestions or best-practice recommendations without a working exploit
 * Informational findings with no demonstrated security impact, such as version disclosure, missing headers, or cookie attributes
-* Issues requiring unlikely user interaction or only affecting the reporter’s own session
+* Issues that require unrealistic victim interaction, or that only affect the reporter’s own session (for example, self-XSS)
 * Automated scanner output without manual validation and a clear proof of concept
 * Telecom service abuse, carrier routing, or call quality issues
+* Discovered or leaked credentials, tokens, or keys
 
-This list is not exhaustive. Telnyx reserves the right to determine whether any reported issue constitutes a valid security vulnerability.
+This list is not exhaustive. Telnyx reserves the right to determine whether any reported issue constitutes a valid submission to our vulnerability program.
 
 ## Report Requirements
 
@@ -112,10 +122,11 @@ Researchers must follow these rules:
 * Test only against your own accounts
 * Do not disclose the issue publicly before Telnyx has had reasonable time to remediate
 * Stop and report immediately if you encounter customer data
+* Do not use, test, or retain any credentials, tokens, or keys you discover. Report them immediately; you do not need to show further impact.
 
 ## Rewards
 
-Telnyx may offer rewards for qualifying reports at our sole discretion, based on severity, exploitability, and impact.
+Telnyx may offer rewards for reports that meet the scope, rules, and requirements above. Whether a report qualifies, and the amount of any reward, are determined at Telnyx’s sole discretion based on severity, exploitability, and impact.
 
 Informational findings and out-of-scope reports are not eligible for rewards.
 
@@ -129,5 +140,7 @@ Send security reports to **security@telnyx.com** with the subject:
 
 Telnyx will not pursue legal action against researchers who act in good faith, follow this policy, and report findings to Telnyx before any public disclosure.
 
-*Last updated: May 2026 · Questions? security@telnyx.com*
+Telnyx may change this policy at any time. Reports are evaluated under the version of this policy in effect at the time of submission.
+
+*Last updated: December 2026 · Questions? security@telnyx.com*
 ​

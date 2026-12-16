@@ -1,0 +1,113 @@
+---
+title: Telnyx Agent SDK Interface Reference - Initialstate to Spawn
+summary: A categorized reference of the Telnyx Agent SDK interfaces, covering state
+  management, scheduling and tasks, lifecycle events, message handling, RPC, queueing,
+  and process spawning. The source documents provide interface and member names with
+  minimal detail, so this page organizes them by functional area and links to their
+  canonical source pages for full parameter and usage information.
+sources:
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/initialState
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/listSchedules
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/messages
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/now
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/onAttach
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/onConnect
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/onStateChanged
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/onTask
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/queue
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/replaceState
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/rpc
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/rpcSurface
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/schedule
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/setState
+- url: https://developers.telnyx.com/docs/agent-sdk/interface/spawn
+updated_at: 2026-12-15T16:35:25Z
+---
+
+# Telnyx Agent SDK Interface Reference - Initialstate to Spawn
+
+A categorized reference of the Telnyx Agent SDK interfaces, covering state management, scheduling and tasks, lifecycle events, message handling, RPC, queueing, and process spawning. The source documents provide interface and member names with minimal detail, so this page organizes them by functional area and links to their canonical source pages for full parameter and usage information.
+
+## State Management
+
+State management interfaces allow an agent to initialize, mutate, and replace its internal state object.
+
+- `initialState()` — Returns the initial state value for the agent.
+- `setState()` — Merges a partial object into the current state.
+- `replaceState()` — Replaces the entire state object with a new value.
+
+Sources: [initialState](https://developers.telnyx.com/docs/agent-sdk/interface/initialState) | [setState](https://developers.telnyx.com/docs/agent-sdk/interface/setState) | [replaceState](https://developers.telnyx.com/docs/agent-sdk/interface/replaceState)
+
+## Scheduling and Tasks
+
+These interfaces deal with time-based actions and recurring task schedule management.
+
+- `now()` — Returns the current time within the agent context.
+- `schedule()` — Creates or updates a scheduled task.
+- `ScheduleOptions` — Configuration options for `schedule()`, including cadence and timing parameters.
+- `listSchedules()` — Retrieves the list of currently configured schedules.
+- `TaskRecord` — Represents a recorded task entry returned by scheduling operations.
+
+Sources: [now](https://developers.telnyx.com/docs/agent-sdk/interface/now) | [schedule](https://developers.telnyx.com/docs/agent-sdk/interface/schedule) | [listSchedules](https://developers.telnyx.com/docs/agent-sdk/interface/listSchedules)
+
+## Lifecycle Events
+
+Lifecycle event handlers let agents react to connection and attachment changes.
+
+- `onAttach()` — Fires when an attachment is received; see `Attachment`.
+- `onConnect()` — Fires when the agent establishes a connection.
+- `onStateChanged()` — Fires when the agent transitions between lifecycle states.
+- `onTask()` — Fires when a scheduled task triggers.
+- `Attachment` — Data structure describing an incoming attachment handled by `onAttach()`.
+
+Sources: [onAttach](https://developers.telnyx.com/docs/agent-sdk/interface/onAttach) | [onConnect](https://developers.telnyx.com/docs/agent-sdk/interface/onConnect) | [onStateChanged](https://developers.telnyx.com/docs/agent-sdk/interface/onStateChanged) | [onTask](https://developers.telnyx.com/docs/agent-sdk/interface/onTask)
+
+## Message Handling
+
+The `messages` interface is a message log manager for conversation history, supporting multiple provider formats.
+
+- `messages` — The message log interface.
+- `add()` — Adds a message to the log.
+- `append()` — Appends content to the most recent message.
+- `appendMany()` — Appends multiple content items to the most recent message.
+- `all()` — Returns all messages in the log.
+- `last()` — Returns the last message in the log.
+- `count()` — Returns the number of messages in the log.
+- `toOpenAI()` — Converts the log to OpenAI message format.
+- `toAnthropic()` — Converts the log to Anthropic message format.
+- `toLangChain()` — Converts the log to LangChain message format.
+- `new MessageLog()` — Constructor for creating a new message log instance.
+- `AgentMessage` — Represents a message generated by the agent.
+- `ToolCall` — Represents a tool invocation within a message.
+- `StoredMessage` — Represents a persisted message record in the log.
+
+Source: [messages](https://developers.telnyx.com/docs/agent-sdk/interface/messages)
+
+## RPC
+
+Remote procedure call interfaces for exposing and interacting with RPC surfaces.
+
+- `@rpc` — Decorator for exposing a method as an RPC endpoint.
+- `RpcOptions` — Options for configuring an RPC endpoint.
+- `rpcSurface()` — Creates or retrieves an RPC surface instance.
+
+Sources: [@rpc](https://developers.telnyx.com/docs/agent-sdk/interface/rpc) | [rpcSurface](https://developers.telnyx.com/docs/agent-sdk/interface/rpcSurface)
+
+## Queue
+
+- `queue()` — Enqueues a task or message for asynchronous processing.
+
+Source: [queue](https://developers.telnyx.com/docs/agent-sdk/interface/queue)
+
+## Process Management
+
+The `spawn()` interface creates subprocesses or child agents, with error handling for resource limits.
+
+- `spawn()` — Spawns a child process or agent.
+- `QuotaExceededError` — Error thrown when a resource quota is exceeded during `spawn()`.
+  - `constructor` — Creates a new instance.
+  - `code` — Machine-readable error code string.
+  - `detail` — Human-readable detail about the quota violation.
+  - `status` — HTTP-style status code for the error.
+
+Source: [spawn](https://developers.telnyx.com/docs/agent-sdk/interface/spawn)

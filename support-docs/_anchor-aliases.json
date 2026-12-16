@@ -1,6 +1,18 @@
 {
   "verifiedAt": "2026-09-15",
   "articles": {
+    "1130683": [
+      {
+        "text": "Assign an emergency address in bulk or by API",
+        "id": "h_4d794e91a2",
+        "reason": "renamed standard E911 setup section"
+      },
+      {
+        "text": "Assign an emergency address in bulk or by API",
+        "id": "advanced-api-or-bulk-setup",
+        "reason": "previous section slug"
+      }
+    ],
     "1130673": [
       {
         "text": "1. Configure a Dial-Peer to Telnyx",

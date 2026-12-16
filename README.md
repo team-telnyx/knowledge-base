@@ -18,7 +18,7 @@ The important distinction:
 
 - **Support KB publishing source:** `support-docs/`
 - **AI/wiki consumption artifact:** `wiki/`
-- **Developer docs source:** `developers.telnyx.com`, scraped during the monthly LLMWiki refresh
+- **Developer docs source:** the developer documentation's machine-readable exports, fetched during the monthly LLMWiki refresh
 - **Website:** `website/`, built from `support-docs/` and deployed on merge to `main`
 
 ## Repository structure
@@ -217,20 +217,21 @@ First Sunday of each month at 07:23 UTC
 
 Purpose:
 
-- Pull the latest LLMWiki compiler from `team-telnyx/LLMWiki`.
+- Pull the latest LLMWiki compiler.
 - Prepare checked-in `support-docs/` as the support-doc source corpus.
-- Scrape `developers.telnyx.com` into a dev-doc source snapshot.
+- Fetch the dev-docs sources (see above) into a dev-doc source snapshot.
 - Full-compile support docs and developer docs separately.
 - Rebuild a single flattened `wiki/index.md`.
 - Open a reviewable PR with the generated wiki diff and compiler SHA.
 
-Default compiler source:
+The compiler's `main` branch is used by default. Manual runs can override `llmwiki_ref` to test a branch or tag.
 
-```text
-team-telnyx/LLMWiki@main
-```
+Credentials: the `refresh` job runs in the `llmwiki-refresh` environment, which only admits runs from `main`. It mints a one-hour, read-only token from a GitHub App installed on the compiler and developer-docs source repositories. The environment holds:
 
-Manual runs can override `llmwiki_ref` to test a branch, tag, or SHA.
+- variable `LLMWIKI_CLIENT_ID`: the App's Client ID
+- secret `LLMWIKI_APP_PRIVATE_KEY`: the App's private key (the whole `.pem`)
+
+The workflow's own `github.token` cannot read those repositories. The run fails at the token or checkout step when the App is not installed on one of them or the key is invalid. Because of the branch restriction, manual runs must be dispatched from `main`.
 
 The monthly job keeps compiler improvements on a controlled cadence without making every support article edit subject to full-corpus LLM regrouping.
 
