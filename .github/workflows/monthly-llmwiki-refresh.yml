@@ -11,7 +11,7 @@ on:
         required: false
         default: "main"
       max_pages:
-        description: "Max developers.telnyx.com pages to scrape"
+        description: "Max dev-docs source documents to fetch"
         required: false
         default: "5000"
       max_workers:
@@ -65,6 +65,9 @@ jobs:
     if: needs.schedule-gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    # Holds LLMWIKI_CLIENT_ID and LLMWIKI_APP_PRIVATE_KEY. The environment only
+    # admits runs from main, so branch workflows cannot read the App key.
+    environment: llmwiki-refresh
     steps:
       - name: Checkout knowledge-base
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -77,12 +80,34 @@ jobs:
           enable-cache: true
           python-version: '3.13'
 
+      # A short-lived (1 hour) installation token for the org's LLMWiki
+      # GitHub App, limited to read-only contents of the two repositories the
+      # compiler needs. The workflow's own github.token is scoped to this
+      # repository and cannot read either. It is revoked when the job ends.
+      - name: Mint LLMWiki read token
+        id: llmwiki-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.LLMWIKI_CLIENT_ID }}
+          private-key: ${{ secrets.LLMWIKI_APP_PRIVATE_KEY }}
+          owner: team-telnyx
+          repositories: |
+            LLMWiki
+            developer-docs-mintlify
+          permission-contents: read
+
       - name: Checkout latest LLMWiki compiler
         shell: bash
         env:
-          LLMWIKI_TOKEN: ${{ secrets.LLMWIKI_TOKEN || github.token }}
+          LLMWIKI_TOKEN: ${{ steps.llmwiki-token.outputs.token }}
         run: |
           set -euo pipefail
+          if ! git ls-remote --exit-code \
+              "https://x-access-token:${LLMWIKI_TOKEN}@github.com/${LLMWIKI_REPO}.git" \
+              "$LLMWIKI_REF" > /dev/null 2>&1; then
+            echo "::error title=Cannot read LLMWiki::The LLMWiki App token cannot read ref '${LLMWIKI_REF}' of ${LLMWIKI_REPO}. Check that the ref exists and that the App is installed on ${LLMWIKI_REPO}."
+            exit 1
+          fi
           git clone --depth 1 --branch "$LLMWIKI_REF" \
             "https://x-access-token:${LLMWIKI_TOKEN}@github.com/${LLMWIKI_REPO}.git" \
             ../LLMWiki
@@ -99,8 +124,11 @@ jobs:
           path: .llmwiki-cache/dev-docs-sources
           key: devdocs-scrape-${{ runner.os }}-${{ env.LLMWIKI_REF }}-${{ env.MAX_PAGES }}-${{ github.run_id }}
 
-      - name: Scrape developers.telnyx.com source snapshot
+      # The compiler reads the dev-docs sources with the credentials in GH_TOKEN.
+      - name: Scrape dev-docs source snapshot
         working-directory: ../LLMWiki
+        env:
+          GH_TOKEN: ${{ steps.llmwiki-token.outputs.token }}
         run: |
           set -euo pipefail
           SNAPSHOT="../knowledge-base/${DEV_DOCS_SOURCES}"
@@ -213,7 +241,7 @@ jobs:
           {
             echo "## Summary"
             echo "- Single monthly LLMWiki refresh for both corpora."
-            echo "- Scraped developers.telnyx.com and compiled checked-in support-docs source artifacts, then compiled each corpus with its appropriate grouping strategy."
+            echo "- Fetched dev-docs sources and compiled checked-in support-docs source artifacts, then compiled each corpus with its appropriate grouping strategy."
             echo "- Pulled compiler from \`${LLMWIKI_REPO}@${LLMWIKI_REF}\`."
             echo "- Used a dev-docs scrape snapshot containing \`${SCRAPED_COUNT}\` Markdown source pages."
             echo "- Stripped generated \`content_hash:\` hashlines before committing, per David O'Connell's recommendation."

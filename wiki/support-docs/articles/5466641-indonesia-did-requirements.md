@@ -23,63 +23,37 @@ In order to purchase an Indonesia number you will need to provide the following:
 
 ## **Local Numbers in Indonesia**
 
-For **personal identity** verification:
-
-\* Name, last name
-
-\* Contact phone number
-
-\* Local Passport or ID copy
-\* Local NPWP Card (Tax ID)
-\* LOI (Provided by NumberOps)
-
 For **business identity** verification:
-
-\* Name, last name of an authorized representative
-
-\* Company name
-
-\* Contact phone number
-
-\* Local Passport or ID copy of an authorized representative
-\* Business Registration Certificate (NIB)
-\* LOI (Provided by NumberOps)
+ * First and last name of an authorized representative
+ * Company name
+ * Contact phone number
+ * Passport or national ID copy of the authorized representative
+ * Company incorporation certificate
+ * Company Tax ID (NPWP)
 
 For **address** verification:
+ * Address in Indonesia (street, building number, postal code, city, and country)
+ * Proof of address (dated within the last 3 months)
 
-\* Address in Indonesia (street, building number, postal code, city, and country)
-
-\* Proof of address (dated within 3 months)
+**Additional information:**
+ * **Business use required:** Business use is required, private use is not allowed.
 
 ## **Toll-Free Numbers in Indonesia**
 
 For **personal identity** verification:
-
-\* Name, last name
-
-\* Contact phone number
-
-\* Passport or ID copy
-
-​
+* Name, last name
+* Contact phone number
+* Passport or ID copy
 
 For **business identity** verification:
-
-\* Name, last name of an authorized representative
-
-\* Company name
-
-\* Contact phone number
-
-\* Passport or ID copy of an authorized representative
-
-​
+* Name, last name of an authorized representative
+* Company name
+* Contact phone number
+* Passport or ID copy of an authorized representative
 
 For **address** verification:
-
-\* Address in Indonesia (street, building number, postal code, city, and country)
-
-\* Proof of address (dated within 3 months)
+* Address in Indonesia (street, building number, postal code, city, and country)
+* Proof of address (dated within 3 months)
 
 ## **Helpful for acquiring Indonesia DIDs**
 
