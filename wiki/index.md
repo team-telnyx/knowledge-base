@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-16T12:15:15Z
+updated_at: 2026-12-16T15:35:05Z
 ---
 
 # Telnyx Knowledge Base
@@ -1352,3 +1352,5 @@ updated_at: 2026-12-16T12:15:15Z
 - [Zoiper 3: Telnyx Setup \(Mac\)](support-docs/articles/5720999-zoiper-3-telnyx-setup-mac.md) — How to configure Zoiper 3 to work with the Telnyx Mission Control portal for a Mac OS operating system. See Telnyx guidance and requirements.
 - [Zoiper 5 Pro: Telnyx Setup](support-docs/articles/5717957-zoiper-5-pro-telnyx-setup.md) — How to configure Zoiper 5 with a pro license to work with the Telnyx Mission Control portal. See Telnyx guidance and requirements.
 - [Zoiper Communicator](support-docs/articles/6133517-zoiper-communicator.md) — Maximize your online communication with the Zoiper Communicator IAX & SIP softphone, a free, multi-functional tool. See Telnyx guidance and requirements.
+
+- [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/202612020911-emergency-calling-faq.md) — Setting up a phone for emergency calls? Start with two questions.
