@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-16T11:19:47Z
+updated_at: 2026-12-16T12:15:15Z
 ---
 
 # Telnyx Knowledge Base
@@ -316,7 +316,7 @@ updated_at: 2026-12-16T11:19:47Z
 - [Dominica: SMS Guidelines](support-docs/articles/6665707-dominica-sms-guidelines.md) — SMS Guidelines for Dominica including MCC and Dial Code. See Telnyx guidance and requirements Learn more about Dominica: SMS Guidelines with Telnyx.
 - [Dominican Republic DID requirements](support-docs/articles/5464157-dominican-republic-did-requirements.md) — Here you will find a list of detailed requirements for acquiring Dominican Republic numbers. See Telnyx guidance and requirements.
 - [Dominican Republic: SMS Guidelines](support-docs/articles/6665730-dominican-republic-sms-guidelines.md) — Sending SMS to Dominican Republic? See Telnyx guidance and requirements Learn more about Dominican Republic: SMS Guidelines with Telnyx.
-- [E911 Setup Guide](support-docs/articles/1130683-e911-setup-guide.md) — In this article we will explain how to setup E911 with the Telnyx Mission Control Portal. See Telnyx guidance and requirements.
+- [E911 Setup Guide](support-docs/articles/1130683-e911-setup-guide.md) — Set up standard E911 with a registered address, dynamic E911 with a location sent on each call, or both on the same number.
 - [Eastern Europe DID Requirements & Caller ID Policy \(part 1\)](support-docs/eastern-europe-did-requirements-caller-id-policy--part-1.md) — Covers DID number purchasing requirements for Eastern European countries (Albania, Czech Republic, Hungary, Latvia, Romania, Russia, Slovakia, Ukraine) including identity, business, and address verification rules, along with Telnyx's Caller ID Number Policy for outbound calls.
 - [Eastern Europe DID Requirements & Caller ID Policy \(part 2\)](support-docs/eastern-europe-did-requirements-caller-id-policy--part-2.md) — Covers DID number purchasing requirements for Eastern European countries (Albania, Czech Republic, Hungary, Latvia, Romania, Russia, Slovakia, Ukraine) including identity, business, and address verification rules, along with Telnyx's Caller ID Number Policy for outbound calls.
 - [Easy Text Marketing and Telnyx Integration](support-docs/articles/6986625-easy-text-marketing-and-telnyx-integration.md) — Onboarding for Easy Text Marketing (formerly know as Rockstar SMS) SMS customers using Telnyx as their BYOC Carrier. See Telnyx guidance and requirements.
