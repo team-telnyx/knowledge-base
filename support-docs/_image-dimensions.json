@@ -5910,5 +5910,57 @@
   "sip-refer-transfer-flow.svg": {
     "height": 500,
     "width": 880
+  },
+  "sip-guide-connection-types.png": {
+    "height": 244,
+    "width": 1200
+  },
+  "sip-guide-add-ip-address.png": {
+    "height": 192,
+    "width": 327
+  },
+  "sip-guide-add-fqdn.png": {
+    "height": 277,
+    "width": 466
+  },
+  "sip-guide-fqdn-outbound-credentials.png": {
+    "height": 121,
+    "width": 320
+  },
+  "sip-guide-fqdn-outbound-ip-addresses.png": {
+    "height": 121,
+    "width": 320
+  },
+  "sip-guide-sip-status-overview.png": {
+    "height": 705,
+    "width": 1770
+  },
+  "sip-guide-sip-subdomain-receive.png": {
+    "height": 557,
+    "width": 1140
+  },
+  "sip-guide-allowed-destinations.png": {
+    "height": 478,
+    "width": 1200
+  },
+  "sip-guide-repeat-call-guard.png": {
+    "height": 132,
+    "width": 580
+  },
+  "sip-guide-number-t38-fax-gateway.png": {
+    "height": 80,
+    "width": 468
+  },
+  "sip-guide-outbound-t38-fax.png": {
+    "height": 140,
+    "width": 1112
+  },
+  "sip-guide-encrypted-media-srtp-mandatory.png": {
+    "height": 117,
+    "width": 785
+  },
+  "sip-guide-inbound-sip-transport-tls.png": {
+    "height": 117,
+    "width": 785
   }
 }
