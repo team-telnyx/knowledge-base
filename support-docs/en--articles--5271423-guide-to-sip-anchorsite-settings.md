@@ -4,6 +4,7 @@ title: "Guide to SIP AnchorSite® Settings"
 description: "This article explains the AnchorSite® setting in your SIP Connection settings and how it works. See Telnyx guidance and requirements."
 scraped: 2026-07-08
 content_hash: a25d96b1063c159567599f0723a89a8453f1e1e4131f932969de520dc797e333
+updated_at: "2026-12-18"
 ---
 
 
@@ -19,11 +20,9 @@ This article explains the AnchorSite® setting in your SIP Connection settings a
 
 
 
-The **AnchorSite®** setting allows you to select the media server which Telnyx will then use to route your call's media packets. This can be found in the settings of your connections/applications: <https://portal.telnyx.com/#/voice/connections>
+In the [Telnyx Portal](https://portal.telnyx.com/#/voice/connections), edit your SIP connection and open **AnchorSite**. Leave **Latency** selected for automatic media routing, or choose a city from the options available to your connection.
 
----
-
-![](_images/b9e95998b6087cef.png)
+![AnchorSite menu with Latency selected and manual options including Montreal and Toronto.](_images/sip-anchorsite-options.png)
 
 ## **Fail-over**
 
