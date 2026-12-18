@@ -4,7 +4,7 @@ title: "SIP Connection: Settings"
 description: "This article explains the SIP Connection settings in the Mission Control Portal. See Telnyx guidance and requirements."
 scraped: 2026-09-28
 content_hash: 4ae83be7d5bb8f9708465fc0a41743f5b6d949d08e46179db2d9d3303a485fc5
-updated_at: 2026-07-27T12:56:37Z
+updated_at: "2026-12-18"
 modified_at: 2026-07-27T12:56:37Z
 ---
 
@@ -125,15 +125,15 @@ See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-
 
 ## AnchorSite®
 
-The **AnchorSite®** settings allows the user to select the media server in which their calls are anchored. In most cases, the closer the server is to the user geographically, the better the latency. This setting defaults to **Latency** if not modified.
+Use **AnchorSite** to choose where Telnyx handles media for this connection. The default is **Latency**. To select a location manually, open the dropdown and choose an available city.
+
+![AnchorSite dropdown with Latency selected.](_images/sip-anchorsite-latency.png)
 
 When the [AnchorSite®](https://support.telnyx.com/en/articles/5271423-guide-to-sip-anchorsite-settings) is set to Latency, we will proactively monitor the latency from your endpoints to our points of presence (PoP) to determine where your media should be anchored in order to ensure your packets get off the internet as fast as possible.   
 ​  
 Please note, there are limitations to selecting latency depending on the authentication type of your SIP Connection, whereby your calls may be anchored on a media server further away if we are unable to identify the latency between our media servers and the IP's associated with the SIP Connection, through ICMP requests from our network. Please make sure you whitelist our [media IP addresses](https://sip.telnyx.com/#media) on your firewall as these will be used to check latency.
 
 For credential based SIP Connections, please make sure to include the SIP Connections **username** in the contact header in your **first** SIP INVITE. This will allow our SIP Proxy to identify the settings associated with your SIP Connection and ensure the anchorsite selected is chosen. Again, if the username is not included in the first SIP INVITE attempt, there is no way for us to identify your SIP Connection in order to guarantee **AnchorSite®**.
-
-![](_images/76df00937a667048.png)
 
 ## Advanced Settings
 
