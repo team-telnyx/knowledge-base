@@ -3,8 +3,8 @@ source_url: "https://support.telnyx.com/en/articles/202612020911-emergency-calli
 title: "Emergency Calling with Telnyx — Frequently Asked Questions"
 description: "Choose an emergency callback number, register a location, and use 933 to check what your phone sends in the US and Canada."
 collection_path: "1513232-guide-to-telnyx-e911-services"
-updated_at: "2026-12-16"
-modified_at: "2026-12-16"
+updated_at: "2026-12-18"
+modified_at: "2026-12-18"
 ---
 
 # Emergency Calling with Telnyx — Frequently Asked Questions
@@ -22,23 +22,45 @@ In the US and Canada, you can check your setup by dialing `933`. [E911 Setup Gui
 
 ### Which address will emergency services use?
 
-For a desk phone that stays in one place, assign its physical address to its number in the Portal. With fixed-address E911, Telnyx uses the address registered to the number the phone presents as caller ID. Include the building, floor, suite, or room responders need to find the caller.
+For a desk phone that stays in one place, assign its physical address to its number in the Portal. With fixed-address E911, Telnyx uses the address registered to the number the phone presents as caller ID.
 
 If people move between sites, or phones at different addresses share one callback number, consider Dynamic E911. For example, two buildings on a campus can use separate numbers with fixed addresses, or a supported Dynamic E911 setup can supply each caller’s location.
 
 If you register locations and endpoints through the Dynamic E911 API, do it in advance and confirm they are active. An update started when someone dials may finish after the call connects. [Dynamic E911 guide](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911)
 
+### Will the emergency operator see my suite, unit, or floor?
+
+Include the building, floor, suite, unit, or room responders need to find you when you register the address.
+
+In the US and Canada, dial `933` to hear the address associated with the call. The details displayed to the operator can vary by emergency answering point. Be ready to give your exact location.
+
+### Can I use a number assigned to another SIP connection?
+
+Yes. A SIP phone can present an E911-enabled number assigned to another SIP connection on the same Telnyx account. With fixed-address E911, the registered address follows the number used as the emergency caller ID.
+
+If you manage several customers on one account, assigning each customer a separate SIP connection does not by itself restrict which numbers they can present as caller ID.
+
 ### Can phones on one connection share an emergency callback number?
 
-Yes. If the same registered address is accurate for all those phones, you can use one fixed-address E911 number.
+Yes. Phones can share a callback number even if each device signs in with different SIP credentials. With fixed-address E911, every device using that number shares the same registered address. If devices are at different locations, consider Dynamic E911.
 
-1. Enable emergency calling on the Telnyx number and register the site’s address.
-2. On the SIP connection, set **Caller ID Override** to **Emergency Only** and enter that number. Configure the phones to send a valid caller ID.
-3. Make an ordinary inbound call to the shared number. It should ring someone who can help emergency services reach the caller.
+For Dynamic E911, check the callback number configured on the endpoint. In either setup, callbacks follow the number’s inbound routing, including any Call Control application assigned to answer it.
 
-The override applies to recognized emergency calls. For Dynamic E911, check the callback number configured on the endpoint.
+Make an ordinary inbound call to the shared number. It should ring someone who can help emergency services reach the caller.
 
-In either setup, callbacks follow that number’s inbound routing, including any Call Control application assigned to answer it. [SIP connection inbound and outbound settings](https://support.telnyx.com/en/articles/4404448-sip-connection-inbound-outbound-settings)
+### Can I use a different caller ID for emergency calls?
+
+Yes. For example, an employee can use the company’s main number for everyday calls and their own E911-enabled number for emergency calls.
+
+The **Emergency Only** override applies to every credential on the SIP connection. If each employee needs a different override, give each employee a separate connection.
+
+1. Enable emergency calling on the employee’s number and register their physical address.
+2. In Mission Control, open the employee’s SIP connection and go to the outbound settings.
+3. Set **Caller ID Override** to **Emergency Only** and enter the employee’s E911-enabled number.
+4. Keep sending a valid caller ID from the phone. For regular calls, use the company’s main number.
+5. In the US or Canada, dial `933` from the employee’s phone and check that you hear their callback number and address.
+
+Telnyx applies the override when it recognizes an emergency call. [SIP connection inbound and outbound settings](https://support.telnyx.com/en/articles/4404448-sip-connection-inbound-outbound-settings)
 
 ---
 
@@ -96,7 +118,7 @@ Your usual outbound destination, rate, and spend restrictions apply to 988. If *
 2. Listen for the callback number and address. Check both against the phone’s actual location and the number where you expect a callback.
 3. For Dynamic E911, also listen for confirmation that emergency routing is active. If you hear “unknown or unregistered device” or a warning that routing is inactive, contact Support even if the address sounds right.
 
-A 933 call reaches an automated announcement. To check where a callback would ring, call the callback number separately.
+A `933` call reaches an automated announcement. It cannot confirm what a live emergency operator will see or where a callback will ring. To check callback routing, call the number separately.
 
 Any test involving a live emergency answering point requires advance coordination. [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service)
 
@@ -133,6 +155,8 @@ A `202 Accepted` response means the update is processing. Before you send anothe
 1. Retrieve the number with `GET /v2/phone_numbers/{id}`, using its resource ID.
 2. Check that `emergency_enabled` is `true`, `emergency_status` is `active`, and `emergency_address_id` matches the address you requested.
 3. To see the address itself, use `GET /v2/addresses/{emergency_address_id}`.
+
+These checks confirm the new address is active on the number. In the US and Canada, dial `933` to verify the address you hear.
 
 For a bulk update, check the job status and each number’s result. [Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number) · [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address) · [Retrieve a phone numbers job](https://developers.telnyx.com/api-reference/bulk-phone-number-operations/retrieve-a-phone-numbers-job)
 
