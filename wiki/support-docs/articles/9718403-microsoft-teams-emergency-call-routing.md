@@ -1,6 +1,6 @@
 ---
 title: "Microsoft Teams Emergency Call Routing"
-summary: "In today's fast-paced digital world, ensuring that emergency calls are routed accurately and efficiently is more… See Telnyx guidance and requirements."
+summary: "Microsoft Teams can send the caller’s current location with an emergency call using PIDF-LO. How you enable it depends on how you connect Teams to Telnyx."
 sources:
 - url: "https://support.telnyx.com/en/articles/9718403-microsoft-teams-emergency-call-routing"
 updated_at: 2026-07-08T00:00:00Z
@@ -12,42 +12,76 @@ generated_by: incremental-support-docs-wiki
 
 # Microsoft Teams Emergency Call Routing
 
+Microsoft Teams can send the caller’s current location with an emergency call using PIDF-LO. How you enable it depends on how you connect Teams to Telnyx.
 
+* **[Operator Connect](#operator-connect)** — Telnyx enables PIDF-LO automatically when you assign eligible numbers.
+* **[Direct Routing](#direct-routing)** — Configure your Teams session border controller (SBC) and enable PIDF-LO in the Telnyx Mission Control Portal for each eligible number you use for emergency calls.
 
+Emergency routing depends on your country, calling service, and available location information. A call may first reach an emergency call center that confirms the caller's location before transferring it to the appropriate local emergency answering point (PSAP). See Microsoft's country-specific guidance for [Operator Connect](https://learn.microsoft.com/en-us/microsoftteams/considerations-operator-connect) and [Direct Routing](https://learn.microsoft.com/en-us/microsoftteams/considerations-direct-routing).
 
-In today's fast-paced digital world, ensuring that emergency calls are routed accurately and efficiently is more… See Telnyx guidance and requirements.
+## Before you start
 
-Whether you're managing a large enterprise or a small business, having a reliable system that directs emergency calls to the correct Public Safety Answering Point (PSAP) can make all the difference in critical situations.
+- Identify whether your users have **Operator Connect** or **Direct Routing** numbers.
+- Confirm emergency calling and dynamic location support for your country and Telnyx service before deployment.
+- Keep each user's emergency address and callback number up to date.
+- Use a [supported Teams client](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling#supported-clients). Dynamic emergency calling is not supported in the Teams web client.
 
-Microsoft Teams, a leading communication platform, integrates advanced technologies to support emergency services, ensuring that when a call is made to emergency numbers, it is quickly and correctly routed.
+## Configure emergency locations in Teams
 
-One key component in this process is the use of [**Dynamic Location Routing**](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling).
+Your Teams administrator must configure the emergency locations and network information Teams uses to identify a caller's location.
 
-This feature ensures that emergency calls made through Microsoft Teams are directed to the right location, taking into account the caller's current position.
+1. [Add and validate your emergency addresses](https://learn.microsoft.com/en-us/microsoftteams/add-change-remove-emergency-location-organization) in the Teams admin center.
+2. In the Teams admin center, go to **Locations > Network topology > Trusted IPs** and add the public IP addresses or ranges your corporate network uses to reach the internet. Teams uses these addresses to recognize that a client is on the corporate network for IP-based location and policy lookups. See [Add a trusted IP address](https://learn.microsoft.com/en-us/microsoftteams/manage-your-network-topology#add-a-trusted-ip-address).
+3. Associate the relevant subnets, wireless access points, switches, or ports with emergency locations in Microsoft's **Location Information Service (LIS)**.
+4. If you need dynamic security-desk notifications, configure network sites in addition to trusted IPs. For **Direct Routing**, also configure network sites if Teams needs to enable emergency calling based on the user's site. An **emergency calling policy** controls security-desk notifications. A Direct Routing **emergency call routing policy** controls emergency numbers and routes. See [Microsoft's network settings guidance](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling#configure-network-settings).
 
-This article will walk you through how Microsoft Teams, in collaboration with Telnyx, uses Dynamic Location Routing to enhance the accuracy and reliability of emergency call handling.
+Assigning a network site or policy alone does not confirm that Teams has obtained an emergency location. Verify the location from the client and during testing.
 
-We’ll explore how precise location information is embedded within the call data, enabling seamless communication with emergency services.
+See Microsoft's [dynamic emergency calling setup guide](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling) for the configuration steps and client requirements.
 
-##
+## Operator Connect
 
-## Microsoft Teams Operator Connect and Direct Routing Dynamic Location Routing: Technical Overview
+Telnyx automatically enables PIDF-LO when you assign an eligible number through Operator Connect. You don’t need to enable it separately in the Mission Control Portal.
 
-**PIDF-LO** (Presence Information Data Format Location Object) is a standardized protocol crucial for enhancing the effectiveness of emergency calls by embedding precise location data.
+You still need to [configure emergency locations in Teams](#configure-emergency-locations-in-teams). Follow the [Operator Connect guide](https://support.telnyx.com/en/articles/7260976-operator-connect-guide-microsoft-teams) to assign numbers and provide any required emergency addresses.
 
-This information is essential for VoIP providers, enabling them to route calls accurately to the appropriate Emergency Public Safety Answering Point (PSAP).
+See Microsoft's [Operator Connect emergency calling guidance](https://learn.microsoft.com/en-us/microsoftteams/considerations-operator-connect) for country-specific routing behavior.
 
-Given the critical importance of emergency services, PIDF-LO supports multiple implementations.
+## Direct Routing
 
-Currently, Telnyx leverages Microsoft's **Dynamic Location Routing** to ensure rapid and accurate routing of emergency calls.
+### Configure emergency routing in Teams
 
-In this implementation, Microsoft Teams includes emergency address details within the SIP INVITE MIME part.
+After you configure emergency locations, complete these steps in the Teams admin center.
 
-Telnyx then processes this information to route the call accurately to the appropriate emergency PSAP.
+1. Configure and assign an **emergency call routing policy** with the appropriate emergency numbers and PSTN usage records.
+2. Ensure the corresponding voice routes send those calls to the intended emergency service. Teams sends emergency dial strings such as `911` without a leading `+`; the route must match that format.
+3. Follow Microsoft's [PIDF/LO configuration instructions](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling#change-pidflo-in-teams-admin-center) to enable **SBC supports PIDF/LO for emergency calls** on the appropriate Session Border Controller (SBC) under **Voice > Direct Routing**. This allows Teams to include location information in outgoing emergency calls.
 
-Below is an example of the metadata included in a Microsoft Teams SIP INVITE when an emergency call is placed to an emergency number from a country that supports Dynamic Location Routing:
+See Microsoft's [Direct Routing emergency calling guidance](https://learn.microsoft.com/en-us/microsoftteams/considerations-direct-routing) and [emergency call routing policy instructions](https://learn.microsoft.com/en-us/microsoftteams/manage-emergency-call-routing-policies).
 
-```
+### Enable PIDF-LO in the Telnyx Portal
+
+For dynamic emergency calling with Direct Routing, repeat these steps for each eligible US or Canadian number that Teams presents to Telnyx as the emergency caller ID.
+
+1. In the Mission Control Portal, open **Phone Numbers** and select the number.
+2. Open **Emergency Service**.
+3. Under **Dynamic emergency calling**, select **Enable dynamic emergency calling with PIDF-LO**.
+4. Click **Save Changes**. Review and accept any emergency calling terms or charges if prompted.
+5. Reopen **Emergency Service** and confirm the option is selected.
+
+See the [E911 Setup Guide](https://support.telnyx.com/en/articles/1130683-e911-setup-guide#enable-dynamic-emergency-calling-with-pidf-lo) for screenshots and billing details. Then [test your configuration](#test-before-deployment) from the Teams client.
+
+## Location information in the SIP INVITE
+
+Microsoft Teams includes emergency address details in a MIME part of the SIP INVITE. Telnyx processes this information to determine the appropriate emergency answering point in countries that support Dynamic Location Routing.
+
+**PIDF-LO** (Presence Information Data Format Location Object) is the standard format used to carry this location information. The supported PIDF-LO location methods are `LIS` and `ASSIST`.
+
+### Example: PIDF-LO data in the MIME part
+
+The following example shows the location data included in a Microsoft Teams emergency call's SIP INVITE MIME part:
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <presence xmlns:xsd="http://www.w3.org/2001/XMLSchema"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -98,6 +132,23 @@ Below is an example of the metadata included in a Microsoft Teams SIP INVITE whe
 </presence>
 ```
 
-The current method for PIDFLO supported are LIS or ASSIST This XML data is processed by Telnyx to determine the correct PSAP for routing the emergency call.
+## Test before deployment
 
-By leveraging this sophisticated technology, Microsoft Teams and Telnyx ensure that every emergency call is handled with the utmost accuracy, providing peace of mind for users who rely on these services in critical moments.
+In the US and Canada, use **933** to test emergency calling from the Teams client. With **Direct Routing**, first confirm that your emergency call routing policy and voice route send 933 to Telnyx.
+
+Listen for the expected callback number, the caller’s current address, and confirmation that emergency routing is active. If the announcement reports an unregistered device or inactive routing, contact Telnyx Support even if the address is correct.
+
+Use the same client, number, network, and configuration your users will use. Repeat testing for each location and relevant client type, and after changes to your network or emergency configuration. If the location is incorrect or unavailable, correct the configuration and test again before relying on dynamic emergency calling.
+
+A successful test does not dispatch emergency services or verify every aspect of a live emergency response. Do not dial a live emergency number for routine testing; arrange any live test in advance.
+
+See [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service) and Microsoft's [emergency testing guidance](https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling#test-emergency-calling).
+
+## Troubleshooting
+
+If a test fails or reports the wrong location, provide Telnyx Support with:
+
+- The phone number and whether you use Operator Connect or Direct Routing.
+- The country, Teams client type, dialed number, and test time with time zone.
+- The expected location and the announcement or error you received.
+- Any recent changes to addresses, network mappings, or emergency policies.
