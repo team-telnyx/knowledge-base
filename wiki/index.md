@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-16T15:35:05Z
+updated_at: 2026-12-17T12:04:32Z
 ---
 
 # Telnyx Knowledge Base
@@ -1354,3 +1354,17 @@ updated_at: 2026-12-16T15:35:05Z
 - [Zoiper Communicator](support-docs/articles/6133517-zoiper-communicator.md) — Maximize your online communication with the Zoiper Communicator IAX & SIP softphone, a free, multi-functional tool. See Telnyx guidance and requirements.
 
 - [Emergency Calling with Telnyx — Frequently Asked Questions](support-docs/articles/202612020911-emergency-calling-faq.md) — Setting up a phone for emergency calls? Start with two questions.
+
+- [Choose a SIP connection type](support-docs/articles/202612170001-choose-a-sip-connection-type.md) — Choose a connection based on how your phone system receives calls and how it identifies itself when it sends them.
+
+- [SIP Connection Enable/Disable](support-docs/articles/202612170002-enable-or-disable-a-sip-connection.md) — Set a SIP Connection to Inactive to pause new inbound and outbound calls through it. Set it back to Active to resume service with its saved configuration.
+
+- [SIP Subdomain Receive Settings](support-docs/articles/202612170003-sip-subdomain-receive-settings.md) — A SIP subdomain lets callers reach your connection at a SIP URI such as sip:user@your-subdomain.sip.telnyx.com. Use Receive SIP Subdomain calls to choose which sources can call that address.
+
+- [Find out why an outbound call was blocked](support-docs/articles/202612170004-troubleshoot-outbound-call-blocks.md) — Start with the failed call’s SIP response. Look for the Telnyx code, such as D13, at the end of the status line. Several restrictions return SIP 403, so the Telnyx code tells you which setting to check.
+
+- [Call a non-emergency short code](support-docs/articles/202612170005-call-a-non-emergency-short-code.md) — A short code such as 311 connects a caller to a local service. Whether a call can be routed depends on the code and the originating number. Use the caller ID your phone system actually sends when checking availability.
+
+- [Troubleshooting SIP 488 Not Acceptable](support-docs/articles/202612170006-troubleshooting-sip-488-not-acceptable.md) — If a call fails with 488 Not Acceptable Here, start with the request that failed.
+
+- [Configuring SRTP Media Encryption on SIP Connections](support-docs/articles/202612170007-configure-srtp-media-encryption-on-sip-connections.md) — Use Secure Real-time Transport Protocol (SRTP) to encrypt audio between your SIP endpoint and Telnyx. This guide covers Credentials, IP Address, and FQDN SIP Connections. For other connection types, see SIP Attach (UAC) or Microsoft Teams Direct Routing.
