@@ -83,7 +83,12 @@ Advanced SIP note: if you manage SIP identity headers, ensure the caller ID, Fro
 
 ## Enable dynamic emergency calling with PIDF-LO
 
-For dynamic E911, include the `Geolocation` header in each emergency SIP INVITE and supply the caller’s current address or GPS coordinates. When you send a PIDF-LO MIME attachment, the header must reference its `Content-ID`. Enable PIDF-LO on the outbound number in the Portal. [See the example SIP INVITE below](#example-sip-invite-with-a-pidf-lo-mime-attachment).
+If you use [Microsoft Teams](https://support.telnyx.com/en/articles/9718403-microsoft-teams-emergency-call-routing), check how your numbers connect to Telnyx before you start.
+
+* **Operator Connect** — Telnyx enables PIDF-LO automatically when you assign an eligible number. Skip the Portal steps below. You still need to configure emergency locations in Teams.
+* **Direct Routing** — Configure emergency routing in Teams and enable PIDF-LO on your session border controller (SBC). Then follow the steps below for each eligible number Teams presents as the emergency caller ID.
+
+For dynamic E911, your phone system must include the `Geolocation` header in each emergency SIP INVITE and supply the caller’s current address or GPS coordinates. When it sends a PIDF-LO MIME attachment, the header must reference its `Content-ID`. [See the example SIP INVITE below](#example-sip-invite-with-a-pidf-lo-mime-attachment).
 
 1. In **Phone Numbers**, select the US or Canadian number your phone system presents as the caller ID. Open **Emergency Service**.
 2. Under **Dynamic emergency calling**, select **Enable dynamic emergency calling with PIDF-LO**. You can leave **Enable Emergency Service** selected if you also want to use the number’s registered address.
@@ -94,11 +99,15 @@ For dynamic E911, include the `Geolocation` header in each emergency SIP INVITE 
 
    ![Example cost confirmation for a Canadian number showing one E911 charge and the Back and Accept buttons.](_images/pidflo-mime-confirm-cost.png)
 
-4. Reopen **Emergency Service** and check that the option is selected. If Save fails, review the error. A pending number purchase or port must complete before you can enable the feature. If the option is missing on an active emergency-capable number, contact [Telnyx Support](mailto:support@telnyx.com) with the number and SIP connection ID. Microsoft Teams connections use the [Teams emergency calling setup](https://support.telnyx.com/en/articles/9718403-microsoft-teams-emergency-call-routing).
+4. Reopen **Emergency Service** and check that the option is selected. If Save fails, review the error. A pending number purchase or port must complete before you can enable the feature. If the option is missing on an active emergency-capable number, contact [Telnyx Support](mailto:support@telnyx.com) with the number and SIP connection ID.
 
 ### Verify the address and routing with 933
 
-From the same device and SIP connection you will use for emergency calls, dial **933** using the enabled number as caller ID. Send the actual test location in the PIDF-LO attachment. Listen for both the correct address **and** confirmation that emergency routing is active. If the address is wrong, the call goes unanswered, or the announcement says the device is unregistered or routing is inactive, contact Support with the number, connection ID, test time and result before relying on the service. Use 933 for routine testing.
+If you use Teams Direct Routing, confirm that your emergency call routing policy and voice route send **933** to Telnyx.
+
+From the same device and SIP connection you will use for emergency calls, dial **933** using the enabled number as caller ID. Send the actual test location in the PIDF-LO attachment. Listen for the expected callback number, the correct address **and** confirmation that emergency routing is active.
+
+If the callback number or address is wrong, the call goes unanswered, or the announcement says the device is unregistered or routing is inactive, contact Support with the number, connection ID, test time and result before relying on the service.
 
 ### What happens if the address is missing?
 
