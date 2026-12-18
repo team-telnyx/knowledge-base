@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-16T18:08:27Z
+updated_at: 2026-12-18T15:44:47Z
 ---
 
 # Telnyx Knowledge Base
@@ -654,7 +654,7 @@ updated_at: 2026-12-16T18:08:27Z
 - [Mexico Number Porting](support-docs/articles/3267101-mexico-number-porting.md) — Here you will find a detailed list of requirements for Mexico number portability. See Telnyx guidance and requirements.
 - [Mexico: SMS Guidelines](support-docs/articles/6531664-mexico-sms-guidelines.md) — SMS Guidelines for Mexico including MCC and Dial Code. See Telnyx guidance and requirements Learn more about Mexico: SMS Guidelines with Telnyx.
 - [MicroSIP: Setup with Telnyx](support-docs/articles/6133145-microsip-setup-with-telnyx.md) — Learn how to set up and configure a MicroSIP softphone and set Telnyx as your SIP provider. See Telnyx guidance and requirements.
-- [Microsoft Teams Emergency Call Routing](support-docs/articles/9718403-microsoft-teams-emergency-call-routing.md) — Microsoft Teams can include the caller's emergency location when placing an emergency call through Telnyx. This guide explains what to configure and test for Operator Connect and Direct Routing.
+- [Microsoft Teams Emergency Call Routing](support-docs/articles/9718403-microsoft-teams-emergency-call-routing.md) — Microsoft Teams can send the caller’s current location with an emergency call using PIDF-LO. How you enable it depends on how you connect Teams to Telnyx.
 - [Middle East and Central Asia DID Requirements](support-docs/middle-east-and-central-asia-did-requirements.md) — Requirements for purchasing DID numbers across Middle Eastern and Central Asian countries, including identity, business, and address verification documents needed for each number type.
 - [Middle East and Surrounding Region: SMS Guidelines](support-docs/middle-east-and-surrounding-region-sms-guidelines.md) — SMS guidelines for countries in the Middle East and surrounding region, covering MCC, dial codes, Alphanumeric Sender ID registration requirements, content restrictions, and additional compliance recommendations for each destination.
 - [Migrate Your LRN Lookup API from v1 to v1.1](support-docs/articles/3078492-migrate-your-lrn-lookup-api-from-v1-to-v1-1.md) — We’ve released a new version of the LRN Lookup API (version 1.1), which is now able to return NPAC ten-digit numbers.
