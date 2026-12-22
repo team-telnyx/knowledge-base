@@ -46,10 +46,10 @@ You can control who is allowed to call your SIP URI directly by selecting one of
 1. **From Anyone (unrestricted)** — Allows calls from other Telnyx accounts as well as anyone on the public internet. With this option selected, anyone who knows your SIP URI (`your-username@sip.telnyx.com`) can reach your SIP endpoint.
 2. **Only from my SIP Connections (internal)** — Restricts inbound calls to those originating from connections on the same Telnyx account.
 
-This setting can also be configured through the Telnyx API:
+This setting can also be configured through the Telnyx API by [updating the credential connection](https://developers.telnyx.com/api-reference/credential-connections/update-a-credential-connection):
 
 ```
-PUT https://api.telnyx.com/security/connections/{connection_id}
+PATCH https://api.telnyx.com/v2/credential_connections/{id}
 ```
 
 Set the `sip_uri_calling_preference` field to one of: `"disabled"`, `"unrestricted"`, or `"internal"`.
