@@ -3,7 +3,7 @@ title: "How to Configure a SIP Trunk"
 summary: "Step-by-step guide on setting up a SIP Trunk with Telnyx using a compatible soft phone or system. See Telnyx guidance and requirements."
 sources:
 - url: "https://support.telnyx.com/en/articles/8096455-how-to-configure-a-sip-trunk"
-updated_at: 2026-10-14T16:16:11Z
+updated_at: 2026-12-18T00:00:00Z
 tags: [support-docs]
 source_path: "support-docs/en--articles--8096455-how-to-configure-a-sip-trunk.md"
 generated_by: incremental-support-docs-wiki
@@ -86,11 +86,9 @@ Configuring your sip connection primarily consists of choosing how your connecti
 
 ## 4C) Next choose your AnchorSite
 
-It is always good to minimize latency, which refers to the time it takes for packets to travel from one user to another over a network.You can minimize latency by anchoring your calls to a specific part of the Telnyx network located in global cities all over the world in order to ensure your packets get off the internet, and onto the Telnyx private network as fast as possible. Choose your own location by selecting a specific city or allow us to determine the location with the lowest latency for each call by selecting “Latency”.
+Leave **AnchorSite** set to **Latency** to let Telnyx select a media location automatically. To choose a location yourself, open the dropdown and select an available city.
 
-![AnchorSite section.](_images/1cfe990c0dc9c59b.png)
-
-**Image Description:** Select the “AnchorSite” city that best fits your needs based on the geography of your calls or select “Latency” for Telnyx to route calls for the lowest latency automatically.
+![AnchorSite dropdown with Latency selected.](_images/sip-anchorsite-latency.png)
 
 ## Step 5: Configure your Outbound Voice Profile
 
