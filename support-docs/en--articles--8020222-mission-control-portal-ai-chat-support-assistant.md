@@ -14,11 +14,9 @@ modified_at: "2026-10-14T16:16:11Z"
 
 The Telnyx AI Assistant is the first point of contact for support through chat in our [Mission Control Portal](https://portal.telnyx.com). It can help with documentation and account troubleshooting. Human assistance is provided through support tickets created by the AI agent.
 
-You can access the AI Assistant on the left hand side navigation bar, as seen in the image below. Simply click "Ask our AI Assistant" and the widget will pop up from the bottom right hand side of your mission control portal account.
+You can access the AI Assistant on the left hand side navigation bar. Simply click "Ask our AI Assistant" and the widget will pop up from the bottom right hand side of your mission control portal account, as seen in the image below. The widget follows the light or dark mode of your Portal.
 
-![](_images/89cdbc243004f121.png)
-
-![](_images/57ff75d8b75f1165.png)
+![The AI Assistant widget Home screen, with the message box, the Talk button and recent conversations](_images/ai-assistant-widget-home.png)
 
 ## How to Interact with the AI Assistant
 
@@ -28,17 +26,45 @@ It pulls from our **Support Center** (support.telnyx.com), **Developer Docs** (d
 
 Whether it’s a simple question or a more technical one, the Assistant uses our documentation and has read-only access to your portal account resources that can help troubleshoot.
 
-Start a chat with our AI support agent. If your issue requires human assistance, ask it to escalate your case and it will automatically create a support ticket.
+The widget opens on its Home screen, with a message box and your most recent conversations below it. You can type your question, dictate it, or talk to the Assistant on a voice call.
 
-![](_images/1bf4fdbf517004ba.png)
+#### **Type Your Question**
 
-![](_images/9ba20d015d469710.png)
+- Type your question in the message box and press Enter, or select **Send**. Press Shift and Enter to start a new line.
+- The answer appears in the conversation, and you can ask follow-up questions there. Each reply has a **Copy** button, and a long reply has an **Expand** button that opens it at full size.
+- Typing is the way to ask about your own account and the way to reach human support.
 
-After the Assistant responds, you can ask another question by typing into the chat box. If you need human assistance, ask it to escalate your case and create a support ticket. Human support is provided through tickets, rather than within the chat.
+#### **Dictate Your Question**
+
+- Select the microphone icon in the message box and speak. Your words appear in the message box as text. Select **Stop** to keep them or **Cancel** to discard them, then check the text and send it.
+- A dictated question is sent as a normal typed message, so it can cover account questions and escalation too.
+- Dictation uses your browser's speech recognition and needs access to your microphone. The microphone icon is not shown in browsers without speech recognition, such as Firefox.
+
+#### **Talk to the AI Assistant**
+
+- Select **Talk** in the message box to start a voice call with the AI Assistant in your browser. Before your first call, you are asked to agree to the call terms and to allow access to your microphone.
+- During the call, the Assistant's words are shown as captions. Use the buttons below them to show the transcript, mute your microphone, or end the call.
+- At this time, voice calls answer general product questions only. On a voice call, the Assistant cannot access your account resources and cannot open a support ticket. To ask about your own account, or to escalate an issue to our support team, type or dictate your question instead.
+- After the call, a transcript of what was said is listed with your conversations. It is kept only in the browser you used for the call, for your 20 most recent calls.
+
+![A voice call with the AI Assistant, with live captions and the transcript, mute and end call buttons](_images/ai-assistant-widget-voice-call.png)
+
+#### **Return to Earlier Conversations**
+
+- Your most recent conversations are listed on the Home screen. Select the history icon in the top left corner of the widget to see all of them, or select **New conversation** to start a fresh one.
+- Each conversation shows its status, such as In progress, Answered, Resolved, Ended, or With support. A conversation with an answer you have not read yet is highlighted.
+- If you do not follow up on a conversation, it ends on its own. An ended conversation stays in your history, so you can still read it, but it takes no new messages. Start a new conversation to continue.
+- The history shows conversations started in the last 30 days.
+
+![The conversation history screen, with conversations grouped by date and the New conversation button](_images/ai-assistant-widget-history.png)
+
+If you need human assistance, type or dictate a request to escalate your case and the Assistant will automatically create a support ticket. The conversation is then marked With support and takes no further messages in the widget. Our team follows up through the ticket, and a reply from a support specialist may also appear in the conversation.
 
 ## What can the AI Assistant cover?
 
 The AI Assistant answers questions from our documentation and can look into your own account, read only, to find out why something is not working. The more specific you are, the better the answer. Name the product, describe what you expected and what happened, and include any identifier you have: a call ID, a porting order support key (SR_XXXX), a TCR campaign or brand ID, a SIM's ICCID, or an AI Assistant ID.
+
+Everything below is available when you type or dictate your question. Voice calls currently cover general product questions only. They cannot look into your account or open a support ticket.
 
 #### **Product and Developer Questions**
 
@@ -93,16 +119,19 @@ The AI Assistant answers questions from our documentation and can look into your
 
 - If the Assistant cannot resolve your issue, or the issue needs a change only Telnyx can make, ask it to escalate your case. It will automatically create a support ticket and share the ticket number. Our team replies to the email address on your account.
 - Examples of requests that need a ticket: explaining a specific invoice charge, refunds, resetting verification attempts, and other account changes.
+- Escalation is not available on voice calls at this time. Type or dictate your request instead.
 
 #### **24/7 Availability**
 
-- Our AI Assistant is available around the clock. However, as we rely on a third-party provider, it may experience degradation from time to time. We will clearly display when the Assistant is not performing at its expected levels. Human assistance is provided through support tickets created by the AI agent, rather than within the chat. The best way to provide feedback is by selecting the thumbs up and thumbs down buttons on a per-message basis.
+- Our AI Assistant is available around the clock. Human assistance is provided through support tickets created by the AI agent.
 
 ## Limitations and Complementary Use
 
 The AI Assistant may not be able to resolve every query or complete requests that require human intervention. Ask it to escalate your case and it will automatically create a support ticket for our team to review and follow up.
 
-Chat conversations are handled by AI agents. Your conversations are saved to your account, so you can return to them after refreshing the Portal or logging out. Conversations are used only to provide and improve support, and are not used to train AI models.
+Voice calls are limited to general product questions at this time. On a voice call, the Assistant cannot access your account resources or open a support ticket, so type or dictate your question for those.
+
+Chat conversations are handled by AI agents. Your typed conversations are saved to your account, so you can return to them after refreshing the Portal or logging out. The widget shows conversations started in the last 30 days. Voice call transcripts are kept only in the browser you used for the call. Conversations are used only to provide and improve support, and are not used to train AI models.
 
 ---
 
@@ -235,7 +264,7 @@ The A2A interface is intended to complement, not replace, the Telnyx Support tea
 
 For complex issues, requests requiring account changes, or questions the Assistant cannot resolve, use the AI support chat in Mission Control Portal. Ask the AI agent to escalate your case and it will automatically create a support ticket.
 
-Requests made through A2A may be processed using the same artificial intelligence systems and subprocessors described in this article. Customers should avoid including unnecessary personal, confidential, or sensitive information in their requests.
+Requests made through A2A may be processed using the same artificial intelligence systems described in this article. Customers should avoid including unnecessary personal, confidential, or sensitive information in their requests.
 
 ---
 
@@ -243,7 +272,9 @@ Requests made through A2A may be processed using the same artificial intelligenc
 
 - You agree to the processing of [personal data](https://telnyx.com/privacy-policy), which is necessary to provide our support services.
 - Your data is stored and processed by Telnyx in the United States.
-- The AI Assistant's answers are generated by AI models hosted by Telnyx on our own infrastructure. Some supporting steps, such as safety checks and response formatting, are processed by OpenAI, a subprocessor located in the United States.
+- The AI Assistant's answers are generated by AI models hosted by Telnyx on our own infrastructure.
+- Voice calls with the AI Assistant are also handled by AI models hosted by Telnyx on our own infrastructure. Recordings of these calls are not kept.
+- Dictation uses your browser's own speech recognition. Depending on your browser, your audio may be sent to the browser's provider, such as Google for Chrome or Apple for Safari, to be turned into text. Telnyx receives the text only when you send the message.
 - Your conversations are used only to provide support to you and to improve the quality of our support service. They are not used to train AI models.
 - We retain personal data only as long as necessary to provide our services or as required by law, rule or regulation.
 - Our services involve automated decision-making, including the use of artificial intelligence to answer your questions and troubleshoot your account.
