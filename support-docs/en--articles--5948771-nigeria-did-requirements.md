@@ -1,7 +1,7 @@
 ---
 source_url: https://support.telnyx.com/en/articles/5948771-nigeria-did-requirements
 title: "Nigeria DID Requirements"
-description: "Nigeria's DID requirements for toll-free numbers (TFNs) isn't too complex as of 2023. See Telnyx guidance and requirements."
+description: "Here you will find a detailed list of requirements to acquire Nigeria numbers. See Telnyx guidance and requirements."
 scraped: 2026-07-08
 content_hash: 7d68a4092e86dc105979b4c381b6bcd00fe9d6840be220dc35705d8b9498ea70
 ---
@@ -14,7 +14,7 @@ content_hash: 7d68a4092e86dc105979b4c381b6bcd00fe9d6840be220dc35705d8b9498ea70
 
 # Nigeria DID Requirements
 
-Nigeria's DID requirements for toll-free numbers (TFNs) isn't too complex as of 2023. See Telnyx guidance and requirements.
+Here you will find a detailed list of requirements to acquire Nigeria numbers. See Telnyx guidance and requirements.
 
 
 
@@ -26,54 +26,39 @@ In order to purchase a Nigeria number you will need to provide the following:
 ## National Numbers in Nigeria
 
 For **business identity** verification:
+* Name, last name of an authorized representative
+* Company name
+* Contact phone number
+* Passport or ID copy of an authorized representative
+* Local Business Registration Certificate
+* Tax ID or VAT number
+* Recently Signed LOI (dated within 1 month)
 
-\* Name, last name of an authorized representative
+For **address** verification:
+* Address in Nigeria (street, building number, postal code, city and country)
+* Proof of address (dated within 3 months)
 
-\* Company name
-
-\* Contact phone number
-
-\* Signed LOI (dated within 1 month)
-
-​
-
-For address verification:
-
-\* Worldwide Address (street, building number, postal code, city and country)
-
-\* Proof of address (dated within 3 months)
-
-Additional information:
-
-\* Service usage description
-
-\* Business use required: Business use is required, private use is not allowed.
+**Additional information:**
+* **Business use required:** Business use is required, private use is not allowed.
 
 ## **Toll-Free Numbers in Nigeria**
 
-For **personal identity** verification:
-
-\* Name, last name
-
-\* Contact phone number
-
-​
-
 For **business identity** verification:
+* Name, last name of an authorized representative
+* Company name
+* Contact phone number
+* Passport or ID copy of an authorized representative
+* Local Business Registration Certificate
+* Tax ID or VAT number
+* Recently Signed LOI (dated within 1 month)
 
-\* Name, last name of an authorized representative
+For **address** verification:
+* Address in Nigeria (street, building number, postal code, city and country)
+* Proof of address (dated within 3 months)
 
-\* Company name
+**Additional information:**
+* **Business use required:** Business use is required, private use is not allowed.
 
-\* Contact phone number
-
-​
-
-For address verification:
-
-\* Worldwide Address (street, building number, postal code, city and country)
-
-\* Proof of address (dated within 3 months)
 
 ## Purchasing Toll-Free Nigeria Numbers
 
