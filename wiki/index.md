@@ -1,6 +1,6 @@
 ---
 title: Telnyx Knowledge Base
-updated_at: 2026-12-16T15:35:05Z
+updated_at: 2026-12-23T01:17:56Z
 ---
 
 # Telnyx Knowledge Base
@@ -697,7 +697,7 @@ updated_at: 2026-12-16T15:35:05Z
 - [Nicaragua DID Requirements](support-docs/articles/5466838-nicaragua-did-requirements.md) — Here you will find a list of detailed requirements for acquiring Nicaraguan numbers. See Telnyx guidance and requirements.
 - [Nicaragua: SMS Guidelines](support-docs/articles/6574098-nicaragua-sms-guidelines.md) — SMS Guidelines for Nicaragua including MCC and Dial Code. See Telnyx guidance and requirements Learn more about Nicaragua: SMS Guidelines with Telnyx.
 - [Niger: SMS Guidelines](support-docs/articles/6679062-niger-sms-guidelines.md) — SMS Guidelines for Niger including MCC and Dial Code. See Telnyx guidance and requirements Learn more about Niger: SMS Guidelines with Telnyx.
-- [Nigeria DID Requirements](support-docs/articles/5948771-nigeria-did-requirements.md) — Nigeria's DID requirements for toll-free numbers (TFNs) isn't too complex as of 2023. See Telnyx guidance and requirements.
+- [Nigeria DID Requirements](support-docs/articles/5948771-nigeria-did-requirements.md) — Here you will find a detailed list of requirements to acquire Nigeria numbers. See Telnyx guidance and requirements.
 - [Nigeria: SMS Guidelines](support-docs/articles/6679084-nigeria-sms-guidelines.md) — SMS Guidelines for Nigeria including MCC and Dial Code. See Telnyx guidance and requirements Learn more about Nigeria: SMS Guidelines with Telnyx.
 - [Norfolk Island: SMS Guidelines](support-docs/articles/6679129-norfolk-island-sms-guidelines.md) — SMS Guidelines for Norfolk Island including MCC and Dial Code. See Telnyx guidance and requirements.
 - [North Macedonia DID Requirements](support-docs/articles/5466851-north-macedonia-did-requirements.md) — In order to purchase a North Macedonia number you will need to provide the following:
