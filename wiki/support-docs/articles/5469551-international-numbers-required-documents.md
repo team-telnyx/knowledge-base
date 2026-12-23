@@ -125,7 +125,7 @@ You can find country-specific information in our [International DID Requirements
 | Netherlands | 1, 5, 7, 9, 13, (g) | 1, 4, (f) | 1, 3 | 1, 3, 9, 10, 18 (d, f) | N/A | N/A |
 | New Zealand | 1, 4 | N/A | N/A | 1, 2, 3 | N/A | N/A |
 | Nicaragua | N/A | N/A | 1, 2, 4, 7, 9 (h) | N/A | N/A | N/A |
-| Nigeria | N/A | 1, 3, 7, 18 (f, h) | N/A | 1, 3, 7 | N/A | N/A |
+| Nigeria | N/A | 1, 4, 7, 9, 13, (c, e, f, g, h, j) | N/A | 1, 4, 7, 9, 13, (c, e, f, g, h, j) | N/A | N/A |
 | Norway | 1, 5, 7, 9, 10, 13, 25 (f, af, ag) | N/A | N/A | 1, 2, 4, 7, (c, i, af) | N/A | N/A |
 | Oman | N/A | N/A | N/A | 1, 4, 9, 13, 18, (d, f, g, h, u) | N/A | N/A |
 | Pakistan | 1, 3, 7, (h) | N/A | N/A | (h) | N/A | N/A |
