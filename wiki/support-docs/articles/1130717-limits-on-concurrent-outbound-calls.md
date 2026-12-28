@@ -28,3 +28,11 @@ You will know when you have reached this limit as Telnyx returns the SIP error r
 The number of concurrent **outbound** calls for the account is over the limit. This relates to the global account concurrent call limit set in your [outbound voice profile](https://portal.telnyx.com/#/app/outbound-profiles) section.
 
 You can find more information on all of our SIP responses [here](https://support.telnyx.com/en/articles/4409457-telnyx-sip-response-codes#h_a272894b39).
+
+## Do concurrent call limits apply to emergency calls?
+
+No. On SIP trunking, calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, are not checked against your concurrent call limits. If your account, outbound voice profile or connection channel limit has been reached, the emergency call is still placed instead of being rejected with `D1`, `D2`, `D3` or `D22`.
+
+This only applies to calls sent over a SIP connection. Emergency calls cannot be placed using the [Voice API Dial command](https://developers.telnyx.com/api-reference/call-commands/dial) and are rejected with `D37`, whether or not you are at your limit.
+
+See [Dialing Emergency Services](https://support.telnyx.com/en/articles/8712528-dialing-emergency-services) for more on how emergency calls are handled.

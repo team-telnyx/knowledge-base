@@ -69,6 +69,8 @@ Emergency calls cannot be placed using the [Voice API Dial command](https://deve
 
 On SIP trunking, calls Telnyx recognizes as emergency or emergency-test calls, including supported `911` and `933` calls, bypass the daily spend block and the maximum destination rate check. These calls can still be placed after the daily spend limit has been reached.
 
+Concurrent call limits do not block these calls either. If your account, outbound voice profile or connection channel limit has been reached, the emergency call is still placed instead of being rejected with `D1`, `D2`, `D3` or `D22`. See [Limits on Concurrent Outbound Calls](https://support.telnyx.com/en/articles/1130717-limits-on-concurrent-outbound-calls).
+
 See [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles) for details on both settings and [How do I test E911 service?](https://support.telnyx.com/en/articles/1130709-how-do-i-test-e911-service) for routine `933` testing.
 
 ## What number format should you use to dial Emergency Services?
