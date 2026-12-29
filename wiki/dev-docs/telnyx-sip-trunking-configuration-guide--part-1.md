@@ -13,7 +13,7 @@ sources:
 - url: https://developers.telnyx.com/docs/voice/sip-trunking/routing/round-robin-routing
 - url: https://developers.telnyx.com/docs/voice/sip-trunking/tls-requirements
 - url: https://developers.telnyx.com/docs/voice/sip-trunking/troubleshooting/response-codes
-updated_at: 2026-12-15T16:24:05Z
+updated_at: 2026-12-18T00:52:20Z
 ---
 
 # Telnyx SIP Trunking Configuration Guide
@@ -125,7 +125,7 @@ AnchorSite determines which Telnyx Point of Presence (PoP) handles media routing
 
 **Latency mode**—automatically selects the optimal PoP based on ICMP ping latency. Requires IP/FQDN authentication (whitelist Telnyx media IPs for ICMP) or credential authentication (include username in `Contact` or `X-Telnyx-Username` header).
 
-**Manual mode**—explicitly select a PoP for predictable routing. Available PoPs include: Chicago, IL; Ashburn, VA; San Jose, CA; Toronto, Canada; Montreal, Canada; Vancouver, Canada; London, UK; Amsterdam, Netherlands; Frankfurt, Germany; Sydney, Australia; Dubai, UAE; Mumbai, IN; Chennai, IN.
+**Manual mode**—explicitly select a PoP for predictable routing. Available PoPs include: Chicago, IL; Ashburn, VA; San Jose, CA; Toronto, Canada; Montreal, Canada; London, UK; Amsterdam, Netherlands; Frankfurt, Germany; Sydney, Australia; Dubai, UAE; Mumbai, IN; Chennai, IN.
 
 Configure via [PATCH /v2/ip_connections/{id}]:
 ```json
