@@ -22,6 +22,16 @@ Important note: On the IRS EIN letter the first contact name is the legal compan
 
 You need to match exactly the way the address and EIN is on the EIN letter as well.
 
+## What to do next for a US brand
+
+1. Compare the legal company name, address and EIN on your brand in the portal with your IRS Form CP-575. Correct any field that does not match exactly.
+2. If the brand is still Unverified, email the CP-575 to [10dlcquestions@telnyx.com](mailto:10dlcquestions@telnyx.com) with your Telnyx account email and the Brand ID. If you are already writing to that address, reply in the same email thread with the letter attached.
+3. Our messaging team checks the letter against your brand and asks The Campaign Registry to review the brand again.
+
+The brand shows as Unverified in the portal until that review is complete. Please do not create another brand with the same details while you wait.
+
+A campaign submitted while its brand is Unverified can fail with the reason "Brand does not qualify for submitted campaign use-case". Once the brand is Verified, the campaign will need to be created again.
+
 For Canada:
 
 If your primary business registration is in Canada, please provide your Business Number: Your Canadian Business Number (BN) that was issued by the CRA. Please only enter the first 9 numeric digits. Example: 123456789RM0001 Only enter what is before the "R". As always, please ensure that your legal company name is consistent with your corporation registration and is properly spelled. The address you enter should also be the same as that used in registering with Corporations Canada. To help check the details of a Canadian Brand, you can use the following free resources: <https://beta.canadasbusinessregistries.ca/search> <https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html>
