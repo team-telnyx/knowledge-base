@@ -23,10 +23,11 @@ Did you reach your limit for active concurrent outbound calls? See Telnyx guidan
 
 When you sign up to Telnyx's Mission Control Portal, your account starts with a global limit of 2 concurrent outbound calls. How this limit increases depends on which account framework your account uses.
 
-**Legacy Level 1 / Level 2 framework.** Accounts created before June 2025 generally use this framework. Your limit increases to 10 concurrent calls once your Level 2 verification is approved.
+**Legacy Level 1 / Level 2 framework.** Accounts created before June 2025 generally use this framework. Your limit increases to 10 concurrent calls once your Level 2 verification is approved. Accounts created before January 2025 started at 10 concurrent calls.
 
-**Trial, Paid, Verified, Enterprise (TPVE) framework.** New signups from June 2025 onward may use this framework instead. Your limit is set by your account level:
+**Pretrial, Trial, Paid, Verified, Enterprise (TPVE) framework.** New signups from June 2025 onward may use this framework instead. Your limit is set by your account level:
 
+* Pretrial: 2 concurrent calls
 * Trial: 2 concurrent calls
 * Paid: 5 concurrent calls
 * Verified: 10 concurrent calls
@@ -34,9 +35,21 @@ When you sign up to Telnyx's Mission Control Portal, your account starts with a 
 
 To check which framework you are on, open the portal. If you see an [Account Levels](https://portal.telnyx.com/#/account/account-levels) page, you are using TPVE. If you see a Verification tab instead, you are using the legacy framework. See [Account Verification](https://support.telnyx.com/en/articles/1130595-account-verification) for more on both.
 
-If our support team has already raised your limit, it is not lowered when your account level changes.
+Your limit is never lowered when your Level 2 verification is approved or your account level changes. If our support team has already raised your limit, you keep it.
 
 We are happy to accommodate more based on your requirements. Once you are Level 2 verified, or at the Verified level or above, you can reach out to us at [support@telnyx.com](mailto:support@telnyx.com) to increase your limit. It is recommended to provide information on your use case should you wish to increase the channels beyond 100.
+
+## Does this limit apply to my connections and applications?
+
+This page covers the limit for your whole account, which counts **outbound** calls only. Each SIP connection and each Programmable Voice application (Call Control or TeXML) also has its own inbound and outbound channel limit, and each outbound voice profile can have its own outbound limit. A call is rejected when any of these limits is reached.
+
+If you received an alert such as *"You have reached a maximum capacity of 3 inbound concurrent calls associated with your connection"*, it refers to the limit on that SIP connection or application, not your account limit. The ID in the alert is the ID of the SIP connection or application. You can change these limits yourself in the portal:
+
+* SIP connections: [SIP Connection: Inbound & Outbound Settings](https://support.telnyx.com/en/articles/4404448-sip-connection-inbound-outbound-settings)
+* Call Control and TeXML applications: [Configuring Call Control/TeXML Applications](https://support.telnyx.com/en/articles/4374050-configuring-call-control-texml-applications-voice-api)
+* Outbound voice profiles: [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles)
+
+A connection, application or profile limit set higher than your account limit does not raise your account limit.
 
 ## How will I know when the concurrent outbound call channel limit has been reached?
 
