@@ -39,12 +39,13 @@ We are happy to accommodate more based on your requirements. Once you are Level 
 
 ## Does this limit apply to my connections and applications?
 
-This page covers the limit for your whole account, which counts **outbound** calls only. Each SIP connection and each Programmable Voice application (Call Control or TeXML) also has its own inbound and outbound channel limit, and each outbound voice profile can have its own outbound limit. A call is rejected when any of these limits is reached.
+This page covers the limit for your whole account, which counts **outbound** calls only. Each SIP connection and each Programmable Voice application (Call Control, TeXML or Fax) also has its own inbound and outbound channel limit, and each outbound voice profile can have its own outbound limit. A call is rejected when any of these limits is reached.
 
 If you received an alert such as *"You have reached a maximum capacity of 3 inbound concurrent calls associated with your connection"*, it refers to the limit on that SIP connection or application, not your account limit. The ID in the alert is the ID of the SIP connection or application. You can change these limits yourself in the portal:
 
 * SIP connections: [SIP Connection: Inbound & Outbound Settings](https://support.telnyx.com/en/articles/4404448-sip-connection-inbound-outbound-settings)
 * Call Control and TeXML applications: [Configuring Call Control/TeXML Applications](https://support.telnyx.com/en/articles/4374050-configuring-call-control-texml-applications-voice-api)
+* Fax applications: [Configuring Programmable Fax Applications](https://support.telnyx.com/en/articles/4394516-configuring-programmable-fax-applications)
 * Outbound voice profiles: [More About Outbound Voice Profiles](https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles)
 
 A connection, application or profile limit set higher than your account limit does not raise your account limit.
