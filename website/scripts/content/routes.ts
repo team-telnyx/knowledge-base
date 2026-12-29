@@ -1,4 +1,5 @@
 export const consolidatedArticles: Record<string, string> = {
+  "3734973": "5469551", // Retired Venezuela DID requirements → international required documents
   "14489375": "5469551", // Retired Turkey DID requirements → international required documents
   "10087890": "6683438", // UAE requirements → UAE SMS guidelines (approved replacement)
   "5467053": "5469551", // South Korea DID requirements → international required documents
