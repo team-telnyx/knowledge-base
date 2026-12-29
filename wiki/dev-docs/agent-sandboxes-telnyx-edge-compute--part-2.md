@@ -42,7 +42,7 @@ Sandboxes are isolated by default: each is a separate VM with its own kernel, ha
 
 ## Access Control
 
-Once an organization [enables IAM](https://docs.telnyx.com/docs/iam/organization/enable-iam), control-plane requests are gated on `compute_sandbox.*` actions, so a scoped key or role can limit them. Data-plane requests use a 1-hour `compute_sandbox.token` minted per sandbox that works on every sandbox of the organization with no scope and is absent from access logs. See [Authentication](https://developers.telnyx.com/docs/edge-compute/sandboxes/authentication).
+Once an organization [enables IAM](https://developers.telnyx.com/docs/iam/organization/enable-iam), control-plane requests are gated on `compute_sandbox.*` actions, so a scoped key or role can limit them. Data-plane requests use a 1-hour `compute_sandbox.token` minted per sandbox that works on every sandbox of the organization with no scope and is absent from access logs. See [Authentication](https://developers.telnyx.com/docs/edge-compute/sandboxes/authentication).
 
 ## Lifecycle and Errors
 
