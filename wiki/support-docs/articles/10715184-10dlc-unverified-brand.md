@@ -28,6 +28,8 @@ You need to match exactly the way the address and EIN is on the EIN letter as we
 2. If the brand is still Unverified, email the CP-575 to [10dlcquestions@telnyx.com](mailto:10dlcquestions@telnyx.com) with your Telnyx account email and the Brand ID. If you are already writing to that address, reply in the same email thread with the letter attached.
 3. Our messaging team checks the letter against your brand and asks The Campaign Registry to review the brand again.
 
+You cannot request this review from the portal, so emailing the letter is the only way to start it.
+
 The brand shows as Unverified in the portal until that review is complete. On the Brands page an Unverified brand has an amber dot. A grey dot next to Unverified means the registry has not returned a result yet. Neither colour means a review is in progress. Please do not create another brand with the same details while you wait.
 
 A campaign submitted while its brand is Unverified can fail with the reason "Brand does not qualify for submitted campaign use-case". Once the brand is Verified, the campaign will need to be created again.
